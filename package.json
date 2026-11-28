@@ -1,0 +1,13 @@
+{
+  "name": "jardin-de-demain",
+  "version": "0.1.0",
+  "description": "Guides et outils pour un jardinage résilient face au changement climatique",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/links.mjs && node tests/pages.mjs && node tests/tools.mjs && node tests/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

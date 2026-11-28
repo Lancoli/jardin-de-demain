@@ -1,26 +1,65 @@
 # Tests — Jardin de demain
 
-## Smoke test
-
-Simple verification that the app serves its main page and contains expected content.
-
-**Run:**
+## Running tests
 
 ```bash
-bash tests/smoke.sh
+npm test
 ```
 
-**What it checks:**
+Runs all tests in sequence: links → pages → tools → smoke.
 
+## Test suite
+
+### links.mjs
+
+Verifies that all links in HTML files point to existing resources.
+
+**Checks:**
+- `<script src>` references resolve to existing files
+- `<link href>` references resolve to existing files
+- `<img src>` references resolve to existing files
+- `<a href>` internal links point to existing pages
+
+**Exit code:** `1` if any broken link is found.
+
+### pages.mjs
+
+Verifies that all HTML pages are well-formed.
+
+**Checks:**
+- DOCTYPE declaration present
+- Meta charset UTF-8 present
+- Title tag present and not empty
+- Viewport meta tag present
+- Language attribute on `<html>` tag
+- No unclosed script or style tags
+
+**Exit code:** `1` if any page fails validation.
+
+### tools.mjs
+
+Verifies that all tool scripts have valid syntax.
+
+**Checks:**
+- All `.mjs` files in `tools/` can be parsed without syntax errors
+
+**Exit code:** `1` if any tool has syntax errors.
+
+### smoke.mjs
+
+Quick sanity check that the app is in a deployable state.
+
+**Checks:**
 1. `index.html` exists
 2. `index.html` contains required elements (DOCTYPE, title, brand mark, tools grid)
-3. All linked guide pages exist (10 pages)
+3. All linked guide pages exist (11 pages)
 4. `assets/` directory exists (optional)
+5. `tools/` directory exists
 
-**Exit code:**
-- `0`: all tests passed
-- `1`: one or more tests failed
+**Exit code:** `1` if any check fails.
 
-**Used by:**
-- CI pipeline (`tools/ci.mjs`) runs this test after health check
+## Used by
+
+- CI pipeline runs `npm test` to verify app integrity
 - Local verification before commits
+- Automated checks in pre-push hooks
