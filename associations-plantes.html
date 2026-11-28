@@ -17,10 +17,10 @@
       --bg-1: oklch(18% 0.01 var(--hue));
       --bg-2: oklch(20% 0.01 var(--hue));
       --text: oklch(96% 0.01 var(--hue));
-      --text-secondary: color-mix(in oklch, var(--text) 68%, transparent);
-      --text-tertiary: color-mix(in oklch, var(--text) 48%, transparent);
+      --text-secondary: oklch(78% 0.01 var(--hue));
+      --text-tertiary: oklch(68% 0.01 var(--hue));
       --border: color-mix(in oklch, var(--text) 10%, transparent);
-      --text-muted: oklch(56% 0.01 var(--hue));
+      --text-muted: oklch(72% 0.01 var(--hue));
       --shadow-1: 0 8px 24px rgba(0, 0, 0, .3);
       --shadow-2: 0 12px 32px rgba(0, 0, 0, .4);
     }
@@ -56,6 +56,23 @@
     }
 
     a { color: inherit; text-decoration: none; }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
     .container { width: min(calc(100% - 40px), 1280px); margin: 0 auto; }
 
     header {
@@ -412,8 +429,9 @@
       </div>
 
       <div class="search-box">
-        <input type="text" class="search-input" id="search" placeholder="Rechercher une plante (tomate, carotte…)">
-        <span class="search-icon">🔍</span>
+        <label for="search" class="visually-hidden">Rechercher une plante</label>
+        <input type="text" class="search-input" id="search" placeholder="Rechercher une plante (tomate, carotte…)" aria-label="Rechercher une plante">
+        <span class="search-icon" aria-hidden="true">🔍</span>
       </div>
 
       <div class="plant-grid" id="plants"></div>
