@@ -23,7 +23,7 @@
       "id": "auto-git",
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
-      "preuve": "4 fichier(s) non commité(s)",
+      "preuve": "2 fichier(s) non commité(s)",
       "fait": false,
       "auto": true,
       "fait_le": "2026-11-26T20:05:34.143Z"
@@ -66,7 +66,7 @@
     }
   ],
   "etat": {
-    "date": "2026-11-27T12:10:43.813Z",
+    "date": "2026-11-28T13:59:51.394Z",
     "niveau": null,
     "prochain": "N0",
     "bloque": [
@@ -76,7 +76,7 @@
     "criteres": {
       "git": {
         "ok": false,
-        "preuve": "4 fichier(s) non commité(s)",
+        "preuve": "2 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "auto"
@@ -90,7 +90,7 @@
       },
       "readme": {
         "ok": true,
-        "preuve": "1790 caractères",
+        "preuve": "1783 caractères",
         "niveau": "N0",
         "texte": "README : ce que c'est, comment le lancer (≥ 300 caractères)",
         "type": "auto"
@@ -104,14 +104,14 @@
       },
       "liens": {
         "ok": true,
-        "preuve": "79 références",
+        "preuve": "97 références",
         "niveau": "N1",
         "texte": "tout ce qui est cité existe (tools/liens.mjs)",
         "type": "auto"
       },
       "console": {
-        "ok": true,
-        "preuve": "11 page(s) sans erreur",
+        "ok": false,
+        "preuve": "11 erreur(s), ex. arbres-secheresse.html : Unexpected identifier 's'",
         "niveau": "N1",
         "texte": "chaque page s'ouvre sans erreur JS ni ressource en erreur",
         "type": "auto"
@@ -152,8 +152,8 @@
         "type": "auto"
       },
       "robots": {
-        "ok": false,
-        "preuve": "robots.txt, sitemap.xml absent(s)",
+        "ok": true,
+        "preuve": "robots.txt, sitemap.xml",
         "niveau": "N2",
         "texte": "SEO technique : robots.txt et sitemap.xml",
         "type": "auto"
