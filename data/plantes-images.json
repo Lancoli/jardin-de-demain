@@ -1,0 +1,4 @@
+{
+  "_aide": "Clé = nom exact de la récolte. Valeur = { fichier, auteur, licence, source }. Fichier dans assets/plantes/. Rien n'est inventé : une entrée n'existe que si l'image et son crédit sont vérifiés.",
+  "images": {}
+}
