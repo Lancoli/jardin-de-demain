@@ -185,6 +185,7 @@
     .highlight p:last-child { margin-bottom: 0; }
     .highlight strong { color: var(--accent); }
 
+    .table-scroll { overflow-x: auto; max-width: 100%; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -395,7 +396,7 @@
         </div>
 
         <h3>Tableau de pluviométrie par région</h3>
-        <table>
+        <div class="table-scroll" role="region" aria-label="Tableau défilant" tabindex="0"><table>
           <thead>
             <tr>
               <th>Région</th>
@@ -445,12 +446,12 @@
               <td>8 000 - 12 000 L</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2>Systèmes et prix indicatifs</h2>
 
         <h3>Tableau comparatif des solutions</h3>
-        <table>
+        <div class="table-scroll" role="region" aria-label="Tableau défilant" tabindex="0"><table>
           <thead>
             <tr>
               <th>Système</th>
@@ -504,7 +505,7 @@
               <td>Sur mesure, très durable, économique</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <div class="highlight">
           <p><strong>Budget complet :</strong> Prévoir en plus du prix de la cuve : collecteur de gouttière (20-50€), filtres (30-100€), robinets et raccords (20-80€), pompe éventuelle (100-300€). Un système complet de 1000L clé en main coûte entre 300 et 800€.</p>
@@ -513,7 +514,7 @@
         <h2>Tableau d'autonomie</h2>
         <p>Estimation du nombre de jours d'autonomie selon le volume stocké et la surface de jardin à arroser. Hypothèse : arrosage de 5L/m²/semaine en période sèche.</p>
 
-        <table>
+        <div class="table-scroll" role="region" aria-label="Tableau défilant" tabindex="0"><table>
           <thead>
             <tr>
               <th>Volume stocké</th>
@@ -567,7 +568,7 @@
               <td>56 jours</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <div class="highlight">
           <p><strong>Note :</strong> Cette estimation est théorique. L'autonomie réelle dépend des besoins des cultures, du type de sol, du paillage, et de la fréquence de remplissage par les pluies. Un bon paillage peut diviser par 2 les besoins en eau.</p>
