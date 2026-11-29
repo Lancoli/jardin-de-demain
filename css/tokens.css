@@ -1,0 +1,33 @@
+/* Shared tokens: one :root per theme, loaded before each page stylesheet. */
+:root {
+  color-scheme: dark light;
+  --hue: 76;
+  --accent: oklch(93% 0.28 var(--hue));
+  --bg-0: oklch(16% 0.01 var(--hue));
+  --bg-1: oklch(18% 0.01 var(--hue));
+  --bg-2: oklch(20% 0.01 var(--hue));
+  --text: oklch(96% 0.01 var(--hue));
+  --text-secondary: oklch(78% 0.01 var(--hue));
+  --text-tertiary: oklch(68% 0.01 var(--hue));
+  --text-muted: oklch(72% 0.01 var(--hue));
+  --border: color-mix(in oklch, var(--text) 10%, transparent);
+  --shadow-1: 0 8px 24px rgba(0, 0, 0, .3);
+  --shadow-2: 0 12px 32px rgba(0, 0, 0, .4);
+  --text-sm: 0.75rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.563rem;
+}
+
+/* Light theme: pages carrying <html data-theme="clair"> */
+:root[data-theme="clair"] {
+  --hue: 150;
+  --accent: oklch(42% 0.08 var(--hue));
+  --bg-0: oklch(94% 0.02 var(--hue));
+  --bg-1: oklch(96% 0.015 var(--hue));
+  --bg-2: oklch(90% 0.025 var(--hue));
+  --text: oklch(24% 0.01 var(--hue));
+  --text-secondary: oklch(42% 0.01 var(--hue));
+  --text-tertiary: oklch(52% 0.01 var(--hue));
+  --text-muted: oklch(48% 0.01 var(--hue));
+}
