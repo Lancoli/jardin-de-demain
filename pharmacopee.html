@@ -1,61 +1,62 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="clair">
+<html lang="fr" data-i18n-title="pharmacopee.1" data-theme="clair">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:image" content="assets/og-image.png" />
-<meta name="description" content="La pharmacopée du Jardin de demain : fleurs séchées en bocaux, usages traditionnels, précautions et critères de qualité.">
-<meta property="og:title" content="Pharmacopée — Jardin de demain" />
-<meta property="og:description" content="Des fleurs cueillies au bon moment, séchées à l'ombre, rangées en bocaux. Usages traditionnels et précautions." />
+<meta name="description" content="La pharmacopée du Jardin de demain : fleurs séchées en bocaux, usages traditionnels, précautions et critères de qualité." data-i18n-attr="content:pharmacopee.30">
+<meta property="og:title" content="Pharmacopée — Jardin de demain" data-i18n-attr="content:pharmacopee.1" />
+<meta property="og:description" content="Des fleurs cueillies au bon moment, séchées à l'ombre, rangées en bocaux. Usages traditionnels et précautions." data-i18n-attr="content:pharmacopee.31" />
 <meta property="og:type" content="article" />
 <title>Pharmacopée — Jardin de demain</title>
 
 <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/legal.css" />
 <link rel="stylesheet" href="css/pharmacopee.css" />
 </head>
 
 <body>
-  <a class="skip-link" href="#officine">Aller au contenu</a>
+  <a class="skip-link" href="#officine" data-i18n="common.1">Aller au contenu</a>
 
 <div class="container">
   <header class="topbar">
     <a class="brand" href="jardin-de-demain-prototype.html"><span class="brand-mark" aria-hidden="true"></span>Jardin de demain</a>
     <nav aria-label="Navigation">
-      <a href="temps-au-jardin.html">Temps au jardin</a>
-      <a href="calendrier-recoltes.html">Calendrier récoltes</a>
-      <a href="arbres-secheresse.html">Arbres résistants</a>
-      <a href="pharmacopee.html">Pharmacopée</a>
+      <a href="temps-au-jardin.html" data-i18n="common.6">Temps au jardin</a>
+      <a href="calendrier-recoltes.html" data-i18n="common.7">Calendrier récoltes</a>
+      <a href="arbres-secheresse.html" data-i18n="common.8">Arbres résistants</a>
+      <a href="pharmacopee.html" data-i18n="common.9">Pharmacopée</a>
     </nav>
   </header>
 
   <section class="hero">
     <div>
-      <p class="eyebrow">Fleurs · Cueillette · Séchage</p>
-      <h1>La <em>pharmacopée</em> du jardin.</h1>
+      <p class="eyebrow" data-i18n="pharmacopee.2">Fleurs · Cueillette · Séchage</p>
+      <h1 data-i18n-html="pharmacopee.h1">La <em>pharmacopée</em> du jardin.</h1>
     </div>
-    <p>Des fleurs cueillies au bon moment, séchées à l'ombre, rangées en bocaux. Choisis un bocal : sa fiche dit à quoi la plante sert traditionnellement, comment la préparer et quand s'en méfier.</p>
+    <p data-i18n="pharmacopee.4">Des fleurs cueillies au bon moment, séchées à l'ombre, rangées en bocaux. Choisis un bocal : sa fiche dit à quoi la plante sert traditionnellement, comment la préparer et quand s'en méfier.</p>
   </section>
 </div>
 
 <main class="container" id="officine">
 
   <fieldset class="filtres" id="filtres">
-    <legend class="eyebrow">Usage</legend>
+    <legend class="eyebrow" data-i18n="pharmacopee.5">Usage</legend>
   </fieldset>
 
   <div class="officine">
     <div>
       <div class="armoire">
         <div class="fond">
-          <span class="plaque">Fleurs &amp; plantes sèches</span>
+          <span class="plaque" data-i18n="pharmacopee.6">Fleurs &amp; plantes sèches</span>
           <div id="etageres-plantes"></div>
         </div>
       </div>
 
       <div class="armoire">
         <div class="fond">
-          <span class="plaque">Préparations</span>
+          <span class="plaque" data-i18n="pharmacopee.7">Préparations</span>
           <div id="etageres-preparations"></div>
         </div>
       </div>
@@ -63,9 +64,9 @@
 
     <aside class="fiche" id="fiche" aria-live="polite" tabindex="-1">
       <div class="fiche-vide">
-        <p class="eyebrow">Fiche</p>
-        <h2>Choisis un bocal.</h2>
-        <p>Chaque plante a sa fiche : partie utilisée, période de cueillette, usage traditionnel, préparation et précautions.</p>
+        <p class="eyebrow" data-i18n="pharmacopee.8">Fiche</p>
+        <h2 data-i18n="pharmacopee.9">Choisis un bocal.</h2>
+        <p data-i18n="pharmacopee.10">Chaque plante a sa fiche : partie utilisée, période de cueillette, usage traditionnel, préparation et précautions.</p>
       </div>
     </aside>
   </div>
@@ -76,48 +77,49 @@
   <div class="container">
     <div class="bande-tete">
       <div>
-        <p class="eyebrow">La qualité</p>
-        <h2>Ce qu'on regarde <em>dans un bocal</em></h2>
+        <p class="eyebrow" data-i18n="pharmacopee.11">La qualité</p>
+        <h2 data-i18n-html="pharmacopee.h2">Ce qu'on regarde <em>dans un bocal</em></h2>
       </div>
-      <p>Une plante sèche vaut ce que valent sa cueillette, son séchage et sa conservation. Ces repères servent aussi pour acheter ailleurs.</p>
+      <p data-i18n="pharmacopee.13">Une plante sèche vaut ce que valent sa cueillette, son séchage et sa conservation. Ces repères servent aussi pour acheter ailleurs.</p>
     </div>
 
     <ol class="criteres">
       <li>
-        <h3>Le bon stade</h3>
-        <p>Chaque plante a son moment : boutons pour la rose, début de floraison pour le tilleul. Trop tard, la fleur perd l'essentiel.</p>
+        <h3 data-i18n="pharmacopee.14">Le bon stade</h3>
+        <p data-i18n="pharmacopee.15">Chaque plante a son moment : boutons pour la rose, début de floraison pour le tilleul. Trop tard, la fleur perd l'essentiel.</p>
       </li>
       <li>
-        <h3>Loin des routes</h3>
-        <p>Cueillir sur un sol sain, loin des cultures traitées et des bords de route. Jamais de fleurs de fleuriste.</p>
+        <h3 data-i18n="pharmacopee.16">Loin des routes</h3>
+        <p data-i18n="pharmacopee.17">Cueillir sur un sol sain, loin des cultures traitées et des bords de route. Jamais de fleurs de fleuriste.</p>
       </li>
       <li>
-        <h3>Séchée à l'ombre</h3>
-        <p>À l'abri du soleil, dans un endroit aéré, sous 40 °C. Une fleur bien séchée garde sa couleur et son odeur.</p>
+        <h3 data-i18n="pharmacopee.18">Séchée à l'ombre</h3>
+        <p data-i18n="pharmacopee.19">À l'abri du soleil, dans un endroit aéré, sous 40 °C. Une fleur bien séchée garde sa couleur et son odeur.</p>
       </li>
       <li>
-        <h3>Entière plutôt que broyée</h3>
-        <p>Une fleur entière se reconnaît et garde mieux ses arômes qu'une poudre ou un sachet de miettes.</p>
+        <h3 data-i18n="pharmacopee.20">Entière plutôt que broyée</h3>
+        <p data-i18n="pharmacopee.21">Une fleur entière se reconnaît et garde mieux ses arômes qu'une poudre ou un sachet de miettes.</p>
       </li>
       <li>
-        <h3>Au sec, à l'abri de la lumière</h3>
-        <p>Bocal fermé, rangé dans un placard. La lumière et l'humidité décolorent et éventent les fleurs.</p>
+        <h3 data-i18n="pharmacopee.22">Au sec, à l'abri de la lumière</h3>
+        <p data-i18n="pharmacopee.23">Bocal fermé, rangé dans un placard. La lumière et l'humidité décolorent et éventent les fleurs.</p>
       </li>
       <li>
-        <h3>Une étiquette honnête</h3>
-        <p>Nom latin, partie utilisée, lieu et date de cueillette. Et un an, pas plus : passé ce délai, on renouvelle.</p>
+        <h3 data-i18n="pharmacopee.24">Une étiquette honnête</h3>
+        <p data-i18n="pharmacopee.25">Nom latin, partie utilisée, lieu et date de cueillette. Et un an, pas plus : passé ce délai, on renouvelle.</p>
       </li>
     </ol>
   </div>
 </section>
 
 <div class="container">
-  <p class="avertissement">Les usages indiqués sont des usages traditionnels, donnés à titre d'information. Ils ne remplacent pas l'avis d'un médecin ou d'un pharmacien, en particulier pendant la grossesse ou l'allaitement, chez l'enfant, ou avec un traitement en cours.</p>
+  <p class="avertissement" data-i18n="pharmacopee.26">Les usages indiqués sont des usages traditionnels, donnés à titre d'information. Ils ne remplacent pas l'avis d'un médecin ou d'un pharmacien, en particulier pendant la grossesse ou l'allaitement, chez l'enfant, ou avec un traitement en cours.</p>
 
   <footer>
-    <span>Jardin de demain — pharmacopée</span>
-    <a href="../ArchiveBotanique/index.html#vue=grainotheque">Retour à la grainothèque d'Archive Botanique</a>
-    <a href="jardins-vivants.html">Retour au jardin</a>
+    <span data-i18n="pharmacopee.27">Jardin de demain — pharmacopée</span>
+    <a href="../ArchiveBotanique/index.html#vue=grainotheque" data-i18n="pharmacopee.28">Retour à la grainothèque d'Archive Botanique</a>
+    <a href="jardins-vivants.html" data-i18n="pharmacopee.29">Retour au jardin</a>
+    <p class="footer-legal"><a href="confidentialite.html" data-i18n="common.5">Confidentialité</a> · <button type="button" id="lang-switch" class="lang-switch" data-i18n="lang.switch">English</button></p>
   </footer>
 </div>
 
@@ -603,5 +605,7 @@ if (find(initial)) chooseItem(initial, false);
 </script>
 
     <!-- retours:debut --><script src="retours/retours-config.js"></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
+  <script src="js/i18n.js" defer></script>
+  <script src="js/analytics.js" defer></script>
 </body>
 </html>

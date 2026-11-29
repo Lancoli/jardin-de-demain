@@ -1,33 +1,34 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-i18n-title="associations-plantes.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:image" content="assets/og-image.png" />
-  <meta name="description" content="Guide des associations de plantes au potager : compagnonnage, bonnes et mauvaises associations, rotation des cultures." />
-  <meta property="og:title" content="Associations de plantes" />
-  <meta property="og:description" content="Guide du compagnonnage : bonnes et mauvaises associations, rotation des cultures sur 4 ans." />
+  <meta name="description" content="Guide des associations de plantes au potager : compagnonnage, bonnes et mauvaises associations, rotation des cultures." data-i18n-attr="content:associations-plantes.16" />
+  <meta property="og:title" content="Associations de plantes" data-i18n-attr="content:common.35" />
+  <meta property="og:description" content="Guide du compagnonnage : bonnes et mauvaises associations, rotation des cultures sur 4 ans." data-i18n-attr="content:associations-plantes.17" />
   <meta property="og:type" content="article" />
   <title>Associations de plantes — Jardin de demain</title>
   <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/legal.css" />
   <link rel="stylesheet" href="css/associations-plantes.css" />
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <a class="skip-link" href="#contenu" data-i18n="common.1">Aller au contenu</a>
   <header>
     <div class="container">
       <div class="nav">
         <a href="jardin-de-demain-prototype.html" class="brand">
           <div class="brand-mark"></div>
-          <span>Jardin de demain</span>
+          <span data-i18n="common.2">Jardin de demain</span>
         </a>
         <nav>
-          <a href="temps-au-jardin.html">Temps au jardin</a>
-          <a href="calendrier-recoltes.html">Calendrier récoltes</a>
-          <a href="associations-plantes.html">Associations</a>
-          <a href="arbres-secheresse.html">Arbres résistants</a>
-          <a href="pharmacopee.html">Pharmacopée</a>
+          <a href="temps-au-jardin.html" data-i18n="common.6">Temps au jardin</a>
+          <a href="calendrier-recoltes.html" data-i18n="common.7">Calendrier récoltes</a>
+          <a href="associations-plantes.html" data-i18n="associations-plantes.2">Associations</a>
+          <a href="arbres-secheresse.html" data-i18n="common.8">Arbres résistants</a>
+          <a href="pharmacopee.html" data-i18n="common.9">Pharmacopée</a>
         </nav>
       </div>
     </div>
@@ -35,22 +36,22 @@
 
   <div class="hero">
     <div class="container">
-      <p class="eyebrow">Compagnonnage & rotation</p>
-      <h1>Associations de plantes</h1>
-      <p class="lead">Optimiser les cultures du potager grâce aux associations bénéfiques et éviter les incompatibilités.</p>
+      <p class="eyebrow" data-i18n="associations-plantes.3">Compagnonnage & rotation</p>
+      <h1 data-i18n="common.35">Associations de plantes</h1>
+      <p class="lead" data-i18n="associations-plantes.4">Optimiser les cultures du potager grâce aux associations bénéfiques et éviter les incompatibilités.</p>
     </div>
   </div>
 
   <main id="contenu">
     <div class="container">
       <div class="intro">
-        <p><strong>Pourquoi associer les plantes :</strong></p>
-        <p>Certaines plantes cultivées ensemble se protègent mutuellement (répulsion de ravageurs), s'entraident (fixation d'azote, ombrage), ou optimisent l'espace (racines à différentes profondeurs). À l'inverse, certaines associations sont néfastes : compétition pour nutriments, allélopathie, attraction des mêmes maladies.</p>
-        <p><strong>Rotation des cultures :</strong> Ne jamais cultiver la même famille au même endroit deux années de suite. Évite épuisement du sol et accumulation de maladies spécifiques.</p>
+        <p data-i18n-html="associations-plantes.h1"><strong>Pourquoi associer les plantes :</strong></p>
+        <p data-i18n="associations-plantes.6">Certaines plantes cultivées ensemble se protègent mutuellement (répulsion de ravageurs), s'entraident (fixation d'azote, ombrage), ou optimisent l'espace (racines à différentes profondeurs). À l'inverse, certaines associations sont néfastes : compétition pour nutriments, allélopathie, attraction des mêmes maladies.</p>
+        <p data-i18n-html="associations-plantes.h2"><strong>Rotation des cultures :</strong> Ne jamais cultiver la même famille au même endroit deux années de suite. Évite épuisement du sol et accumulation de maladies spécifiques.</p>
       </div>
 
       <div class="search-box">
-        <label for="search" class="visually-hidden">Rechercher une plante</label>
+        <label for="search" class="visually-hidden" data-i18n="associations-plantes.8">Rechercher une plante</label>
         <input type="text" class="search-input" id="search" placeholder="Rechercher une plante (tomate, carotte…)" aria-label="Rechercher une plante">
         <span class="search-icon" aria-hidden="true">🔍</span>
       </div>
@@ -58,85 +59,85 @@
       <div class="plant-grid" id="plants"></div>
 
       <div class="rotation-section">
-        <h2>Rotation sur 4 ans</h2>
-        <p style="color: var(--text-muted); margin-bottom: 24px;">Exemple de rotation classique pour un potager divisé en 4 parcelles. Chaque famille tourne d'une parcelle chaque année.</p>
+        <h2 data-i18n="associations-plantes.9">Rotation sur 4 ans</h2>
+        <p style="color: var(--text-muted); margin-bottom: 24px;" data-i18n="associations-plantes.10">Exemple de rotation classique pour un potager divisé en 4 parcelles. Chaque famille tourne d'une parcelle chaque année.</p>
 
         <div class="rotation-grid">
-          <div class="rotation-cell header">Parcelle 1</div>
-          <div class="rotation-cell header">Parcelle 2</div>
-          <div class="rotation-cell header">Parcelle 3</div>
-          <div class="rotation-cell header">Parcelle 4</div>
+          <div class="rotation-cell header" data-i18n="div.11">Parcelle 1</div>
+          <div class="rotation-cell header" data-i18n="div.12">Parcelle 2</div>
+          <div class="rotation-cell header" data-i18n="div.13">Parcelle 3</div>
+          <div class="rotation-cell header" data-i18n="div.14">Parcelle 4</div>
 
           <div class="rotation-cell">
-            <div class="year">Année 1</div>
-            <div class="crops">Légumes-feuilles<br><small>(Choux, salades, épinards)</small></div>
+            <div class="year" data-i18n="div.15">Année 1</div>
+            <div class="crops" data-i18n-html="associations-plantes.h3">Légumes-feuilles<br><small>(Choux, salades, épinards)</small></div>
           </div>
           <div class="rotation-cell">
-            <div class="year">Année 1</div>
-            <div class="crops">Légumes-fruits<br><small>(Tomates, courges, poivrons)</small></div>
+            <div class="year" data-i18n="div.15">Année 1</div>
+            <div class="crops" data-i18n-html="associations-plantes.h4">Légumes-fruits<br><small>(Tomates, courges, poivrons)</small></div>
           </div>
           <div class="rotation-cell">
-            <div class="year">Année 1</div>
-            <div class="crops">Légumes-racines<br><small>(Carottes, betteraves, radis)</small></div>
+            <div class="year" data-i18n="div.15">Année 1</div>
+            <div class="crops" data-i18n-html="associations-plantes.h5">Légumes-racines<br><small>(Carottes, betteraves, radis)</small></div>
           </div>
           <div class="rotation-cell">
-            <div class="year">Année 1</div>
-            <div class="crops">Légumineuses<br><small>(Haricots, pois, fèves)</small></div>
-          </div>
-
-          <div class="rotation-cell">
-            <div class="year">Année 2</div>
-            <div class="crops">Légumineuses</div>
-          </div>
-          <div class="rotation-cell">
-            <div class="year">Année 2</div>
-            <div class="crops">Légumes-feuilles</div>
-          </div>
-          <div class="rotation-cell">
-            <div class="year">Année 2</div>
-            <div class="crops">Légumes-fruits</div>
-          </div>
-          <div class="rotation-cell">
-            <div class="year">Année 2</div>
-            <div class="crops">Légumes-racines</div>
+            <div class="year" data-i18n="div.15">Année 1</div>
+            <div class="crops" data-i18n-html="associations-plantes.h6">Légumineuses<br><small>(Haricots, pois, fèves)</small></div>
           </div>
 
           <div class="rotation-cell">
-            <div class="year">Année 3</div>
-            <div class="crops">Légumes-racines</div>
+            <div class="year" data-i18n="div.16">Année 2</div>
+            <div class="crops" data-i18n="div.17">Légumineuses</div>
           </div>
           <div class="rotation-cell">
-            <div class="year">Année 3</div>
-            <div class="crops">Légumineuses</div>
+            <div class="year" data-i18n="div.16">Année 2</div>
+            <div class="crops" data-i18n="div.18">Légumes-feuilles</div>
           </div>
           <div class="rotation-cell">
-            <div class="year">Année 3</div>
-            <div class="crops">Légumes-feuilles</div>
+            <div class="year" data-i18n="div.16">Année 2</div>
+            <div class="crops" data-i18n="div.19">Légumes-fruits</div>
           </div>
           <div class="rotation-cell">
-            <div class="year">Année 3</div>
-            <div class="crops">Légumes-fruits</div>
+            <div class="year" data-i18n="div.16">Année 2</div>
+            <div class="crops" data-i18n="div.20">Légumes-racines</div>
           </div>
 
           <div class="rotation-cell">
-            <div class="year">Année 4</div>
-            <div class="crops">Légumes-fruits</div>
+            <div class="year" data-i18n="div.21">Année 3</div>
+            <div class="crops" data-i18n="div.20">Légumes-racines</div>
           </div>
           <div class="rotation-cell">
-            <div class="year">Année 4</div>
-            <div class="crops">Légumes-racines</div>
+            <div class="year" data-i18n="div.21">Année 3</div>
+            <div class="crops" data-i18n="div.17">Légumineuses</div>
           </div>
           <div class="rotation-cell">
-            <div class="year">Année 4</div>
-            <div class="crops">Légumineuses</div>
+            <div class="year" data-i18n="div.21">Année 3</div>
+            <div class="crops" data-i18n="div.18">Légumes-feuilles</div>
           </div>
           <div class="rotation-cell">
-            <div class="year">Année 4</div>
-            <div class="crops">Légumes-feuilles</div>
+            <div class="year" data-i18n="div.21">Année 3</div>
+            <div class="crops" data-i18n="div.19">Légumes-fruits</div>
+          </div>
+
+          <div class="rotation-cell">
+            <div class="year" data-i18n="div.22">Année 4</div>
+            <div class="crops" data-i18n="div.19">Légumes-fruits</div>
+          </div>
+          <div class="rotation-cell">
+            <div class="year" data-i18n="div.22">Année 4</div>
+            <div class="crops" data-i18n="div.20">Légumes-racines</div>
+          </div>
+          <div class="rotation-cell">
+            <div class="year" data-i18n="div.22">Année 4</div>
+            <div class="crops" data-i18n="div.17">Légumineuses</div>
+          </div>
+          <div class="rotation-cell">
+            <div class="year" data-i18n="div.22">Année 4</div>
+            <div class="crops" data-i18n="div.18">Légumes-feuilles</div>
           </div>
         </div>
 
-        <div class="rotation-note">
+        <div class="rotation-note" data-i18n-html="associations-plantes.h7">
           <strong>Avantages :</strong> Prévention des maladies, équilibre nutritif du sol (légumineuses enrichissent en azote pour les feuilles gourmandes), rupture du cycle des ravageurs spécifiques. Engrais vert possible en hiver sur parcelles légumes-racines.
         </div>
       </div>
@@ -145,8 +146,9 @@
 
   <footer>
     <div class="container">
-      <p>Jardin de demain — Pour une agriculture résiliente et nourricière</p>
+      <p data-i18n="common.34">Jardin de demain — Pour une agriculture résiliente et nourricière</p>
     </div>
+    <p class="footer-legal"><a href="confidentialite.html" data-i18n="common.5">Confidentialité</a> · <button type="button" id="lang-switch" class="lang-switch" data-i18n="lang.switch">English</button></p>
   </footer>
 
   <script>
@@ -342,5 +344,7 @@
     renderPlants();
   </script>
     <!-- retours:debut --><script src="retours/retours-config.js"></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
+  <script src="js/i18n.js" defer></script>
+  <script src="js/analytics.js" defer></script>
 </body>
 </html>

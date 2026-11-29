@@ -45,7 +45,7 @@ for (const htmlFile of htmlFiles) {
   }
 
   // Check for title
-  if (!html.match(/<title>[^<]+<\/title>/)) {
+  if (!html.match(/<title(\s[^>]*)?>[^<]+<\/title>/)) {
     pageFailures.push('Missing or empty title tag');
   }
 

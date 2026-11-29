@@ -39,8 +39,8 @@ if (existsSync(indexPath)) {
     checks.push('Missing DOCTYPE declaration');
   }
 
-  // Check for title
-  if (!html.includes('<title>Jardin de demain')) {
+  // Check for title (the <title> may carry a data-i18n attribute)
+  if (!/<title[^>]*>Jardin de demain/.test(html)) {
     checks.push('Missing or incorrect title');
   }
 

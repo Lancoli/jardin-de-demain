@@ -1,25 +1,26 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-i18n-title="404.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="/JardinDeDemain/assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:image" content="/JardinDeDemain/assets/og-image.png" />
-  <meta name="description" content="Cette page n’existe pas sur Jardin de demain. Retour à l’accueil et aux guides." />
-  <meta property="og:title" content="Page introuvable — Jardin de demain" />
-  <meta property="og:description" content="Outils pratiques et ressources pour cultiver un jardin résilient face au changement climatique. Calendriers, guides techniques et fiches détaillées." />
+  <meta name="description" content="Cette page n’existe pas sur Jardin de demain. Retour à l’accueil et aux guides." data-i18n-attr="content:404.5" />
+  <meta property="og:title" content="Page introuvable — Jardin de demain" data-i18n-attr="content:404.1" />
+  <meta property="og:description" content="Outils pratiques et ressources pour cultiver un jardin résilient face au changement climatique. Calendriers, guides techniques et fiches détaillées." data-i18n-attr="content:404.6" />
   <meta property="og:type" content="website" />
   <title>Page introuvable — Jardin de demain</title>
   <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/legal.css" />
   <link rel="stylesheet" href="css/404.css" />
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <a class="skip-link" href="#contenu" data-i18n="common.1">Aller au contenu</a>
   <header>
     <div class="container">
       <a href="/JardinDeDemain/index.html" class="brand">
         <div class="brand-mark"></div>
-        <span>Jardin de demain</span>
+        <span data-i18n="common.2">Jardin de demain</span>
       </a>
     </div>
   </header>
@@ -27,10 +28,10 @@
   <main id="contenu">
     <div class="hero">
       <div class="container">
-        <p class="eyebrow">Erreur 404</p>
-        <h1>Cette page n’a pas germé</h1>
-        <p class="lead">L’adresse demandée n’existe pas ou a été déplacée. Les guides et calendriers sont tous accessibles depuis l’accueil.</p>
-        <p class="lead"><a href="/JardinDeDemain/index.html" style="color: var(--accent); text-decoration: underline;">Retour à l’accueil</a></p>
+        <p class="eyebrow" data-i18n="404.2">Erreur 404</p>
+        <h1 data-i18n="404.3">Cette page n’a pas germé</h1>
+        <p class="lead" data-i18n="404.4">L’adresse demandée n’existe pas ou a été déplacée. Les guides et calendriers sont tous accessibles depuis l’accueil.</p>
+        <p class="lead"><a href="/JardinDeDemain/index.html" style="color: var(--accent); text-decoration: underline;" data-i18n="common.3">Retour à l’accueil</a></p>
       </div>
     </div>
   </main>
@@ -38,10 +39,13 @@
   <footer>
     <div class="container">
       <div class="footer-content">
-        <p><strong>Jardin de demain</strong></p>
-        <p>Pour une agriculture résiliente et nourricière</p>
+        <p data-i18n-html="404.h1"><strong>Jardin de demain</strong></p>
+        <p data-i18n="common.4">Pour une agriculture résiliente et nourricière</p>
       </div>
     </div>
+    <p class="footer-legal"><a href="/JardinDeDemain/confidentialite.html" data-i18n="common.5">Confidentialité</a> · <button type="button" id="lang-switch" class="lang-switch" data-i18n="lang.switch">English</button></p>
   </footer>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/analytics.js" defer></script>
 </body>
 </html>

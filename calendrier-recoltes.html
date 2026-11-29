@@ -1,32 +1,33 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-i18n-title="calendrier-recoltes.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:image" content="assets/og-image.png" />
-  <meta name="description" content="Calendrier des récoltes : quels légumes et fruits récolter chaque mois de l'année." />
-  <meta property="og:title" content="Calendrier des récoltes" />
-  <meta property="og:description" content="Découvre mois par mois quels légumes, fruits et plantes aromatiques récolter dans ton jardin." />
+  <meta name="description" content="Calendrier des récoltes : quels légumes et fruits récolter chaque mois de l'année." data-i18n-attr="content:calendrier-recoltes.5" />
+  <meta property="og:title" content="Calendrier des récoltes" data-i18n-attr="content:common.36" />
+  <meta property="og:description" content="Découvre mois par mois quels légumes, fruits et plantes aromatiques récolter dans ton jardin." data-i18n-attr="content:common.37" />
   <meta property="og:type" content="article" />
   <title>Calendrier des récoltes — Jardin de demain</title>
   <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/legal.css" />
   <link rel="stylesheet" href="css/calendrier-recoltes.css" />
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <a class="skip-link" href="#contenu" data-i18n="common.1">Aller au contenu</a>
   <header>
     <div class="container">
       <div class="nav">
         <a href="jardin-de-demain-prototype.html" class="brand">
           <div class="brand-mark"></div>
-          <span>Jardin de demain</span>
+          <span data-i18n="common.2">Jardin de demain</span>
         </a>
         <nav>
-          <a href="temps-au-jardin.html">Temps au jardin</a>
-          <a href="calendrier-recoltes.html">Calendrier récoltes</a>
-          <a href="arbres-secheresse.html">Arbres résistants</a>
-          <a href="pharmacopee.html">Pharmacopée</a>
+          <a href="temps-au-jardin.html" data-i18n="common.6">Temps au jardin</a>
+          <a href="calendrier-recoltes.html" data-i18n="common.7">Calendrier récoltes</a>
+          <a href="arbres-secheresse.html" data-i18n="common.8">Arbres résistants</a>
+          <a href="pharmacopee.html" data-i18n="common.9">Pharmacopée</a>
         </nav>
       </div>
     </div>
@@ -34,18 +35,18 @@
 
   <div class="hero">
     <div class="container">
-      <p class="eyebrow">Fonctionnalité phare</p>
-      <h1>Calendrier des récoltes</h1>
-      <p class="lead">Découvre mois par mois quels légumes, fruits et plantes aromatiques récolter dans ton jardin.</p>
+      <p class="eyebrow" data-i18n="calendrier-recoltes.2">Fonctionnalité phare</p>
+      <h1 data-i18n="common.36">Calendrier des récoltes</h1>
+      <p class="lead" data-i18n="common.37">Découvre mois par mois quels légumes, fruits et plantes aromatiques récolter dans ton jardin.</p>
     </div>
   </div>
 
   <main id="contenu">
     <div class="container">
       <div class="intro">
-        <p><strong>Comment utiliser ce calendrier :</strong></p>
-        <p>Chaque mois indique les cultures principales à récolter. Les périodes peuvent varier selon ta région et le climat. Ce calendrier est indicatif et basé sur un climat tempéré français.</p>
-        <p>Les récoltes listées sont celles qui arrivent à maturité ce mois-ci. Certaines cultures peuvent être récoltées sur plusieurs mois.</p>
+        <p data-i18n-html="calendrier-recoltes.h1"><strong>Comment utiliser ce calendrier :</strong></p>
+        <p data-i18n="calendrier-recoltes.3">Chaque mois indique les cultures principales à récolter. Les périodes peuvent varier selon ta région et le climat. Ce calendrier est indicatif et basé sur un climat tempéré français.</p>
+        <p data-i18n="calendrier-recoltes.4">Les récoltes listées sont celles qui arrivent à maturité ce mois-ci. Certaines cultures peuvent être récoltées sur plusieurs mois.</p>
       </div>
 
       <div class="calendar-grid" id="calendar"></div>
@@ -55,8 +56,9 @@
 
   <footer>
     <div class="container">
-      <p>Jardin de demain — Pour une agriculture résiliente et nourricière</p>
+      <p data-i18n="common.34">Jardin de demain — Pour une agriculture résiliente et nourricière</p>
     </div>
+    <p class="footer-legal"><a href="confidentialite.html" data-i18n="common.5">Confidentialité</a> · <button type="button" id="lang-switch" class="lang-switch" data-i18n="lang.switch">English</button></p>
   </footer>
 
   <script>
@@ -347,5 +349,7 @@
       .finally(buildCalendar);
   </script>
     <!-- retours:debut --><script src="retours/retours-config.js"></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
+  <script src="js/i18n.js" defer></script>
+  <script src="js/analytics.js" defer></script>
 </body>
 </html>
