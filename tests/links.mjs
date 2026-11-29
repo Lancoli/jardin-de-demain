@@ -60,9 +60,9 @@ function resolveLink(url, fromFile) {
   if (url.includes('?')) url = url.split('?')[0]; // remove query string
   if (url.includes('#')) url = url.split('#')[0]; // remove fragment
 
-  // URLs starting with / are relative to ROOT
+  // URLs starting with / are relative to ROOT; the deployment prefix (/JardinDeDemain/, used by 404.html) is removed
   if (url.startsWith('/')) {
-    return join(ROOT, url);
+    return join(ROOT, url.replace(/^\/JardinDeDemain\//, '/'));
   }
 
   // Otherwise relative to the HTML file's directory
