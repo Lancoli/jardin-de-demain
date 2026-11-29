@@ -23,7 +23,7 @@
       "id": "auto-git",
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
-      "preuve": "1 fichier(s) non commité(s)",
+      "preuve": "2 fichier(s) non commité(s)",
       "fait": false,
       "auto": true,
       "fait_le": "2026-11-26T20:05:34.143Z"
@@ -32,8 +32,8 @@
       "id": "auto-github",
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
-      "preuve": "2 commit(s) non poussé(s)",
-      "fait": true,
+      "preuve": "3 commit(s) non poussé(s)",
+      "fait": false,
       "auto": true,
       "fait_le": "2026-11-27T08:47:03.365Z"
     },
@@ -66,24 +66,25 @@
     }
   ],
   "etat": {
-    "date": "2026-11-28T17:17:13.549Z",
+    "date": "2026-11-29T03:26:52.878Z",
     "niveau": null,
     "prochain": "N0",
     "bloque": [
-      "git"
+      "git",
+      "github"
     ],
     "humain": {},
     "criteres": {
       "git": {
         "ok": false,
-        "preuve": "1 fichier(s) non commité(s)",
+        "preuve": "2 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "auto"
       },
       "github": {
-        "ok": true,
-        "preuve": "Lancoli/jardin-de-demain.git",
+        "ok": false,
+        "preuve": "3 commit(s) non poussé(s)",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "auto"
@@ -104,7 +105,7 @@
       },
       "liens": {
         "ok": true,
-        "preuve": "97 références",
+        "preuve": "126 références",
         "niveau": "N1",
         "texte": "tout ce qui est cité existe (tools/liens.mjs)",
         "type": "auto"
@@ -125,7 +126,7 @@
       },
       "remplissage": {
         "ok": true,
-        "preuve": "11 page(s)",
+        "preuve": "17 page(s)",
         "niveau": "N1",
         "texte": "pas de texte provisoire visible (lorem, TODO, à compléter)",
         "type": "auto"
@@ -146,7 +147,7 @@
       },
       "meta": {
         "ok": false,
-        "preuve": "11/11 page(s) incomplète(s) — arbres-secheresse.html : favicon, og:image",
+        "preuve": "17/17 page(s) incomplète(s) — arbres-secheresse.html : favicon, og:image",
         "niveau": "N2",
         "texte": "lang, title, description, viewport, favicon, og:image sur chaque page",
         "type": "auto"
