@@ -49,9 +49,9 @@ if ! grep -q "brand-mark" index.html; then
 fi
 
 # Check for tools grid (main content)
-if ! grep -q "tools-grid" index.html; then
+if ! grep -q "service-grid" index.html; then
   echo -e "${RED}✗${NC}"
-  echo "    Error: Missing tools grid"
+  echo "    Error: Missing services grid"
   errors=$((errors + 1))
 fi
 

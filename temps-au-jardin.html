@@ -13,20 +13,26 @@
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/legal.css" />
   <link rel="stylesheet" href="css/temps-au-jardin.css" />
+  <link rel="stylesheet" href="css/nav.css" />
 </head>
 <body>
   <a class="skip-link" href="#contenu" data-i18n="common.1">Aller au contenu</a>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="jardin-de-demain-prototype.html"><span class="brand-mark"></span>Jardin de demain</a>
-      <nav aria-label="Navigation principale">
-        <a href="temps-au-jardin.html" data-i18n="common.6">Temps au jardin</a>
-        <a href="calendrier-recoltes.html" data-i18n="common.7">Calendrier récoltes</a>
-        <a href="arbres-secheresse.html" data-i18n="common.8">Arbres résistants</a>
-        <a href="pharmacopee.html" data-i18n="common.9">Pharmacopée</a>
-      </nav>
-    </div>
+  <!-- nav:debut -->
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span data-i18n="common.2">Jardin de demain</span></a>
+    <nav class="menu" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
+      <ul>
+      <li><details class="menu-group"><summary data-i18n="nav.calendriers">Calendriers</summary>
+        <ul><li><a href="calendrier-recoltes.html" data-i18n="common.36">Calendrier des récoltes</a></li><li><a href="calendrier-semis.html" data-i18n="nav.semis">Calendrier des semis</a></li></ul></details></li>
+      <li><details class="menu-group"><summary data-i18n="nav.fiches">Fiches</summary>
+        <ul><li><a href="arbres-secheresse.html" data-i18n="nav.arbres">Arbres résistants à la sécheresse</a></li><li class="menu-sub"><a href="fiche-olivier.html" data-i18n="nav.olivier">Olivier</a></li><li class="menu-sub"><a href="fiche-amandier.html" data-i18n="nav.amandier">Amandier</a></li><li class="menu-sub"><a href="fiche-figuier.html" data-i18n="nav.figuier">Figuier</a></li><li class="menu-sub"><a href="fiche-grenadier.html" data-i18n="nav.grenadier">Grenadier</a></li><li class="menu-sub"><a href="fiche-jujubier.html" data-i18n="nav.jujubier">Jujubier</a></li><li><a href="plantes-nurses.html" data-i18n="common.65">Plantes nurses</a></li><li><a href="pharmacopee.html" data-i18n="common.9">Pharmacopée</a></li></ul></details></li>
+      <li><details class="menu-group"><summary class="is-here" data-i18n="nav.methodo">Méthodologie</summary>
+        <ul><li><a href="temps-au-jardin.html" data-i18n="common.6" aria-current="page">Temps au jardin</a></li><li><a href="recuperation-eau.html" data-i18n="common.72">Récupération d'eau de pluie</a></li><li><a href="semis-arbres.html" data-i18n="common.69">Semer ses arbres</a></li><li><a href="guide-paillage.html" data-i18n="common.62">Guide du paillage</a></li><li><a href="associations-plantes.html" data-i18n="common.35">Associations de plantes</a></li></ul></details></li>
+      </ul>
+    </nav>
   </header>
+  <script src="js/nav.js" defer></script>
+  <!-- nav:fin -->
 
   <main id="contenu">
     <section class="hero">

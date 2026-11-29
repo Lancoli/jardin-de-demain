@@ -50,8 +50,8 @@ if (existsSync(indexPath)) {
   }
 
   // Check for tools grid (main content)
-  if (!html.includes('tools-grid')) {
-    checks.push('Missing tools grid');
+  if (!html.includes('service-grid')) {
+    checks.push('Missing services grid');
   }
 
   if (checks.length === 0) {
@@ -78,7 +78,7 @@ const pages = [
   'pharmacopee.html',
   'jardins-vivants.html',
   'temps-au-jardin.html',
-  'jardin-de-demain-prototype.html'
+  'index.html'
 ];
 
 const missing = [];

@@ -7,6 +7,11 @@ Guides to garden for a changing climate (see [README.md](README.md)). Shared rul
 - **Low-cost approach**: every guide must be doable without expensive equipment, in a private garden.
 - **Invent nothing in botany**: a sowing date, a companion planting or a medicinal property comes from a cited
   source. When in doubt, write less.
+- **Tree and header**: `index.html` is the client landing (services, method, contact). Every other page is reached
+  from the shared header written by `node tools/nav.mjs` (menus Calendriers / Fiches / Méthodologie, tree in its
+  `MENU`); never edit a header by hand between `<!-- nav:debut -->` and `<!-- nav:fin -->`. A new page = one line in
+  `MENU`, then rerun the tool (`--check` runs in `npm test`).
+- **Background**: `js/particules.js` (pollen, petals, leaves with depth of field) is loaded by `index.html` only for now.
 - **Styles live in `css/`**: one `css/<page>.css` per page (`css/legal.css` for the legal pages), all on the shared
   `css/tokens.css` (oklch colours from `--hue`). Measured by `node tools/design-lint.mjs JardinDeDemain` (from the root).
 - `tools/replace-css-vars.mjs`, `tools/finish-css-vars.mjs`, `tools/migrate-to-oklch.mjs`: one-off migration scripts,

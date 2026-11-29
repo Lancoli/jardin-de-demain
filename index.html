@@ -1,229 +1,191 @@
 <!DOCTYPE html>
-<html lang="fr" data-i18n-title="index.1">
+<html lang="fr" data-i18n-title="index.title" data-theme="clair">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:image" content="assets/og-image.png" />
-  <meta name="description" content="Jardin de demain — Outils et ressources pour un jardinage résilient face au changement climatique." data-i18n-attr="content:index.2" />
-  <meta property="og:title" content="Jardin de demain — Accueil" data-i18n-attr="content:index.1" />
-  <meta property="og:description" content="Outils pratiques et ressources pour cultiver un jardin résilient face au changement climatique. Calendriers, guides techniques et fiches détaillées." data-i18n-attr="content:index.3" />
+  <meta name="description" content="Jardin de demain — horticulture, agronomie, paysage et expérimentation." data-i18n-attr="content:index.12" />
+  <meta property="og:title" content="Jardin de demain" data-i18n-attr="content:common.2" />
+  <meta property="og:description" content="Horticulture, agronomie, paysage et expérimentation. Landing page prototype." data-i18n-attr="content:index.13" />
   <meta property="og:type" content="website" />
   <title>Jardin de demain — Accueil</title>
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/legal.css" />
   <link rel="stylesheet" href="css/index.css" />
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebSite","name":"Jardin de demain","inLanguage":"fr","description":"Outils pratiques et ressources pour cultiver un jardin résilient face au changement climatique. Calendriers, guides techniques et fiches détaillées."}
-  </script>
+  <link rel="stylesheet" href="css/nav.css" />
 </head>
 <body>
-  <a class="skip-link" href="#contenu" data-i18n="common.1">Aller au contenu</a>
-  <header>
-    <div class="container">
-      <a href="index.html" class="brand">
-        <div class="brand-mark"></div>
-        <span data-i18n="common.2">Jardin de demain</span>
-      </a>
-    </div>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <!-- nav:debut -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-current="page"><span class="brand-mark" aria-hidden="true"></span><span data-i18n="common.2">Jardin de demain</span></a>
+    <nav class="menu" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
+      <ul>
+      <li><details class="menu-group"><summary data-i18n="nav.calendriers">Calendriers</summary>
+        <ul><li><a href="calendrier-recoltes.html" data-i18n="common.36">Calendrier des récoltes</a></li><li><a href="calendrier-semis.html" data-i18n="nav.semis">Calendrier des semis</a></li></ul></details></li>
+      <li><details class="menu-group"><summary data-i18n="nav.fiches">Fiches</summary>
+        <ul><li><a href="arbres-secheresse.html" data-i18n="nav.arbres">Arbres résistants à la sécheresse</a></li><li class="menu-sub"><a href="fiche-olivier.html" data-i18n="nav.olivier">Olivier</a></li><li class="menu-sub"><a href="fiche-amandier.html" data-i18n="nav.amandier">Amandier</a></li><li class="menu-sub"><a href="fiche-figuier.html" data-i18n="nav.figuier">Figuier</a></li><li class="menu-sub"><a href="fiche-grenadier.html" data-i18n="nav.grenadier">Grenadier</a></li><li class="menu-sub"><a href="fiche-jujubier.html" data-i18n="nav.jujubier">Jujubier</a></li><li><a href="plantes-nurses.html" data-i18n="common.65">Plantes nurses</a></li><li><a href="pharmacopee.html" data-i18n="common.9">Pharmacopée</a></li></ul></details></li>
+      <li><details class="menu-group"><summary data-i18n="nav.methodo">Méthodologie</summary>
+        <ul><li><a href="temps-au-jardin.html" data-i18n="common.6">Temps au jardin</a></li><li><a href="recuperation-eau.html" data-i18n="common.72">Récupération d'eau de pluie</a></li><li><a href="semis-arbres.html" data-i18n="common.69">Semer ses arbres</a></li><li><a href="guide-paillage.html" data-i18n="common.62">Guide du paillage</a></li><li><a href="associations-plantes.html" data-i18n="common.35">Associations de plantes</a></li></ul></details></li>
+      </ul>
+    </nav>
   </header>
-
-  <div class="hero">
-    <div class="container">
-      <p class="eyebrow" data-i18n="common.10">Adaptation climatique</p>
-      <h1 data-i18n="index.4">Des jardins prêts pour demain</h1>
-      <p class="lead" data-i18n="index.3">Outils pratiques et ressources pour cultiver un jardin résilient face au changement climatique. Calendriers, guides techniques et fiches détaillées.</p>
-    </div>
-  </div>
+  <script src="js/nav.js" defer></script>
+  <!-- nav:fin -->
 
   <main id="contenu">
-    <div class="container">
-      <!-- Interactive tools -->
-      <section class="section">
-        <div class="section-header">
-          <h2 data-i18n="index.5">Outils interactifs</h2>
-          <p data-i18n="index.6">Calendriers et calculateurs pour planifier votre jardin</p>
+    <section class="hero">
+      <div class="eyebrow" data-i18n="index.14">Horticulture · Agronomie · Paysage</div>
+      <h1 data-i18n-html="index.15">Des jardins prêts pour <em>demain.</em></h1>
+      <p data-i18n="index.16">Concevoir des jardins nourriciers et ornementaux, adaptés aux évolutions climatiques et à leur milieu.</p>
+      <a class="button" href="#services" data-i18n="index.17">Découvrir les services ↗</a>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="index.18">01 · Ce que je propose</div>
+          <h2 data-i18n-html="index.19">Des jardins à penser, planter et <em>faire évoluer.</em></h2>
+          <p data-i18n="index.20">Une approche associant étude du milieu, conception végétale, accompagnement et bilan.</p>
         </div>
 
-        <div class="tools-grid">
-          <article class="tool-card type-calendrier">
-            <div class="tool-icon">📅</div>
-            <h3 class="tool-name" data-i18n="common.36">Calendrier des récoltes</h3>
-            <p class="tool-desc" data-i18n="common.37">Découvre mois par mois quels légumes, fruits et plantes aromatiques récolter dans ton jardin.</p>
-            <div class="tool-tags" data-i18n-html="index.h1">
-              <span class="tool-tag">12 mois</span>
-              <span class="tool-tag">Icônes visuelles</span>
-              <span class="tool-tag">Ligne du temps</span>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">⌕</div>
+            <div>
+              <div class="service-number">01</div>
+              <h3 data-i18n="index.1">Étude du jardin</h3>
+              <p data-i18n="index.21">Comprendre le terrain, l'eau, le sol, l'exposition et les usages.</p>
             </div>
-            <a href="calendrier-recoltes.html" class="tool-link" data-i18n="index.10">Ouvrir le calendrier →</a>
           </article>
 
-          <article class="tool-card type-calendrier">
-            <div class="tool-icon">🌱</div>
-            <h3 class="tool-name" data-i18n="index.11">Calendrier des semis</h3>
-            <p class="tool-desc" data-i18n="index.12">Quoi semer et planter mois par mois pour un potager productif toute l'année.</p>
-            <div class="tool-tags" data-i18n-html="index.h2">
-              <span class="tool-tag">Semis & plantations</span>
-              <span class="tool-tag">Sous abri / pleine terre</span>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">✳</div>
+            <div>
+              <div class="service-number">02</div>
+              <h3 data-i18n="index.2">Conception végétale</h3>
+              <p data-i18n="index.22">Imaginer des plantations nourricières et ornementales adaptées au contexte.</p>
             </div>
-            <a href="calendrier-semis.html" class="tool-link" data-i18n="index.10">Ouvrir le calendrier →</a>
           </article>
 
-          <article class="tool-card type-calculateur">
-            <div class="tool-icon">⏱️</div>
-            <h3 class="tool-name" data-i18n="common.6">Temps au jardin</h3>
-            <p class="tool-desc" data-i18n="index.15">Calculateur pour estimer le temps d'installation et d'entretien selon la surface de votre jardin.</p>
-            <div class="tool-tags" data-i18n-html="index.h3">
-              <span class="tool-tag">Calculateur</span>
-              <span class="tool-tag">Notice détaillée</span>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">⌁</div>
+            <div>
+              <div class="service-number">03</div>
+              <h3 data-i18n="index.3">Chantier participatif</h3>
+              <p data-i18n="index.23">Planter, aménager et apprendre ensemble, selon les besoins du projet.</p>
             </div>
-            <a href="temps-au-jardin.html" class="tool-link" data-i18n="index.18">Ouvrir le calculateur →</a>
           </article>
 
-          <article class="tool-card type-guide">
-            <div class="tool-icon">🤝</div>
-            <h3 class="tool-name" data-i18n="common.35">Associations de plantes</h3>
-            <p class="tool-desc" data-i18n="index.19">Guide du compagnonnage : bonnes et mauvaises associations, rotation des cultures sur 4 ans.</p>
-            <div class="tool-tags" data-i18n-html="index.h4">
-              <span class="tool-tag">15 légumes</span>
-              <span class="tool-tag">Recherche interactive</span>
-              <span class="tool-tag">Rotation</span>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">▤</div>
+            <div>
+              <div class="service-number">04</div>
+              <h3 data-i18n="index.4">Bilan & impact</h3>
+              <p data-i18n="index.24">Restituer les choix, les résultats et les indicateurs environnementaux pertinents.</p>
             </div>
-            <a href="associations-plantes.html" class="tool-link" data-i18n="index.23">Consulter le guide →</a>
           </article>
         </div>
-      </section>
-
-      <!-- Technical guides -->
-      <section class="section">
-        <div class="section-header">
-          <h2 data-i18n="index.24">Guides techniques</h2>
-          <p data-i18n="index.25">Fiches pratiques pour jardiner en climat sec</p>
-        </div>
-
-        <div class="tools-grid">
-          <article class="tool-card type-guide">
-            <div class="tool-icon">🌳</div>
-            <h3 class="tool-name" data-i18n="index.26">Arbres résistants à la sécheresse</h3>
-            <p class="tool-desc" data-i18n="index.27">Classement et fiches détaillées de 10 arbres fruitiers adaptés aux étés chauds et secs.</p>
-            <div class="tool-tags" data-i18n-html="index.h5">
-              <span class="tool-tag">Jujubier</span>
-              <span class="tool-tag">Olivier</span>
-              <span class="tool-tag">Grenadier</span>
-            </div>
-            <a href="arbres-secheresse.html" class="tool-link" data-i18n="index.28">Voir les fiches →</a>
-          </article>
-
-          <article class="tool-card type-guide">
-            <div class="tool-icon">🌾</div>
-            <h3 class="tool-name" data-i18n="common.62">Guide du paillage</h3>
-            <p class="tool-desc" data-i18n="index.29">Types de paillis, épaisseurs, avantages et inconvénients. BRF, paille, foin, ce qu'il faut éviter.</p>
-            <div class="tool-tags" data-i18n-html="index.h6">
-              <span class="tool-tag">6 paillis recommandés</span>
-              <span class="tool-tag">3 à éviter</span>
-            </div>
-            <a href="guide-paillage.html" class="tool-link" data-i18n="index.23">Consulter le guide →</a>
-          </article>
-
-          <article class="tool-card type-guide">
-            <div class="tool-icon">🌿</div>
-            <h3 class="tool-name" data-i18n="common.65">Plantes nurses</h3>
-            <p class="tool-desc" data-i18n="index.32">12 espèces pour protéger les jeunes arbres de la sécheresse et des canicules durant leurs premières années.</p>
-            <div class="tool-tags" data-i18n-html="index.h7">
-              <span class="tool-tag">Arbustes</span>
-              <span class="tool-tag">Vivaces</span>
-              <span class="tool-tag">Graminées</span>
-            </div>
-            <a href="plantes-nurses.html" class="tool-link" data-i18n="index.33">Découvrir les plantes →</a>
-          </article>
-
-          <article class="tool-card type-guide">
-            <div class="tool-icon">🌰</div>
-            <h3 class="tool-name" data-i18n="common.69">Semer ses arbres</h3>
-            <p class="tool-desc" data-i18n="index.34">Protocoles complets pour glands, châtaignes, aubépine. Stratification, semis, enracinement profond.</p>
-            <div class="tool-tags" data-i18n-html="index.h8">
-              <span class="tool-tag">Chêne</span>
-              <span class="tool-tag">Châtaignier</span>
-              <span class="tool-tag">Aubépine</span>
-            </div>
-            <a href="semis-arbres.html" class="tool-link" data-i18n="index.36">Voir les protocoles →</a>
-          </article>
-
-          <article class="tool-card type-guide">
-            <div class="tool-icon">🏺</div>
-            <h3 class="tool-name" data-i18n="common.9">Pharmacopée</h3>
-            <p class="tool-desc" data-i18n="index.37">Bocaux de fleurs séchées, usages traditionnels, précautions et critères de qualité.</p>
-            <div class="tool-tags" data-i18n-html="index.h9">
-              <span class="tool-tag">Plantes médicinales</span>
-              <span class="tool-tag">Séchage</span>
-            </div>
-            <a href="pharmacopee.html" class="tool-link" data-i18n="index.40">Explorer la pharmacopée →</a>
-          </article>
-
-          <article class="tool-card type-guide">
-            <div class="tool-icon">💧</div>
-            <h3 class="tool-name" data-i18n="common.72">Récupération d'eau de pluie</h3>
-            <p class="tool-desc" data-i18n="index.41">Guide complet : dimensionnement, tableaux de prix, autonomie, installations DIY et solutions adaptées.</p>
-            <div class="tool-tags" data-i18n-html="index.h10">
-              <span class="tool-tag">Tableaux de prix</span>
-              <span class="tool-tag">Calculateur</span>
-              <span class="tool-tag">DIY</span>
-            </div>
-            <a href="recuperation-eau.html" class="tool-link" data-i18n="index.23">Consulter le guide →</a>
-          </article>
-        </div>
-      </section>
-
-      <!-- Prototypes -->
-      <section class="section">
-        <div class="section-header">
-          <h2 data-i18n="index.44">Prototypes</h2>
-          <p data-i18n="index.45">Explorations et versions de test</p>
-        </div>
-
-        <div class="tools-grid">
-          <article class="tool-card type-prototype">
-            <div class="tool-icon">🎨</div>
-            <h3 class="tool-name" data-i18n="index.46">Site vitrine (prototype)</h3>
-            <p class="tool-desc" data-i18n="index.47">Landing page avec services, méthode et articles. Design papier beige avec grain de texture.</p>
-            <div class="tool-tags" data-i18n-html="index.h11">
-              <span class="tool-tag">Landing page</span>
-              <span class="tool-tag">Thème clair</span>
-            </div>
-            <a href="jardin-de-demain-prototype.html" class="tool-link" data-i18n="index.50">Voir le prototype →</a>
-          </article>
-
-          <article class="tool-card type-prototype">
-            <div class="tool-icon">🌸</div>
-            <h3 class="tool-name" data-i18n="index.51">Jardins vivants</h3>
-            <p class="tool-desc" data-i18n="index.52">Prototype exploratoire avec design papier et texture organique.</p>
-            <div class="tool-tags" data-i18n-html="index.h12">
-              <span class="tool-tag">Exploration</span>
-              <span class="tool-tag">Thème papier</span>
-            </div>
-            <a href="jardins-vivants.html" class="tool-link" data-i18n="index.55">Voir la page →</a>
-          </article>
-        </div>
-      </section>
-
-      <!-- Info banner -->
-      <div class="info-banner">
-        <h3 data-i18n="index.56">Projet en développement</h3>
-        <p data-i18n="index.57">Jardin de demain rassemble des outils et ressources pour un jardinage adapté au changement climatique. Les contenus sont basés sur des observations terrain et des notes de recherche en cours.</p>
       </div>
-    </div>
+    </section>
+
+    <section id="methode" class="method">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="index.25">02 · La méthode</div>
+          <h2 data-i18n-html="index.26">Observer avant <em>d'agir.</em></h2>
+          <p data-i18n="index.27">Une démarche progressive, adaptée au terrain et aux objectifs du jardin.</p>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-step">
+            <div class="number">01</div>
+            <h3 data-i18n="index.5">Étudier</h3>
+            <p data-i18n="index.28">Milieu, sol, eau, exposition et usages.</p>
+          </article>
+          <article class="method-step">
+            <div class="number">02</div>
+            <h3 data-i18n="index.6">Concevoir</h3>
+            <p data-i18n="index.29">Définir les plantations et les priorités.</p>
+          </article>
+          <article class="method-step">
+            <div class="number">03</div>
+            <h3 data-i18n="common.73">Planter</h3>
+            <p data-i18n="index.30">Mettre en œuvre progressivement, avec ou sans participation.</p>
+          </article>
+          <article class="method-step">
+            <div class="number">04</div>
+            <h3 data-i18n="index.7">Évaluer</h3>
+            <p data-i18n="index.31">Livrer un bilan documenté et identifier les suites possibles.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="articles">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="index.32">03 · Articles & réflexions</div>
+          <h2 data-i18n-html="index.33">Cultiver <em>demain.</em></h2>
+          <p data-i18n="index.34">Recherches, observations et pistes pour repenser le jardin.</p>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article">
+            <div class="tag" data-i18n="index.35">CLIMAT & PAYSAGE</div>
+            <h3 data-i18n="index.8">Une nouvelle carte des variétés projetée sur les évolutions climatiques</h3>
+            <p data-i18n="index.36">Anticiper les conditions futures et les choix végétaux.</p>
+          </article>
+          <a class="article" href="temps-au-jardin.html">
+            <div class="tag" data-i18n="index.37">BIODIVERSITÉ</div>
+            <h3 data-i18n="index.9">Biodiversité et temps de travail au jardin</h3>
+            <p data-i18n="index.38">Explorer les relations entre diversité, entretien et usages.</p>
+          </a>
+          <a class="article" href="arbres-secheresse.html">
+            <div class="tag" data-i18n="index.39">ADAPTATION CLIMATIQUE</div>
+            <h3 data-i18n="index.10">Les plantes qui survivront aux canicules</h3>
+            <p data-i18n="index.40">Observer les capacités d'adaptation et les limites des végétaux.</p>
+          </a>
+          <a class="article" href="recuperation-eau.html">
+            <div class="tag" data-i18n="index.41">EAU</div>
+            <h3 data-i18n="index.11">Récupération de l'eau au jardin</h3>
+            <p data-i18n="index.42">Réfléchir à la ressource, au stockage et aux usages.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos" class="container">
+      <div class="section-head">
+        <div class="eyebrow" data-i18n="index.43">04 · Profil</div>
+        <h2 data-i18n-html="index.44">Une pratique entre plantes, sols et <em>expérimentation.</em></h2>
+        <p data-i18n="index.45">Le parcours personnel est développé dans une page annexe, accessible depuis le profil ou la navigation.</p>
+        <a class="button" href="#" data-i18n="index.46">Découvrir mon parcours ↗</a>
+      </div>
+    </section>
+
+    <!-- The site's single main CTA -->
+    <section class="container">
+      <div class="cta-footer">
+        <div class="eyebrow" data-i18n="index.47">Collaboration</div>
+        <h2 data-i18n-html="index.48">Construisons un jardin pour <em>demain.</em></h2>
+        <p data-i18n="index.49">Une idée, un terrain ou un projet à étudier ? Échangeons sur les possibilités.</p>
+        <a class="button" href="mailto:bonjour@jardindemain.fr" data-i18n="index.50">Parler d’un projet ↗</a>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <div class="container">
-      <div class="footer-content">
-        <p data-i18n-html="index.h13"><strong>Jardin de demain</strong></p>
-        <p data-i18n="common.4">Pour une agriculture résiliente et nourricière</p>
-      </div>
+    <div class="container footer-inner">
+      <span data-i18n="index.51">© Jardin de demain</span>
+      <span data-i18n="index.52">Mentions légales · RGPD · Contact</span>
     </div>
-    <p class="footer-legal"><a href="confidentialite.html" data-i18n="common.5">Confidentialité</a> · <button type="button" id="lang-switch" class="lang-switch" data-i18n="lang.switch">English</button></p>
+    <p class="footer-legal"><a href="confidentialite.html">Confidentialité</a> · <button type="button" id="lang-switch" class="lang-switch" data-i18n="lang.switch">English</button></p>
   </footer>
     <!-- retours:debut --><script src="retours/retours-config.js"></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
+  <script src="js/particules.js" defer></script>
+  <script src="js/particules.js" defer></script>
   <script src="js/i18n.js" defer></script>
   <script src="js/analytics.js" defer></script>
 </body>

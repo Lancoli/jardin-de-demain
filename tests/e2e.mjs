@@ -50,9 +50,10 @@ try {
   ok((await page.locator('h1').textContent()).includes('Des jardins prêts'), 'h1 not back in French');
 
   step = 'drought ranking → tree sheet';
-  await page.click('a[href="arbres-secheresse.html"]');
+  await page.click('.menu-group summary[data-i18n="nav.fiches"]'); // the shared menu (tools/nav.mjs)
+  await page.click('.menu a[href="arbres-secheresse.html"]');
   await page.waitForLoadState('networkidle');
-  await page.locator('a[href="fiche-olivier.html"]').first().click();
+  await page.locator('main a[href="fiche-olivier.html"]').first().click();
   await page.waitForLoadState('networkidle');
   ok((await page.locator('h1').textContent()).includes('Olivier'), 'olive sheet');
 

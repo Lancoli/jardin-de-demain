@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/i18n.mjs && node tests/links.mjs && node tests/pages.mjs && node tests/tools.mjs && node tests/smoke.mjs"
+    "test": "node tools/nav.mjs --check && node tests/i18n.mjs && node tests/links.mjs && node tests/pages.mjs && node tests/tools.mjs && node tests/smoke.mjs"
   },
   "engines": {
     "node": ">=20"
