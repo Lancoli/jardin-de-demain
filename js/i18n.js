@@ -42,12 +42,8 @@
   };
   const load = (l) => fetch(`${base}i18n/${l}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 
-  // content data (descriptions, log entries) carries both languages: { fr: '…', en: '…' } → the current one
-  const pick = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? (v[lang] ?? v[DEFAULT] ?? '') : (v ?? ''));
-  const locale = () => (lang === 'fr' ? 'fr-FR' : 'en-GB');
-
   const api = {
-    t, apply, pick, locale,
+    t, apply,
     get lang() { return lang; },
     set(l) {
       if (!SUPPORTED.includes(l)) return Promise.resolve();
