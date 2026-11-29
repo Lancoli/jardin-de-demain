@@ -57,7 +57,8 @@
         <button class="filter-btn" data-filter="graminee" data-i18n="common.68">Graminées</button>
       </div>
 
-      <div class="plants-grid" id="plants"></div>
+      <div class="plants-grid" id="plants" aria-live="polite"></div>
+      <noscript><p class="plants-empty" data-i18n="plantes-nurses.e1">La liste des plantes s’affiche avec JavaScript. Activez-le, ou consultez les guides depuis l’accueil.</p></noscript>
     </div>
   </main>
 
@@ -210,6 +211,14 @@
     function renderPlants(filter = 'tous') {
       container.innerHTML = '';
       const filtered = filter === 'tous' ? plantsList : plantsList.filter(p => p.type === filter);
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'plants-empty';
+        empty.textContent = 'Aucune plante dans cette catégorie. Choisissez « Tous » pour revoir la liste.';
+        container.appendChild(empty);
+        return;
+      }
 
       filtered.forEach(plant => {
         const card = document.createElement('article');
