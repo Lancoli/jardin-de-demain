@@ -1,0 +1,527 @@
+:root {
+      color-scheme: dark light;
+  --hue: 150;
+  --bg-0: oklch(94% 0.02 var(--hue));
+  --bg-1: oklch(96% 0.015 var(--hue));
+  --bg-2: oklch(90% 0.025 var(--hue));
+      --text: oklch(24% 0.01 var(--hue));
+      --text-secondary: oklch(42% 0.01 var(--hue));
+      --text-tertiary: oklch(52% 0.01 var(--hue));
+      --border: color-mix(in oklch, var(--text) 10%, transparent);
+      --text-muted: oklch(48% 0.01 var(--hue));
+      --shadow-1: 0 8px 24px rgba(0, 0, 0, .3);
+      --shadow-2: 0 12px 32px rgba(0, 0, 0, .4);
+  --accent: oklch(42% 0.08 var(--hue));
+}
+
+/* =========================================================
+   02. BASE
+========================================================= */
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  color: var(--accent);
+  font-family:Arial, Helvetica, sans-serif;
+  line-height:1.55;
+  background-color: var(--bg-0);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255,255,255,.55), transparent 32%),
+    radial-gradient(circle at 88% 30%, rgba(40,92,66,.035), transparent 30%),
+    image-set(url("../assets/textures/paper-grain.png") 2x);
+  background-size:auto, auto, 256px 256px;
+  /* the grain is a centred grey: it only shows in soft-light */
+  background-blend-mode:normal, normal, soft-light;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+body > * {
+  position: relative;
+  z-index: 2;
+}
+
+a{ color:inherit; }
+
+h1, h2, h3{
+  font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+  font-weight:600;
+  line-height:1.05;
+  margin:0;
+  color:#193f2d;
+}
+
+h1 em, h2 em{ font-style:italic; }
+
+.container{
+  width:min(calc(100% - 32px), 1180px);
+  margin:0 auto;
+}
+
+.eyebrow{
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  font-size:11px;
+  font-weight:500;
+  color:#285c42;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *{ transition:none !important; animation:none !important; }
+}
+
+
+/* =========================================================
+   03. HEADER
+========================================================= */
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding:22px 0 16px;
+  border-bottom:1px solid rgba(40,92,66,.22);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+  font-size:24px;
+  text-decoration:none;
+  color:#193f2d;
+}
+
+.brand-mark{
+  width:24px;
+  height:24px;
+  border:2.5px solid #285c42;
+  border-radius:50%;
+}
+
+.topbar nav{
+  display:flex;
+  gap:22px;
+  font-size:11px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+
+.topbar nav a{ text-decoration:none; }
+.topbar nav a:hover{ color:#193f2d; text-decoration:underline; text-underline-offset:4px; }
+
+.hero{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:40px;
+  align-items:end;
+  padding:64px 0 36px;
+}
+
+.hero h1{
+  font-size:clamp(44px, 7vw, 86px);
+  margin-top:14px;
+}
+
+.hero p{
+  margin:0;
+  color: var(--text-muted);
+  font-size:17px;
+  max-width:460px;
+}
+
+@media (max-width:760px){
+  .topbar nav{ display:none; }
+  .hero{ grid-template-columns:1fr; gap:16px; padding:40px 0 24px; }
+}
+
+
+/* =========================================================
+   04. FILTERS
+========================================================= */
+
+.filtres{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0 0 22px;
+  padding:0;
+  border:0;
+  min-inline-size:0;
+}
+
+.filtres legend{
+  width:100%;
+  margin-bottom:10px;
+  padding:0;
+}
+
+.filtre{
+  appearance:none;
+  font:inherit;
+  font-size:13px;
+  color:#285c42;
+  background: var(--bg-1);
+  border:1px solid rgba(40,92,66,.25);
+  border-radius:999px;
+  padding:8px 15px;
+  cursor:pointer;
+  transition: background 160ms cubic-bezier(.2,.8,.2,1), color 160ms, border-color 160ms;
+}
+
+.filtre:hover{ border-color:#285c42; }
+
+.filtre[aria-pressed="true"]{
+  background: var(--accent);
+  border-color:#285c42;
+  color:#fffdf5;
+}
+
+.filtre:focus-visible,
+.bocal:focus-visible{
+  outline:2px solid #193f2d;
+  outline-offset:3px;
+}
+
+
+/* =========================================================
+   05. APOTHECARY: CABINET + SHEET
+========================================================= */
+
+.officine{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) 360px;
+  gap:32px;
+  align-items:start;
+  padding-bottom:70px;
+}
+
+@media (max-width:960px){
+  .officine{ grid-template-columns:1fr; }
+}
+
+/* The cabinet: a wooden frame, a shaded paper back. */
+.armoire{
+  padding:14px;
+  border-radius:10px 10px 6px 6px;
+  background:
+    repeating-linear-gradient(92deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #a87c56, #8a6142 40%, #5f3f28);
+  box-shadow:
+    0 22px 40px rgba(36,40,30,.18),
+    inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.armoire + .armoire{ margin-top:22px; }
+
+.fond{
+  border-radius:4px;
+  padding:6px 0 0;
+  background-color: var(--bg-2);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.35), transparent 60%),
+    image-set(url("../assets/textures/paper-grain.png") 2x);
+  background-size:auto, 256px 256px;
+  background-blend-mode:normal, soft-light;
+  box-shadow:inset 0 10px 24px rgba(40,30,15,.22), inset 0 -4px 10px rgba(40,30,15,.1);
+}
+
+.plaque{
+  display:block;
+  width:max-content;
+  max-width:calc(100% - 32px);
+  margin:10px auto 0;
+  padding:5px 16px;
+  font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+  font-size:14px;
+  letter-spacing:.06em;
+  color:#3d2a17;
+  background:linear-gradient(180deg, #e6cf98, #c9a965);
+  border-radius:3px;
+  box-shadow:0 1px 2px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.5);
+}
+
+/* A shelf = a row of jars standing on a board. */
+.etagere{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  align-items:end;
+  gap:10px;
+  padding:22px 16px 0;
+}
+
+.etagere::after{
+  content:"";
+  grid-column:1 / -1;
+  height:16px;
+  margin:0 -16px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 30%),
+    linear-gradient(180deg, #a87c56, #5f3f28);
+  box-shadow:0 10px 14px -4px rgba(40,25,10,.35);
+}
+
+/* The jar is a button: choose it, the sheet opens. */
+.bocal{
+  appearance:none;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  padding:0;
+  margin:0 0 -2px;
+  border:0;
+  background:none;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  transition:opacity .25s, filter .25s;
+}
+
+.bocal svg{
+  display:block;
+  width:88%;
+  height:auto;
+  overflow:visible;
+  filter:drop-shadow(0 3px 3px rgba(40,25,10,.18));
+  transition:filter .25s;
+}
+
+/* Hover: light and shadow, never movement. */
+.bocal::before{
+  content:"";
+  position:absolute;
+  inset:-6% -4% 0;
+  border-radius:50% 50% 8px 8px;
+  background:radial-gradient(ellipse at 50% 60%, rgba(255,250,225,.75), transparent 68%);
+  opacity:0;
+  transition:opacity .25s;
+  pointer-events:none;
+}
+
+.bocal:hover::before{ opacity:.7; }
+.bocal:hover svg{ filter:drop-shadow(0 4px 8px rgba(40,25,10,.28)); }
+
+.bocal[aria-pressed="true"]::before{ opacity:1; }
+.bocal[aria-pressed="true"] .etiquette{ fill:#fff8de; stroke:#285c42; stroke-width:1.2; }
+
+.bocal.est-pale{
+  opacity:.28;
+  filter:saturate(.4);
+}
+
+@media (max-width:560px){
+  .etagere{ padding:16px 10px 0; gap:6px; }
+  .etagere::after{ margin:0 -10px; }
+}
+
+
+/* =========================================================
+   06. SHEET
+========================================================= */
+
+.fiche{
+  position:sticky;
+  top:24px;
+  padding:32px;
+  border-radius:14px;
+  background: var(--bg-1);
+  background-image:image-set(url("../assets/textures/paper-grain.png") 2x);
+  background-size:256px 256px;
+  background-blend-mode:soft-light;
+  border:1px solid rgba(40,92,66,.16);
+  box-shadow:0 8px 32px rgba(36,67,49,.055), 0 1px 3px rgba(36,67,49,.045);
+  scroll-margin-top:16px;
+}
+
+@media (max-width:960px){
+  .fiche{ position:static; }
+}
+
+.fiche h2{
+  font-size:clamp(32px, 4vw, 42px);
+  margin-top:10px;
+}
+
+.fiche .latin{
+  margin:6px 0 0;
+  font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+  font-style:italic;
+  color: var(--text-muted);
+}
+
+.fiche dl{
+  margin:22px 0 0;
+  display:grid;
+  gap:14px;
+}
+
+.fiche dt{
+  font-size:10.5px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  font-weight:500;
+  color:#285c42;
+}
+
+.fiche dd{
+  margin:3px 0 0;
+  color:#254b38;
+  font-size:15px;
+}
+
+.fiche .precaution{
+  padding:12px 14px;
+  border-left:3px solid #b5703c;
+  background:rgba(181,112,60,.08);
+  border-radius:0 6px 6px 0;
+}
+
+.fiche .precaution dt{ color:#8a4f24; }
+
+.fiche-vide{
+  color: var(--text-muted);
+  font-size:15px;
+}
+
+.fiche-vide h2{ margin-bottom:12px; }
+
+.etiquettes{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:16px;
+}
+
+.etiquettes span{
+  font-size:12px;
+  padding:4px 10px;
+  border-radius:999px;
+  background: var(--bg-2);
+  color:#193f2d;
+}
+
+.statut{
+  display:inline-block;
+  margin-top:16px;
+  font-size:12px;
+  padding:5px 11px;
+  border-radius:999px;
+  border:1px dashed #285c42;
+}
+
+.lien-plante{
+  appearance:none;
+  font:inherit;
+  color:#193f2d;
+  background:none;
+  border:0;
+  padding:0;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+}
+
+
+/* =========================================================
+   07. QUALITY + WARNING
+========================================================= */
+
+.bande{
+  padding:70px 0;
+  background:rgba(220,230,215,.55);
+  border-top:1px solid rgba(40,92,66,.14);
+  border-bottom:1px solid rgba(40,92,66,.14);
+}
+
+.bande-tete{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  align-items:end;
+  margin-bottom:36px;
+}
+
+.bande-tete h2{ font-size:clamp(36px, 5vw, 58px); margin-top:10px; }
+.bande-tete p{ margin:0; color: var(--text-muted); }
+
+.criteres{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:14px;
+  counter-reset:critere;
+}
+
+.criteres li{
+  counter-increment:critere;
+  padding:22px;
+  border-radius:12px;
+  background: var(--bg-1);
+  border:1px solid rgba(40,92,66,.12);
+}
+
+.criteres li::before{
+  content:counter(critere, decimal-leading-zero);
+  display:block;
+  font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+  font-size:30px;
+  color:#285c42;
+  margin-bottom:6px;
+}
+
+.criteres h3{ font-size:21px; margin-bottom:6px; }
+.criteres p{ margin:0; color: var(--text-muted); font-size:14.5px; }
+
+@media (max-width:860px){
+  .bande-tete{ grid-template-columns:1fr; }
+  .criteres{ grid-template-columns:1fr 1fr; }
+}
+
+@media (max-width:560px){
+  .criteres{ grid-template-columns:1fr; }
+}
+
+.avertissement{
+  padding:40px 0 64px;
+  font-size:13.5px;
+  color: var(--text-muted);
+  max-width:760px;
+}
+
+footer{
+  border-top:1px solid rgba(40,92,66,.22);
+  padding:24px 0 34px;
+  font-size:12px;
+  color: var(--text-muted);
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+
+    .skip-link { position: absolute; left: 12px; top: -64px; z-index: 1000; padding: 10px 16px; border-radius: 8px; background: var(--bg-2); color: var(--text); border: 2px solid var(--accent); text-decoration: none; font-weight: 600; }
+    .skip-link:focus { top: 12px; }
