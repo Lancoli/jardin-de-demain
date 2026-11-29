@@ -13,6 +13,9 @@
   --border: color-mix(in oklch, var(--text) 10%, transparent);
   --shadow-1: 0 8px 24px rgba(0, 0, 0, .3);
   --shadow-2: 0 12px 32px rgba(0, 0, 0, .4);
+  /* Light pages: neutral layered shadows (T14), no coloured glow */
+  --shadow-soft: 0 1px 3px rgb(0 0 0 / .06), 0 8px 32px rgb(0 0 0 / .06);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / .08), 0 12px 36px rgb(0 0 0 / .12);
   --text-sm: 0.75rem;
   --text-base: 1rem;
   --text-lg: 1.25rem;

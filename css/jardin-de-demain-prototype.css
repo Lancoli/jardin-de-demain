@@ -10,7 +10,7 @@ body {
     image-set(url("../assets/textures/paper-grain.png.webp") 2x);
   background-blend-mode: normal, normal, normal, soft-light;
   color: var(--accent);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -89,7 +89,7 @@ h3 { color: var(--green-800); }
   transition: background .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease;
 }
 
-.button:hover { background: var(--accent); box-shadow: 0 8px 32px rgba(36,67,49,.055), 0 1px 3px rgba(36,67,49,.045); }
+.button:hover { background: var(--accent); box-shadow: var(--shadow-soft); }
 
 section { padding: 95px 0; }
 .section-head { text-align: center; max-width: 650px; margin: 0 auto 50px; }
@@ -105,7 +105,7 @@ section { padding: 95px 0; }
 .service-card {
   border: 1px solid rgba(40,92,66,.18);
   background: var(--bg-1);
-  box-shadow: 0 8px 32px rgba(36,67,49,.055), 0 1px 3px rgba(36,67,49,.045);
+  box-shadow: var(--shadow-soft);
   padding: 32px;
   min-height: 225px;
   display: flex;
@@ -114,7 +114,7 @@ section { padding: 95px 0; }
   transition: box-shadow .2s cubic-bezier(.2,.8,.2,1);
 }
 
-.service-card:hover { box-shadow: 0 12px 36px rgba(36,67,49,.08), 0 2px 4px rgba(36,67,49,.06); }
+.service-card:hover { box-shadow: var(--shadow-lift); }
 
 .service-icon {
   flex: 0 0 105px;
@@ -159,11 +159,11 @@ section { padding: 95px 0; }
   padding: 32px;
   min-height: 190px;
   background: var(--bg-1);
-  box-shadow: 0 8px 32px rgba(36,67,49,.055), 0 1px 3px rgba(36,67,49,.045);
+  box-shadow: var(--shadow-soft);
   transition: box-shadow .2s cubic-bezier(.2,.8,.2,1);
 }
 
-.article:hover { box-shadow: 0 12px 36px rgba(36,67,49,.08), 0 2px 4px rgba(36,67,49,.06); }
+.article:hover { box-shadow: var(--shadow-lift); }
 
 .article .tag { color: var(--green-600); font-size: 0.6875rem; letter-spacing: .06em; text-transform: uppercase; }
 .article h3 { font-size: 1.9375rem; margin: 14px 0; }
@@ -175,7 +175,7 @@ section { padding: 95px 0; }
   text-align: center;
   border: 1px solid rgba(40,92,66,.18);
   background: var(--bg-1);
-  box-shadow: 0 8px 32px rgba(36,67,49,.055), 0 1px 3px rgba(36,67,49,.045);
+  box-shadow: var(--shadow-soft);
 }
 
 .cta-footer h2 { font-size: clamp(3rem, 7vw, 5.75rem); max-width: 900px; margin: 16px auto; }
