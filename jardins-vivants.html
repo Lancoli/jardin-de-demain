@@ -1889,7 +1889,10 @@ button,
   font-style:italic;
 }
 
-</style>
+
+    .skip-link { position: absolute; left: 12px; top: -64px; z-index: 1000; padding: 10px 16px; border-radius: 8px; background: var(--bg-2); color: var(--text); border: 2px solid var(--accent); text-decoration: none; font-weight: 600; }
+    .skip-link:focus { top: 12px; }
+  </style>
 
 <script>
   // Turns on "pages" mode before display, to avoid a flash.
@@ -1899,6 +1902,7 @@ button,
 
 
 <body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
 
 
 <!-- ======================================================
@@ -2049,7 +2053,7 @@ button,
 </header>
 
 
-<main>
+<main id="contenu">
 
 
 <!-- ======================================================

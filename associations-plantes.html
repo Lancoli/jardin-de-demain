@@ -393,9 +393,13 @@
       html { scroll-behavior: auto; }
       * { transition: none !important; animation: none !important; }
     }
+  
+    .skip-link { position: absolute; left: 12px; top: -64px; z-index: 1000; padding: 10px 16px; border-radius: 8px; background: var(--bg-2); color: var(--text); border: 2px solid var(--accent); text-decoration: none; font-weight: 600; }
+    .skip-link:focus { top: 12px; }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header>
     <div class="container">
       <div class="nav">
@@ -422,7 +426,7 @@
     </div>
   </div>
 
-  <main>
+  <main id="contenu">
     <div class="container">
       <div class="intro">
         <p><strong>Pourquoi associer les plantes :</strong></p>

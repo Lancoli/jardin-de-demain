@@ -536,10 +536,14 @@ footer{
   flex-wrap:wrap;
 }
 
-</style>
+
+    .skip-link { position: absolute; left: 12px; top: -64px; z-index: 1000; padding: 10px 16px; border-radius: 8px; background: var(--bg-2); color: var(--text); border: 2px solid var(--accent); text-decoration: none; font-weight: 600; }
+    .skip-link:focus { top: 12px; }
+  </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#officine">Aller au contenu</a>
 
 <div class="container">
   <header class="topbar">

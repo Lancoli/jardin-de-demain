@@ -344,9 +344,13 @@
       html { scroll-behavior: auto; }
       * { transition: none !important; animation: none !important; }
     }
+  
+    .skip-link { position: absolute; left: 12px; top: -64px; z-index: 1000; padding: 10px 16px; border-radius: 8px; background: var(--bg-2); color: var(--text); border: 2px solid var(--accent); text-decoration: none; font-weight: 600; }
+    .skip-link:focus { top: 12px; }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header>
     <div class="container nav">
       <a class="brand" href="jardin-de-demain-prototype.html"><span class="brand-mark"></span>Jardin de demain</a>
@@ -359,7 +363,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="contenu">
     <section class="hero">
       <div class="eyebrow">Outil · Temps de travail au jardin</div>
       <h1>Combien de temps pour <em>mon jardin ?</em></h1>

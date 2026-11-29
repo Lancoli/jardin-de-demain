@@ -307,12 +307,16 @@
       html { scroll-behavior: auto; }
       * { transition: none !important; animation: none !important; }
     }
+  
+    .skip-link { position: absolute; left: 12px; top: -64px; z-index: 1000; padding: 10px 16px; border-radius: 8px; background: var(--bg-2); color: var(--text); border: 2px solid var(--accent); text-decoration: none; font-weight: 600; }
+    .skip-link:focus { top: 12px; }
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","name":"Jardin de demain","inLanguage":"fr","description":"Outils pratiques et ressources pour cultiver un jardin résilient face au changement climatique. Calendriers, guides techniques et fiches détaillées."}
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header>
     <div class="container">
       <a href="index.html" class="brand">
@@ -330,7 +334,7 @@
     </div>
   </div>
 
-  <main>
+  <main id="contenu">
     <div class="container">
       <!-- Interactive tools -->
       <section class="section">
