@@ -1,0 +1,21 @@
+{
+ "app": "JardinDeDemain",
+ "date": "2026-11-29",
+ "mesures": {
+  "fichiers": 19,
+  "lignes": 7343,
+  "hexHorsRoot": 91,
+  "couleursDistinctes": 24,
+  "rgbaEnDur": 131,
+  "tailles": 65,
+  "interlettrages": 11,
+  "polygones": 0,
+  "ombres": 24,
+  "transitions": 16,
+  "couches": 6,
+  "arrondis": 121,
+  "survolQuiBouge": 3,
+  "important": 0,
+  "surcouches": 3
+ }
+}
