@@ -1,0 +1,35 @@
+/* Footer line shared by every page: privacy link and language switch. */
+.footer-legal {
+  margin: 16px auto 0;
+  padding: 0 24px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+}
+
+.footer-legal a,
+.lang-switch {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lang-switch {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 12px 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.footer-legal a {
+  display: inline-block;
+  padding: 12px 8px;
+  min-height: 44px;
+}
+
+.footer-legal a:hover,
+.lang-switch:hover {
+  color: var(--text);
+}

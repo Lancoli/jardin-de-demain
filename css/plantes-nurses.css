@@ -48,7 +48,7 @@ header {
   align-items: center;
   gap: 12px;
   font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-size: 32px;
+  font-size: 2rem;
 }
 
 .brand-mark {
@@ -70,7 +70,7 @@ header {
   left: 5px;
 }
 
-nav { display: flex; gap: 24px; color: var(--text-muted); font-size: 14px; }
+nav { display: flex; gap: 24px; color: var(--text-muted); font-size: 0.875rem; }
 nav a:hover { color: oklch(93% 0.28 var(--hue)); }
 
 .hero {
@@ -86,7 +86,7 @@ nav a:hover { color: oklch(93% 0.28 var(--hue)); }
   color: oklch(93% 0.28 var(--hue));
   text-transform: uppercase;
   letter-spacing: .06em;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
 }
 
@@ -97,11 +97,11 @@ h1, h2, h3 {
   margin: 0;
 }
 
-h1 { font-size: clamp(44px, 7vw, 72px); margin: 24px 0 16px; }
-h2 { font-size: clamp(32px, 4.5vw, 42px); margin: 0 0 24px; }
-h3 { font-size: 22px; margin: 0 0 12px; }
+h1 { font-size: clamp(2.75rem, 7vw, 4.5rem); margin: 24px 0 16px; }
+h2 { font-size: clamp(2rem, 4.5vw, 2.625rem); margin: 0 0 24px; }
+h3 { font-size: 1.375rem; margin: 0 0 12px; }
 
-.lead { font-size: 16px; color: var(--text-muted); max-width: 640px; margin: 0 auto; }
+.lead { font-size: var(--text-base); color: var(--text-muted); max-width: 640px; margin: 0 auto; }
 
 main { padding: 64px 0 128px; }
 
@@ -111,7 +111,7 @@ main { padding: 64px 0 128px; }
   padding: 32px;
   background: var(--bg-1);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .intro p {
@@ -136,8 +136,8 @@ main { padding: 64px 0 128px; }
   border: 1px solid var(--border);
   color: var(--text-muted);
   padding: 10px 24px;
-  border-radius: 24px;
-  font-size: 14px;
+  border-radius: var(--radius-2xl);
+  font-size: 0.875rem;
   cursor: pointer;
   transition: all 160ms cubic-bezier(.2,.8,.2,1);
   font-family: inherit;
@@ -164,7 +164,7 @@ main { padding: 64px 0 128px; }
 .plant-card {
   background: var(--bg-1);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 32px;
   transition: all 160ms cubic-bezier(.2,.8,.2,1);
   position: relative;
@@ -177,13 +177,13 @@ main { padding: 64px 0 128px; }
 
 .plant-name {
   font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-size: 24px;
+  font-size: 1.5rem;
   margin: 0 0 6px;
   color: var(--text);
 }
 
 .plant-latin {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--text-muted);
   font-style: italic;
   margin-bottom: 24px;
@@ -191,7 +191,7 @@ main { padding: 64px 0 128px; }
 
 .plant-property {
   margin: 10px 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   display: flex;
   gap: 12px;
 }
@@ -199,7 +199,7 @@ main { padding: 64px 0 128px; }
 .plant-property-label {
   color: var(--text-muted);
   min-width: 96px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .plant-property-value {
@@ -210,7 +210,7 @@ main { padding: 64px 0 128px; }
   margin-top: 24px;
   padding-top: 24px;
   border-top: 1px solid var(--border);
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--text-muted);
   line-height: 1.6;
 }
@@ -225,13 +225,13 @@ main { padding: 64px 0 128px; }
 .plant-tag {
   background: var(--bg-2);
   padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 12px;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
   color: var(--text-muted);
 }
 
-.plant-tag.type-arbuste { border-left: 3px solid #7bc96f; }
-.plant-tag.type-vivace { border-left: 3px solid #64b4ff; }
+.plant-tag.type-arbuste { border-left: 3px solid var(--good); }
+.plant-tag.type-vivace { border-left: 3px solid var(--info); }
 .plant-tag.type-graminee { border-left: 3px solid oklch(93% 0.28 var(--hue)); }
 
 footer {
@@ -239,14 +239,14 @@ footer {
   border-top: 1px solid var(--border);
   text-align: center;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 @media (max-width: 768px) {
   .plants-grid {
     grid-template-columns: 1fr;
   }
-  nav { flex-wrap: wrap; gap: 16px; font-size: 13px; }
+  nav { flex-wrap: wrap; gap: 16px; font-size: 0.8125rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -254,6 +254,6 @@ footer {
   * { transition: none !important; animation: none !important; }
 }
 
-.skip-link { position: absolute; left: 12px; top: -64px; z-index: 1000; padding: 10px 16px; border-radius: 8px; background: var(--bg-2); color: var(--text); border: 2px solid var(--accent); text-decoration: none; font-weight: 600; }
+.skip-link { position: absolute; left: 12px; top: -64px; z-index: 1000; padding: 10px 16px; border-radius: var(--radius-md); background: var(--bg-2); color: var(--text); border: 2px solid var(--accent); text-decoration: none; font-weight: 600; }
 .skip-link:focus { top: 12px; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

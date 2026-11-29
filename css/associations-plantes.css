@@ -128,7 +128,7 @@ main { padding: 64px 0 128px; }
   padding: 32px;
   background: var(--bg-1);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .intro p {
@@ -152,7 +152,7 @@ main { padding: 64px 0 128px; }
   padding: 16px 50px 16px 24px;
   background: var(--bg-1);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   color: var(--text);
   font-size: var(--text-base);
   font-family: inherit;
@@ -190,7 +190,7 @@ main { padding: 64px 0 128px; }
 .plant-card {
   background: var(--bg-1);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 32px;
   transition: all 160ms cubic-bezier(.2,.8,.2,1);
 }
@@ -238,8 +238,8 @@ main { padding: 64px 0 128px; }
   margin-bottom: 12px;
 }
 
-.associations-title.good { color: #7bc96f; }
-.associations-title.bad { color: #ff6b6b; }
+.associations-title.good { color: var(--good); }
+.associations-title.bad { color: var(--bad); }
 
 .associations-list {
   display: flex;
@@ -249,7 +249,7 @@ main { padding: 64px 0 128px; }
 
 .association-tag {
   padding: 6px 12px;
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   font-size: var(--text-sm);
   border: 1px solid;
 }
@@ -257,13 +257,13 @@ main { padding: 64px 0 128px; }
 .association-tag.good {
   background: rgba(123, 201, 111, .15);
   border-color: rgba(123, 201, 111, .3);
-  color: #7bc96f;
+  color: var(--good);
 }
 
 .association-tag.bad {
   background: rgba(255, 107, 107, .15);
   border-color: rgba(255, 107, 107, .3);
-  color: #ff6b6b;
+  color: var(--bad);
 }
 
 .plant-note {
@@ -281,7 +281,7 @@ main { padding: 64px 0 128px; }
   padding: 40px;
   background: var(--bg-1);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .rotation-section h2 {
@@ -295,7 +295,7 @@ main { padding: 64px 0 128px; }
   gap: 2px;
   background: var(--bg-2);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   margin-top: 24px;
 }
@@ -332,7 +332,7 @@ main { padding: 64px 0 128px; }
   padding: 24px;
   background: var(--bg-2);
   border-left: 4px solid oklch(93% 0.28 var(--hue));
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   font-size: var(--text-base);
   color: var(--text-muted);
   line-height: 1.6;
@@ -365,5 +365,5 @@ footer {
   * { transition: none !important; animation: none !important; }
 }
 
-.skip-link { position: absolute; left: 12px; top: -64px; z-index: 1000; padding: 10px 16px; border-radius: 8px; background: var(--bg-2); color: var(--text); border: 2px solid var(--accent); text-decoration: none; font-weight: 600; }
+.skip-link { position: absolute; left: 12px; top: -64px; z-index: 1000; padding: 10px 16px; border-radius: var(--radius-md); background: var(--bg-2); color: var(--text); border: 2px solid var(--accent); text-decoration: none; font-weight: 600; }
 .skip-link:focus { top: 12px; }

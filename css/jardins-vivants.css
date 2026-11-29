@@ -116,12 +116,12 @@ h3{
 }
 
 h1{
-  font-size:clamp(58px,8vw,105px);
+  font-size:clamp(3.625rem,8vw,6.5625rem);
   letter-spacing:-.045em;
 }
 
 h2{
-  font-size:clamp(46px,6vw,76px);
+  font-size:clamp(2.875rem,6vw,4.75rem);
   letter-spacing:-.04em;
 }
 
@@ -131,7 +131,7 @@ h2 em{
 }
 
 .eyebrow{
-  font-size:10px;
+  font-size:0.625rem;
   font-weight:bold;
   letter-spacing:.17em;
 }
@@ -163,14 +163,14 @@ header{
   gap:10px;
 
   font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-size:30px;
+  font-size:1.875rem;
 }
 
 .mark{
   width:25px;
   height:25px;
 
-  border:2px solid #285c42;
+  border:2px solid var(--green-600);
   border-radius:50%;
 }
 
@@ -178,7 +178,7 @@ nav{
   display:flex;
   gap:32px;
 
-  font-size:10px;
+  font-size:0.625rem;
   font-weight:bold;
   letter-spacing:.14em;
 }
@@ -271,7 +271,7 @@ nav{
   min-height:460px;
   padding:44px;
 
-  border-radius:22px;
+  border-radius:var(--radius-2xl);
 }
 
 .hero-copy > *{
@@ -283,7 +283,7 @@ nav{
   max-width:700px;
   margin-top:25px;
 
-  color:#193f2d;
+  color:var(--green-800);
 }
 
 .hero-copy p{
@@ -291,7 +291,7 @@ nav{
   margin:30px 0;
 
   color: var(--text-muted);
-  font-size:16px;
+  font-size:var(--text-base);
   line-height:1.6;
 }
 
@@ -305,7 +305,7 @@ nav{
   position:relative;
   overflow:hidden;
 
-  border-radius:22px;
+  border-radius:var(--radius-2xl);
 
   color:white;
 
@@ -368,13 +368,13 @@ nav{
   display:grid;
   place-items:center;
 
-  border-radius:16px;
+  border-radius:var(--radius-xl);
 
   background: var(--bg-1);
-  color:#285c42;
+  color:var(--green-600);
 
   font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-size:58px;
+  font-size:3.625rem;
 
   box-shadow:
     0 5px 15px rgba(0,0,0,.08);
@@ -384,11 +384,11 @@ nav{
   max-width:520px;
   margin-top:30px;
 
-  font-size:55px;
+  font-size:3.4375rem;
 }
 
 .hero-profile small{
-  color:#dce7dd;
+  color:var(--sage-100);
 }
 
 
@@ -403,9 +403,9 @@ nav{
 
   padding:13px 21px;
 
-  border-radius:999px;
+  border-radius:var(--radius-pill);
 
-  font-size:12px;
+  font-size:var(--text-sm);
   font-weight:bold;
 
   transition: transform .25s cubic-bezier(.2,.8,.2,1),
@@ -426,7 +426,7 @@ nav{
 
 .button.acid{
   background: var(--bg-2);
-  color:#193f2d;
+  color:var(--green-800);
 
   box-shadow:
     0 4px 12px rgba(0,0,0,.07);
@@ -477,7 +477,7 @@ nav{
 
   padding:24px;
 
-  border-radius:19px;
+  border-radius:var(--radius-xl);
 
   /*
     No border.
@@ -515,13 +515,13 @@ nav{
   display:grid;
   place-items:center;
 
-  border-radius:13px;
+  border-radius:var(--radius-lg);
 
   background: var(--accent);
   color:white;
 
   font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-size:42px;
+  font-size:2.625rem;
 
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.10),
@@ -529,14 +529,14 @@ nav{
 }
 
 .number{
-  font-size:10px;
+  font-size:0.625rem;
   font-weight:bold;
   letter-spacing:.12em;
 }
 
 .card h3{
   margin:9px 0 12px;
-  font-size:31px;
+  font-size:1.9375rem;
 }
 
 .card p{
@@ -550,7 +550,7 @@ nav{
 .meta{
   margin-top:21px;
 
-  font-size:9px;
+  font-size:0.5625rem;
   font-weight:bold;
   letter-spacing:.14em;
 }
@@ -594,14 +594,14 @@ nav{
 
 .step b{
   font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-size:47px;
+  font-size:2.9375rem;
   font-weight:400;
 }
 
 .step h3{
   margin:14px 0;
 
-  font-size:32px;
+  font-size:2rem;
 }
 
 .step p{
@@ -626,7 +626,7 @@ nav{
   min-height:195px;
   padding:27px;
 
-  border-radius:19px;
+  border-radius:var(--radius-xl);
 
   position:relative;
   overflow:hidden;
@@ -636,7 +636,7 @@ nav{
   max-width:500px;
   margin:17px 0 12px;
 
-  font-size:31px;
+  font-size:1.9375rem;
 }
 
 .article p{
@@ -647,7 +647,7 @@ nav{
 }
 
 .tag{
-  font-size:9px;
+  font-size:0.5625rem;
   font-weight:bold;
   letter-spacing:.15em;
 }
@@ -664,7 +664,7 @@ nav{
   margin-bottom:42px;
   padding:76px 25px 84px;
 
-  border-radius:24px;
+  border-radius:var(--radius-2xl);
 
   text-align:center;
   color:white;
@@ -720,16 +720,16 @@ nav{
   max-width:850px;
   margin:17px auto;
 
-  font-size:clamp(43px,6vw,72px);
+  font-size:clamp(2.6875rem,6vw,4.5rem);
 }
 
 .cta p{
   max-width:500px;
   margin:25px auto;
 
-  color:#cbd6ce;
+  color:var(--sage-200);
 
-  font-size:15px;
+  font-size:0.9375rem;
   line-height:1.55;
 }
 
@@ -744,7 +744,7 @@ footer{
   border-top:1px solid rgba(40,92,66,.18);
 
   color: var(--text-muted);
-  font-size:11px;
+  font-size:0.6875rem;
 }
 
 .foot{
@@ -791,7 +791,7 @@ footer{
   }
 
   .hero-profile h2{
-    font-size:44px;
+    font-size:2.75rem;
   }
 
   .head{
@@ -818,7 +818,7 @@ footer{
   }
 
   .card h3{
-    font-size:27px;
+    font-size:1.6875rem;
   }
 
   .foot{
@@ -838,27 +838,27 @@ footer{
   }
 
   h1{
-    font-size:57px;
+    font-size:3.5625rem;
   }
 
   h2{
-    font-size:46px;
+    font-size:2.875rem;
   }
 
   .hero-copy,
   .hero-profile{
     padding:25px;
-    border-radius:16px;
+    border-radius:var(--radius-xl);
   }
 
   .hero-profile h2{
-    font-size:40px;
+    font-size:2.5rem;
   }
 
   .badge{
     width:88px;
     height:88px;
-    font-size:46px;
+    font-size:2.875rem;
   }
 
   .steps{
@@ -870,7 +870,7 @@ footer{
   }
 
   .card h3{
-    font-size:25px;
+    font-size:1.5625rem;
   }
 
   .cta{
@@ -901,13 +901,13 @@ footer{
 }
 
 .list li b{
-  color:#193f2d;
+  color:var(--green-800);
 }
 
 .hero-profile p{
   max-width:420px;
 
-  color:#dce7dd;
+  color:var(--sage-100);
   line-height:1.6;
 }
 
@@ -924,9 +924,9 @@ footer{
   max-width:640px;
   margin:0 0 50px;
 
-  color:#254b38;
+  color:var(--green-700);
   font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-size:clamp(24px,2.4vw,25px);
+  font-size:clamp(1.5rem,2.4vw,1.5625rem);
   line-height:1.45;
 }
 
@@ -953,7 +953,7 @@ footer{
 
 .timeline .when{
   font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-size:24px;
+  font-size:1.5rem;
   line-height:1.1;
 }
 
@@ -963,14 +963,14 @@ footer{
 
   color: var(--text-muted);
   font-family:Arial, Helvetica, sans-serif;
-  font-size:10px;
+  font-size:0.625rem;
   font-weight:bold;
   letter-spacing:.12em;
 }
 
 .timeline h3{
   margin:0 0 10px;
-  font-size:32px;
+  font-size:2rem;
 }
 
 .timeline p{
@@ -987,12 +987,12 @@ footer{
 
   padding:7px 12px;
 
-  border-radius:999px;
+  border-radius:var(--radius-pill);
 
   background: var(--bg-2);
-  color:#193f2d;
+  color:var(--green-800);
 
-  font-size:9px;
+  font-size:0.5625rem;
   font-weight:bold;
   letter-spacing:.12em;
 }
@@ -1053,9 +1053,9 @@ footer{
 }
 
 .vcard:focus-visible{
-  outline:2px solid #285c42;
+  outline:2px solid var(--green-600);
   outline-offset:10px;
-  border-radius:16px;
+  border-radius:var(--radius-xl);
 }
 
 .vcard-face{
@@ -1068,7 +1068,7 @@ footer{
 
   padding:24px 24px;
 
-  border-radius:16px;
+  border-radius:var(--radius-xl);
 
   text-align:left;
 
@@ -1083,7 +1083,7 @@ footer{
 .vcard-front{
   overflow:hidden;
 
-  color:#faf7ed;
+  color:var(--cream-100);
 
   background-color: var(--accent);
 
@@ -1118,29 +1118,29 @@ footer{
 }
 
 .vcard-back{
-  color:#193f2d;
+  color:var(--green-800);
 
   transform:rotateY(180deg);
 }
 
 .vcard .brand{
-  font-size:21px;
+  font-size:1.3125rem;
 }
 
 .vcard-front .mark{
-  border-color:#faf7ed;
+  border-color:var(--cream-100);
 }
 
 .vcard-name{
   font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-size:27px;
+  font-size:1.6875rem;
   line-height:1.05;
 }
 
 .vcard-role{
   margin-top:6px;
 
-  font-size:9px;
+  font-size:0.5625rem;
   font-weight:bold;
   letter-spacing:.16em;
 
@@ -1151,12 +1151,12 @@ footer{
   display:grid;
   gap:7px;
 
-  font-size:13px;
+  font-size:0.8125rem;
 }
 
 .vcard-lines span{
   color: var(--text-muted);
-  font-size:9px;
+  font-size:0.5625rem;
   font-weight:bold;
   letter-spacing:.14em;
 }
@@ -1167,7 +1167,7 @@ footer{
 
 .card-hint{
   color: var(--text-muted);
-  font-size:9px;
+  font-size:0.5625rem;
   font-weight:bold;
   letter-spacing:.16em;
 }
@@ -1215,7 +1215,7 @@ a.article.feature{
 }
 
 a.article.feature p{
-  color:#dce7dd;
+  color:var(--sage-100);
 }
 
 .reader{
@@ -1231,9 +1231,9 @@ a.article.feature p{
   padding:0;
 
   border:0;
-  border-radius:22px;
+  border-radius:var(--radius-2xl);
 
-  color:#285c42;
+  color:var(--green-600);
 }
 
 .reader::backdrop{
@@ -1276,25 +1276,25 @@ a.article.feature p{
   background: var(--accent);
   color:white;
 
-  font-size:16px;
+  font-size:var(--text-base);
 
   cursor:pointer;
 }
 
 .reader h2{
   margin:16px 0 24px;
-  font-size:clamp(40px,5vw,64px);
+  font-size:clamp(2.5rem,5vw,4rem);
 }
 
 .reader h3{
   margin:34px 0 12px;
-  font-size:32px;
+  font-size:2rem;
 }
 
 .reader p,
 .reader li{
-  color:#254b38;
-  font-size:16px;
+  color:var(--green-700);
+  font-size:var(--text-base);
   line-height:1.7;
 }
 
@@ -1303,9 +1303,9 @@ a.article.feature p{
 }
 
 .reader .lead{
-  color:#193f2d;
+  color:var(--green-800);
   font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-size:21px;
+  font-size:1.3125rem;
   line-height:1.5;
 }
 
@@ -1313,17 +1313,17 @@ a.article.feature p{
   margin:30px 0;
   padding:4px 0 4px 22px;
 
-  border-left:2px solid #285c42;
+  border-left:2px solid var(--green-600);
 
   font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-size:23px;
+  font-size:1.4375rem;
   font-style:italic;
   line-height:1.4;
 }
 
 .reader .note{
   color: var(--text-muted);
-  font-size:13px;
+  font-size:0.8125rem;
 }
 
 .years{
@@ -1340,16 +1340,16 @@ a.article.feature p{
   border-top:1px solid rgba(40,92,66,.4);
 
   color: var(--text-muted);
-  font-size:14px;
+  font-size:0.875rem;
   line-height:1.45;
 }
 
 .years b{
   display:block;
 
-  color:#193f2d;
+  color:var(--green-800);
   font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-size:24px;
+  font-size:1.5rem;
   font-weight:400;
 }
 
@@ -1362,7 +1362,7 @@ a.article.feature p{
   margin:24px 0;
   padding:24px;
 
-  border-radius:16px;
+  border-radius:var(--radius-xl);
 
   background: var(--bg-2);
 }
@@ -1377,7 +1377,7 @@ a.article.feature p{
   display:grid;
   gap:5px;
 
-  font-size:9px;
+  font-size:0.5625rem;
   font-weight:bold;
   letter-spacing:.12em;
 }
@@ -1387,13 +1387,13 @@ a.article.feature p{
   padding:9px 11px;
 
   border:1px solid rgba(40,92,66,.25);
-  border-radius:9px;
+  border-radius:var(--radius-md);
 
   background: var(--bg-1);
-  color:#193f2d;
+  color:var(--green-800);
 
   font:inherit;
-  font-size:15px;
+  font-size:0.9375rem;
   font-weight:normal;
   letter-spacing:0;
 }
@@ -1412,7 +1412,7 @@ a.article.feature p{
 
   border-collapse:collapse;
 
-  font-size:14px;
+  font-size:0.875rem;
 }
 
 .estimator td{
@@ -1427,9 +1427,9 @@ a.article.feature p{
 }
 
 .estimator tr.total td{
-  color:#193f2d;
+  color:var(--green-800);
   font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-size:22px;
+  font-size:1.375rem;
 }
 
 .estimator tr.unit td{
@@ -1514,7 +1514,7 @@ a.article.feature p{
 .button.big{
   padding:19px 30px;
 
-  font-size:15px;
+  font-size:0.9375rem;
 
   box-shadow:
     0 8px 22px rgba(0,0,0,.14);
@@ -1649,17 +1649,17 @@ button,
   inset:0;
   z-index:0;
 
-  border-radius:22px;
+  border-radius:var(--radius-2xl);
 
   /* a slightly warmer green than --green, like the gouache of the brand guide */
-  background:image-set(url("../assets/textures/paper-grain.png") 2x), #2b6141;
+  background:image-set(url("../assets/textures/paper-grain.png") 2x), var(--green-500);
   background-blend-mode:soft-light;
 
   filter:url(#aquarelle);
 }
 
 .watercolor.paper > .wash{
-  background:image-set(url("../assets/textures/paper-grain.png") 2x), #faf7ed;
+  background:image-set(url("../assets/textures/paper-grain.png") 2x), var(--cream-100);
   background-blend-mode:soft-light;
 
   filter:
@@ -1689,7 +1689,7 @@ button,
   min-height:360px;
   padding:40px 34px 42px;
 
-  border-radius:14px;
+  border-radius:var(--radius-lg);
 
   transition: transform .5s cubic-bezier(.2,.8,.2,1),
     box-shadow .5s cubic-bezier(.2,.8,.2,1);
@@ -1704,7 +1704,7 @@ button,
   z-index:1;
 
   border:1px solid rgba(40,92,66,.16);
-  border-radius:8px;
+  border-radius:var(--radius-md);
 
   pointer-events:none;
 
@@ -1735,7 +1735,7 @@ button,
   margin-bottom:34px;
 
   fill:none;
-  stroke:#285c42;
+  stroke:var(--green-600);
   stroke-width:1.3;
   stroke-linecap:round;
   stroke-linejoin:round;
@@ -1744,8 +1744,8 @@ button,
 .plate h3{
   margin:0 0 14px;
 
-  color:#193f2d;
-  font-size:30px;
+  color:var(--green-800);
+  font-size:1.875rem;
   line-height:1.05;
 }
 
@@ -1824,16 +1824,16 @@ button,
 
   border-collapse:collapse;
 
-  font-size:14px;
+  font-size:0.875rem;
 }
 
 .sow th{
   padding:10px 10px 10px 0;
 
-  border-bottom:1.5px solid #285c42;
+  border-bottom:1.5px solid var(--green-600);
 
-  color:#193f2d;
-  font-size:9px;
+  color:var(--green-800);
+  font-size:0.5625rem;
   letter-spacing:.12em;
   text-align:left;
 }
@@ -1843,15 +1843,15 @@ button,
 
   border-bottom:1px solid rgba(40,92,66,.16);
 
-  color:#254b38;
+  color:var(--green-700);
   line-height:1.45;
   vertical-align:top;
 }
 
 .sow td:first-child{
-  color:#193f2d;
+  color:var(--green-800);
   font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-size:17px;
+  font-size:1.0625rem;
 }
 
 .sow tr.todo td{
@@ -1860,5 +1860,5 @@ button,
 }
 
 
-    .skip-link { position: absolute; left: 12px; top: -64px; z-index: 1000; padding: 10px 16px; border-radius: 8px; background: var(--bg-2); color: var(--text); border: 2px solid var(--accent); text-decoration: none; font-weight: 600; }
+    .skip-link { position: absolute; left: 12px; top: -64px; z-index: 1000; padding: 10px 16px; border-radius: var(--radius-md); background: var(--bg-2); color: var(--text); border: 2px solid var(--accent); text-decoration: none; font-weight: 600; }
     .skip-link:focus { top: 12px; }
