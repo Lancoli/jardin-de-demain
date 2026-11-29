@@ -979,10 +979,11 @@ function button(item, svg, size){
   b.className = "bocal";
   b.dataset.id = item.id;
   b.setAttribute("aria-pressed", "false");
-  b.setAttribute("aria-label", item.nom);
   b.style.setProperty("--w", `${Math.round((size ?? .88) * 100)}%`);
   b.innerHTML = svg;
-  b.querySelector("svg")?.setAttribute("aria-hidden", "true");
+  // the accessible name starts with the label printed on the jar, then the full name
+  const printed = [...b.querySelectorAll("text")].map(t => t.textContent.trim()).join(" ");
+  b.setAttribute("aria-label", printed.includes(item.nom) ? printed : `${printed} — ${item.nom}`);
   b.addEventListener("click", () => chooseItem(item.id, true));
   return b;
 }
