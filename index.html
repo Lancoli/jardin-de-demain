@@ -35,14 +35,24 @@
   <!-- nav:fin -->
 
   <main id="contenu">
-    <section class="hero">
+    <nav class="stepper" id="stepper" aria-label="Étapes de la page" data-i18n-attr="aria-label:index.61" hidden>
+      <ol>
+        <li><a href="#accueil" data-i18n="index.53">Accueil</a></li>
+        <li><a href="#services" data-i18n="index.54">Services</a></li>
+        <li><a href="#methode" data-i18n="index.55">Méthode</a></li>
+        <li><a href="#articles" data-i18n="index.56">Articles</a></li>
+        <li><a href="#apropos" data-i18n="index.57">Profil</a></li>
+        <li><a href="#contact" data-i18n="index.58">Contact</a></li>
+      </ol>
+    </nav>
+    <section id="accueil" class="hero" data-step>
       <div class="eyebrow" data-i18n="index.14">Horticulture · Agronomie · Paysage</div>
       <h1 data-i18n-html="index.15">Des jardins prêts pour <em>demain.</em></h1>
       <p data-i18n="index.16">Concevoir des jardins nourriciers et ornementaux, adaptés aux évolutions climatiques et à leur milieu.</p>
       <a class="button" href="#services" data-i18n="index.17">Découvrir les services ↗</a>
     </section>
 
-    <section id="services">
+    <section id="services" data-step>
       <div class="container">
         <div class="section-head">
           <div class="eyebrow" data-i18n="index.18">01 · Ce que je propose</div>
@@ -90,7 +100,7 @@
       </div>
     </section>
 
-    <section id="methode" class="method">
+    <section id="methode" class="method" data-step>
       <div class="container">
         <div class="section-head">
           <div class="eyebrow" data-i18n="index.25">02 · La méthode</div>
@@ -123,7 +133,7 @@
       </div>
     </section>
 
-    <section id="articles">
+    <section id="articles" data-step>
       <div class="container">
         <div class="section-head">
           <div class="eyebrow" data-i18n="index.32">03 · Articles & réflexions</div>
@@ -156,7 +166,7 @@
       </div>
     </section>
 
-    <section id="apropos" class="container">
+    <section id="apropos" class="container" data-step>
       <div class="section-head">
         <div class="eyebrow" data-i18n="index.43">04 · Profil</div>
         <h2 data-i18n-html="index.44">Une pratique entre plantes, sols et <em>expérimentation.</em></h2>
@@ -166,7 +176,7 @@
     </section>
 
     <!-- The site's single main CTA -->
-    <section class="container">
+    <section id="contact" class="container" data-step>
       <div class="cta-footer">
         <div class="eyebrow" data-i18n="index.47">Collaboration</div>
         <h2 data-i18n-html="index.48">Construisons un jardin pour <em>demain.</em></h2>
@@ -174,6 +184,10 @@
         <a class="button" href="mailto:bonjour@jardindemain.fr" data-i18n="index.50">Parler d’un projet ↗</a>
       </div>
     </section>
+    <div class="stepper-pager" id="stepper-pager" hidden>
+      <button type="button" class="button" data-step-prev data-i18n="index.59">← Précédent</button>
+      <button type="button" class="button" data-step-next data-i18n="index.60">Suivant →</button>
+    </div>
   </main>
 
   <footer>
@@ -184,6 +198,7 @@
     <p class="footer-legal"><a href="confidentialite.html">Confidentialité</a> · <button type="button" id="lang-switch" class="lang-switch" data-i18n="lang.switch">English</button></p>
   </footer>
     <!-- retours:debut --><script src="retours/retours-config.js"></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
+  <script src="js/stepper.js" defer></script>
   <script src="js/particules.js" defer></script>
   <script src="js/i18n.js" defer></script>
   <script src="js/analytics.js" defer></script>
