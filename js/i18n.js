@@ -55,7 +55,8 @@
       return load(l).then((d) => { dict = d; apply(); document.dispatchEvent(new CustomEvent('i18n:change', { detail: { lang } })); });
     },
   };
-  api.ready = load(lang).then((d) => {
+  // French is already in the HTML: no download until the visitor asks for another language
+  api.ready = (lang === DEFAULT ? Promise.resolve({}) : load(lang)).then((d) => {
     dict = d;
     if (document.readyState === 'loading') return new Promise((ok) => document.addEventListener('DOMContentLoaded', () => { apply(); ok(); }, { once: true }));
     apply();
