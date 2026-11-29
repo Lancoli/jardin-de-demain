@@ -23,8 +23,8 @@
       "id": "auto-git",
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
-      "preuve": "2 fichier(s) non commité(s)",
-      "fait": true,
+      "preuve": "15 fichier(s) non commité(s)",
+      "fait": false,
       "auto": true,
       "fait_le": "2026-11-29T05:17:18.243Z"
     },
@@ -32,8 +32,8 @@
       "id": "auto-github",
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
-      "preuve": "3 commit(s) non poussé(s)",
-      "fait": true,
+      "preuve": "4 commit(s) non poussé(s)",
+      "fait": false,
       "auto": true,
       "fait_le": "2026-11-29T05:17:18.243Z"
     },
@@ -69,29 +69,40 @@
       "texte": "N1 · aucune page plus large que 375 px",
       "pour": "mobile",
       "preuve": "trop large : recuperation-eau.html (497 px)",
-      "fait": false,
-      "auto": true
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-11-29T05:25:24.439Z"
+    },
+    {
+      "id": "auto-a11y",
+      "texte": "N2 · axe-core : 0 violation serious ou critical",
+      "pour": "a11y",
+      "preuve": "1 violation(s), ex. pharmacopee.html : label-content-name-mismatch ×16",
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-11-29T05:28:00.043Z"
     }
   ],
   "etat": {
-    "date": "2026-11-29T05:17:18.243Z",
-    "niveau": "N0",
-    "prochain": "N1",
+    "date": "2026-11-29T05:28:00.043Z",
+    "niveau": "N1",
+    "prochain": "N2",
     "bloque": [
-      "mobile"
+      "mentions",
+      "en-ligne"
     ],
     "humain": {},
     "criteres": {
       "git": {
-        "ok": true,
-        "preuve": "propre",
+        "ok": false,
+        "preuve": "15 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "avert"
       },
       "github": {
-        "ok": true,
-        "preuve": "Lancoli/jardin-de-demain.git",
+        "ok": false,
+        "preuve": "4 commit(s) non poussé(s)",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "avert"
@@ -112,7 +123,7 @@
       },
       "liens": {
         "ok": true,
-        "preuve": "128 références",
+        "preuve": "146 références",
         "niveau": "N1",
         "texte": "tout ce qui est cité existe (tools/liens.mjs)",
         "type": "auto"
@@ -125,8 +136,8 @@
         "type": "auto"
       },
       "mobile": {
-        "ok": false,
-        "preuve": "trop large : recuperation-eau.html (497 px)",
+        "ok": true,
+        "preuve": "17 page(s) à 375 px",
         "niveau": "N1",
         "texte": "aucune page plus large que 375 px",
         "type": "auto"
@@ -153,8 +164,8 @@
         "type": "auto"
       },
       "meta": {
-        "ok": false,
-        "preuve": "17/17 page(s) incomplète(s) — arbres-secheresse.html : favicon, og:image",
+        "ok": true,
+        "preuve": "17 page(s) complètes",
         "niveau": "N2",
         "texte": "lang, title, description, viewport, favicon, og:image sur chaque page",
         "type": "auto"
@@ -167,29 +178,29 @@
         "type": "auto"
       },
       "page404": {
-        "ok": false,
-        "preuve": "404.html absent",
+        "ok": true,
+        "preuve": "404.html",
         "niveau": "N2",
         "texte": "page d’erreur 404 soignée (404.html)",
         "type": "auto"
       },
       "donnees-structurees": {
-        "ok": false,
-        "preuve": "pas de JSON-LD dans index.html",
+        "ok": true,
+        "preuve": "JSON-LD dans index.html",
         "niveau": "N2",
         "texte": "données structurées schema.org (JSON-LD) sur l’accueil",
         "type": "auto"
       },
       "lighthouse": {
         "ok": true,
-        "preuve": "mobile : perf 100, bonnes pratiques 96, SEO 100",
+        "preuve": "mobile : perf 100, bonnes pratiques 100, SEO 100",
         "niveau": "N2",
         "texte": "Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
         "type": "auto"
       },
       "a11y": {
-        "ok": false,
-        "preuve": "1 violation(s), ex. pharmacopee.html : label-content-name-mismatch ×16",
+        "ok": true,
+        "preuve": "17 page(s) à 375 px, 0 violation grave",
         "niveau": "N2",
         "texte": "axe-core : 0 violation serious ou critical",
         "type": "auto"
