@@ -94,7 +94,7 @@
         </div>
 
         <div class="calc-grid">
-          <form class="calc-form" id="calc" onsubmit="return false">
+          <form class="calc-form" id="calc">
             <div class="field">
               <label for="dehors" data-i18n="temps-au-jardin.30">Surface cultivée en plein air</label>
               <div class="hint" data-i18n="div.56">2 h par m² et par an</div>
@@ -208,6 +208,7 @@
   </footer>
 
   <script>
+    document.getElementById('calc').addEventListener('submit', (e) => e.preventDefault());
     // Ratios from the guide
     const H_INSTALL_M2 = 1;      // hours per m², once
     const H_OUTDOOR_M2 = 2;       // hours per m² per year, outdoors
