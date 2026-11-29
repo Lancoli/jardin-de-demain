@@ -6,7 +6,8 @@
 npm test
 ```
 
-Runs all tests in sequence: links → pages → tools → smoke.
+Runs all tests in sequence: i18n → links → pages → tools → smoke. `e2e.mjs` (critical path, served from the portfolio
+folder) runs separately: `node tests/e2e.mjs`. `i18n.mjs` checks that `fr.json` and `en.json` carry the same keys.
 
 ## Test suite
 

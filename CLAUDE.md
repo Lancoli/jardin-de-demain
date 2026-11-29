@@ -7,9 +7,10 @@ Guides to garden for a changing climate (see [README.md](README.md)). Shared rul
 - **Low-cost approach**: every guide must be doable without expensive equipment, in a private garden.
 - **Invent nothing in botany**: a sowing date, a companion planting or a medicinal property comes from a cited
   source. When in doubt, write less.
-- **Styles live in the pages** (no `css/`): the next design step is to move them to `css/` with tokens, so that
-  `node tools/design-lint.mjs JardinDeDemain` can measure them.
-- `tools/replace-css-vars.mjs` and `tools/finish-css-vars.mjs`: the tools of the CSS variable migration.
+- **Styles live in `css/`**: one `css/<page>.css` per page (`css/legal.css` for the legal pages), all on the shared
+  `css/tokens.css` (oklch colours from `--hue`). Measured by `node tools/design-lint.mjs JardinDeDemain` (from the root).
+- `tools/replace-css-vars.mjs`, `tools/finish-css-vars.mjs`, `tools/migrate-to-oklch.mjs`: one-off migration scripts,
+  kept for reference. `tools/generate-grain.mjs` regenerates `assets/textures/paper-grain.png`.
 - **Languages**: code, comments and docs in English. The pages are written in French (no-JS fallback, indexed);
   `i18n/fr.json` + `i18n/en.json` carry the same keys (`<page>.<n>`, `common.<n>`), applied by `js/i18n.js`
   (`data-i18n`, `data-i18n-html`, `data-i18n-attr`; fr default, `?lang=en` or the footer switch). A new visitor
@@ -19,4 +20,5 @@ Guides to garden for a changing climate (see [README.md](README.md)). Shared rul
 
 ## Check
 
+`npm test` (i18n, links, pages, tools, smoke; `node tests/e2e.mjs` separately) ·
 `node tools/jalons.mjs JardinDeDemain` · `lancer liens JardinDeDemain` (from the root).

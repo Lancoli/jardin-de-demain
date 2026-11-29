@@ -20,7 +20,13 @@ Static site, no build step.
 ## Tools
 
 - `node tools/generate-grain.mjs`: regenerates `assets/textures/paper-grain.png` (reproducible, no dependency).
-- `tools/replace-css-vars.mjs`, `tools/finish-css-vars.mjs`: the one-off CSS variable migration, kept for reference.
+- `tools/replace-css-vars.mjs`, `tools/finish-css-vars.mjs`, `tools/migrate-to-oklch.mjs`: the one-off CSS migrations, kept for reference.
+
+## Layout
+
+Pages at the root (`index.html`, guides, `fiche-*.html` tree sheets), styles in `css/` (`tokens.css` shared), scripts in
+`js/` (`i18n.js`, `analytics.js`), strings in `i18n/` (`fr.json`, `en.json`), data in `data/`, media in `assets/`.
+Tests: `npm test`; end to end: `node tests/e2e.mjs`.
 
 ## Quality
 
