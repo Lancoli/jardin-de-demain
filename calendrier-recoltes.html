@@ -584,6 +584,9 @@
           img.src = 'assets/plantes/' + photo.fichier;
           img.alt = item.nom;
           img.loading = 'lazy';
+          img.decoding = 'async';
+          img.width = 40;
+          img.height = 40;
           img.addEventListener('error', () => img.replaceWith(emoji));
           li.appendChild(img);
           usedPhotos.add(item.nom);
