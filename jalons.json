@@ -25,18 +25,18 @@
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
       "preuve": "32 fichier(s) non commité(s)",
-      "fait": false,
+      "fait": true,
       "auto": true,
-      "fait_le": "2026-11-29T06:12:45.284Z"
+      "fait_le": "2026-11-29T07:48:11.111Z"
     },
     {
       "id": "auto-github",
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
-      "preuve": "1 commit(s) non poussé(s)",
+      "preuve": "2 commit(s) non poussé(s)",
       "fait": false,
       "auto": true,
-      "fait_le": "2026-11-29T06:12:45.284Z"
+      "fait_le": "2026-11-29T08:00:22.078Z"
     },
     {
       "id": "auto-readme",
@@ -88,31 +88,40 @@
       "texte": "N2 · lang, title, description, viewport, favicon, og:image sur chaque page",
       "pour": "meta",
       "preuve": "18/18 page(s) incomplète(s) — arbres-secheresse.html : title",
-      "fait": false,
-      "auto": true
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-11-29T07:48:11.111Z"
+    },
+    {
+      "id": "auto-lighthouse",
+      "texte": "N2 · Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
+      "pour": "lighthouse",
+      "preuve": "mobile : perf 68, bonnes pratiques 100, SEO 100",
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-11-29T08:59:26.852Z"
     }
   ],
   "etat": {
-    "date": "2026-11-29T07:17:29.124Z",
+    "date": "2026-11-29T08:59:26.852Z",
     "niveau": "N1",
     "prochain": "N2",
     "bloque": [
-      "meta",
       "mentions",
       "en-ligne"
     ],
     "humain": {},
     "criteres": {
       "git": {
-        "ok": false,
-        "preuve": "32 fichier(s) non commité(s)",
+        "ok": true,
+        "preuve": "propre",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "avert"
       },
       "github": {
         "ok": false,
-        "preuve": "1 commit(s) non poussé(s)",
+        "preuve": "2 commit(s) non poussé(s)",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "avert"
@@ -133,7 +142,7 @@
       },
       "liens": {
         "ok": true,
-        "preuve": "275 références",
+        "preuve": "293 références",
         "niveau": "N1",
         "texte": "tout ce qui est cité existe (tools/liens.mjs)",
         "type": "auto"
@@ -174,8 +183,8 @@
         "type": "auto"
       },
       "meta": {
-        "ok": false,
-        "preuve": "18/18 page(s) incomplète(s) — arbres-secheresse.html : title",
+        "ok": true,
+        "preuve": "18 page(s) complètes",
         "niveau": "N2",
         "texte": "lang, title, description, viewport, favicon, og:image sur chaque page",
         "type": "auto"
@@ -203,7 +212,7 @@
       },
       "lighthouse": {
         "ok": true,
-        "preuve": "mobile : perf 99, bonnes pratiques 100, SEO 100",
+        "preuve": "mobile : perf 100, bonnes pratiques 100, SEO 100",
         "niveau": "N2",
         "texte": "Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
         "type": "auto"
@@ -287,14 +296,14 @@
       },
       "perf-budget": {
         "ok": true,
-        "preuve": "mobile : perf 99, accessibilité 100",
+        "preuve": "mobile : perf 100, accessibilité 100",
         "niveau": "N3",
         "texte": "Lighthouse mobile : perf ≥ 90, accessibilité ≥ 95",
         "type": "auto"
       },
       "i18n": {
         "ok": true,
-        "preuve": "978 clés, fr = en",
+        "preuve": "1042 clés, fr = en",
         "niveau": "N3",
         "texte": "textes visiteur en français et en anglais (mêmes clés)",
         "type": "auto"
