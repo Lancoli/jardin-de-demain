@@ -219,6 +219,17 @@
     .month-card.season-automne .harvest-item:hover { border-color: rgba(214, 120, 0, .9); }
     .month-card.season-hiver .harvest-item:hover { border-color: rgba(100, 180, 255, .9); }
 
+    .harvest-photo {
+      width: 2.5rem;
+      height: 2.5rem;
+      object-fit: cover;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .photo-credits { font-size: var(--text-sm, .85rem); color: var(--text-secondary); margin-top: 1rem; }
+    .photo-credits:empty { display: none; }
+
     .harvest-icon {
       font-size: calc(var(--text-base) * 1.5);
       line-height: 1;
@@ -318,6 +329,7 @@
 
       <div class="calendar-grid" id="calendar"></div>
     </div>
+    <div class="photo-credits" id="photo-credits"></div>
   </main>
 
   <footer>
@@ -533,8 +545,13 @@
       hiver: 'Hiver'
     };
 
+    // Images réelles : chargées depuis data/plantes-images.json (vide = emojis partout)
+    let photos = {};
+    const usedPhotos = new Set();
+
     // Build the calendar
     const container = document.getElementById('calendar');
+    function buildCalendar() {
     for (let months = 1; months <= 12; months++) {
       const data = calendar[months];
 
@@ -556,11 +573,23 @@
         const li = document.createElement('li');
         li.className = 'harvest-item';
 
-        // Add the icon
-        const icon = document.createElement('span');
-        icon.className = 'harvest-icon';
-        icon.textContent = icons[item.nom] || '🌱';
-        li.appendChild(icon);
+        // Vraie image si disponible (data/plantes-images.json), emoji en repli
+        const emoji = document.createElement('span');
+        emoji.className = 'harvest-icon';
+        emoji.textContent = icons[item.nom] || '🌱';
+        const photo = photos[item.nom];
+        if (photo) {
+          const img = document.createElement('img');
+          img.className = 'harvest-photo';
+          img.src = 'assets/plantes/' + photo.fichier;
+          img.alt = item.nom;
+          img.loading = 'lazy';
+          img.addEventListener('error', () => img.replaceWith(emoji));
+          li.appendChild(img);
+          usedPhotos.add(item.nom);
+        } else {
+          li.appendChild(emoji);
+        }
 
         const strong = document.createElement('strong');
         strong.textContent = item.nom;
@@ -578,6 +607,20 @@
       card.appendChild(list);
       container.appendChild(card);
     }
+    const credits = document.getElementById('photo-credits');
+    usedPhotos.forEach(nom => {
+      const p = photos[nom];
+      const line = document.createElement('div');
+      line.textContent = `${nom} : ${p.auteur}, ${p.licence} — ${p.source}`;
+      credits.appendChild(line);
+    });
+    }
+
+    fetch('data/plantes-images.json')
+      .then(r => (r.ok ? r.json() : { images: {} }))
+      .then(j => { photos = j.images || {}; })
+      .catch(() => {})
+      .finally(buildCalendar);
   </script>
     <!-- retours:debut --><script src="retours/retours-config.js"></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
 </body>
