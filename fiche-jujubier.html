@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fiche détaillée du jujubier : arbre fruitier exceptionnel pour la résistance à la sécheresse, culture, variétés et conseils de plantation." />
+  <meta property="og:title" content="Jujubier — Fiche détaillée" />
+  <meta property="og:description" content="Guide complet du jujubier, champion de la résistance à la sécheresse. Plantation, entretien, variétés et récolte." />
+  <meta property="og:type" content="article" />
+  <title>Jujubier (Ziziphus jujuba) — Jardin de demain</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --hue: 76;
+      --accent: oklch(93% 0.28 var(--hue));
+      --bg-0: oklch(16% 0.01 var(--hue));
+      --bg-1: oklch(18% 0.01 var(--hue));
+      --bg-2: oklch(20% 0.01 var(--hue));
+      --text: oklch(96% 0.01 var(--hue));
+      --text-secondary: oklch(78% 0.01 var(--hue));
+      --text-tertiary: oklch(68% 0.01 var(--hue));
+      --border: color-mix(in oklch, var(--text) 10%, transparent);
+      --shadow-1: 0 8px 24px rgba(0, 0, 0, .3);
+      --shadow-2: 0 12px 32px rgba(0, 0, 0, .4);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-0);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      z-index: 1;
+      mix-blend-mode: overlay;
+    }
+
+    body > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .container { width: min(calc(100% - 40px), 960px); margin: 0 auto; }
+
+    header {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+      font-size: 1.5rem;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: relative;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border: 2px solid oklch(8% 0.01 var(--hue));
+      border-radius: 50%;
+      top: 5px;
+      left: 5px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: all 160ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    .back-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    main { padding: 64px 0 128px; }
+
+    .hero {
+      text-align: center;
+      padding: 48px 24px;
+      margin-bottom: 48px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-weight: 500;
+      background: rgba(214, 249, 0, .2);
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    h1 { font-size: clamp(2.5rem, 7vw, 4rem); margin-bottom: 16px; }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); margin: 48px 0 24px; }
+    h3 { font-size: 1.25rem; margin: 32px 0 16px; }
+
+    .latin { font-size: 1.125rem; color: var(--text-secondary); font-style: italic; }
+
+    .properties {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin: 48px 0;
+    }
+
+    .property-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .property-label {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .property-value {
+      color: var(--text);
+      font-size: 1.125rem;
+      font-weight: 500;
+    }
+
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .content p {
+      margin: 0 0 24px;
+      color: var(--text-secondary);
+    }
+
+    .content ul {
+      margin: 24px 0;
+      padding-left: 24px;
+      color: var(--text-secondary);
+    }
+
+    .content li {
+      margin: 12px 0;
+    }
+
+    .highlight {
+      background: var(--bg-1);
+      border-left: 4px solid var(--accent);
+      padding: 24px 32px;
+      border-radius: 8px;
+      margin: 32px 0;
+    }
+
+    .highlight p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 32px 0;
+      justify-content: center;
+    }
+
+    .tag {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 768px) {
+      .properties {
+        grid-template-columns: 1fr;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a href="index.html" class="brand">
+          <div class="brand-mark"></div>
+          <span>Jardin de demain</span>
+        </a>
+        <a href="arbres-secheresse.html" class="back-link">← Retour aux arbres</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="hero">
+        <div class="badge">Résistance exceptionnelle</div>
+        <h1>Jujubier</h1>
+        <p class="latin">Ziziphus jujuba</p>
+      </div>
+
+      <div class="properties">
+        <div class="property-card">
+          <div class="property-label">Résistance sécheresse</div>
+          <div class="property-value">Exceptionnelle</div>
+        </div>
+        <div class="property-card">
+          <div class="property-label">Productivité</div>
+          <div class="property-value">Très élevée</div>
+        </div>
+        <div class="property-card">
+          <div class="property-label">Rusticité</div>
+          <div class="property-value">-15°C à -20°C</div>
+        </div>
+        <div class="property-card">
+          <div class="property-label">Période de récolte</div>
+          <div class="property-value">Sept.-Oct.</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <h2>Présentation</h2>
+        <p>Le jujubier est un arbre fruitier d'origine asiatique qui s'impose comme l'un des champions absolus de la résistance à la sécheresse. Ses fruits, appelés jujubes ou dattes chinoises, sont riches en vitamine C et peuvent se consommer frais ou séchés.</p>
+        <p>Parfaitement adapté aux climats méditerranéens et continentaux, il supporte aussi bien les étés caniculaires que les hivers rigoureux. Sa culture s'étend de la Chine à l'Europe du Sud, en passant par l'Asie centrale.</p>
+
+        <div class="highlight">
+          <p><strong>Atout majeur :</strong> Une fois bien installé, le jujubier ne nécessite quasiment aucun arrosage, même durant les canicules les plus intenses. Son système racinaire puissant lui permet de puiser l'eau en profondeur.</p>
+        </div>
+
+        <h2>Culture et plantation</h2>
+
+        <h3>Sol idéal</h3>
+        <p>Le jujubier se contente de sols pauvres et tolère bien le calcaire. L'essentiel est d'assurer un bon drainage pour éviter l'humidité stagnante qui lui est préjudiciable.</p>
+        <ul>
+          <li>Sol drainant impératif</li>
+          <li>Tolère les sols calcaires et pauvres</li>
+          <li>Éviter les terres lourdes et argileuses</li>
+        </ul>
+
+        <h3>Exposition</h3>
+        <p>Plein soleil obligatoire. Le jujubier a besoin de chaleur pour bien fructifier. Plus il reçoit de soleil, meilleure sera la récolte.</p>
+
+        <h3>Plantation</h3>
+        <p>Période idéale : automne ou début de printemps. Creuser un trou de 60-80 cm de profondeur pour favoriser l'enracinement profond. Éviter les apports de compost trop riches : le jujubier préfère la frugalité.</p>
+        <ul>
+          <li>Planter en automne (octobre-novembre) ou au printemps (mars-avril)</li>
+          <li>Espacement : 4 à 6 mètres entre les arbres</li>
+          <li>Arroser régulièrement la première année, puis réduire progressivement</li>
+          <li>Paillage recommandé les premières années</li>
+        </ul>
+
+        <h2>Variétés recommandées</h2>
+        <ul>
+          <li><strong>Li</strong> : fruits de gros calibre, saveur sucrée, très productive</li>
+          <li><strong>Lang</strong> : fruits allongés, bonne conservation, rustique</li>
+          <li><strong>So</strong> : petits fruits très sucrés, récolte précoce</li>
+          <li><strong>Contorted</strong> : variété ornementale et fruitière, forme tortueuse</li>
+        </ul>
+
+        <h2>Entretien</h2>
+        <p>Le jujubier demande très peu d'entretien une fois installé. Les principales interventions se limitent à :</p>
+        <ul>
+          <li>Taille de formation les premières années pour structurer l'arbre</li>
+          <li>Suppression des rejets à la base du tronc</li>
+          <li>Surveillance des drageons qui peuvent apparaître autour de l'arbre</li>
+        </ul>
+
+        <div class="highlight">
+          <p><strong>Patience requise :</strong> La croissance est lente les 2-3 premières années, puis l'arbre devient très vigoureux. La première vraie récolte survient généralement vers 4-5 ans.</p>
+        </div>
+
+        <h2>Récolte et utilisation</h2>
+        <p>La récolte s'étale de septembre à octobre. Les fruits se récoltent lorsqu'ils commencent à rider et à brunir sur l'arbre. À ce stade, ils sont à leur maximum de saveur.</p>
+
+        <h3>Consommation</h3>
+        <ul>
+          <li><strong>Frais :</strong> croquants et sucrés, texture rappelant la pomme</li>
+          <li><strong>Séchés :</strong> goût proche de la datte, excellente conservation</li>
+          <li><strong>En confiture ou pâte de fruit</strong></li>
+          <li><strong>En tisane :</strong> fruits séchés infusés (tradition asiatique)</li>
+        </ul>
+
+        <h2>Atouts pour le climat de demain</h2>
+        <ul>
+          <li>Résistance exceptionnelle à la sécheresse et aux canicules</li>
+          <li>Très bonne rusticité face au froid</li>
+          <li>Peu sensible aux maladies et ravageurs</li>
+          <li>Productivité élevée sans apport ni traitement</li>
+          <li>Longue durée de vie (plusieurs décennies)</li>
+        </ul>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Zéro arrosage mature</span>
+        <span class="tag">Sol pauvre</span>
+        <span class="tag">Chaleur intense</span>
+        <span class="tag">Peu d'entretien</span>
+        <span class="tag">Fruits riches en vitamine C</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Jardin de demain — Pour une agriculture résiliente et nourricière</p>
+    </div>
+  </footer>
+  <!-- retours:debut --><script src="retours/retours-config.js"></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
+</body>
+</html>

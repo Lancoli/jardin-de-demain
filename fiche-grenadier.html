@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fiche détaillée du grenadier : arbre fruitier résistant à la sécheresse, culture, variétés et vertus des grenades." />
+  <meta property="og:title" content="Grenadier — Fiche détaillée" />
+  <meta property="og:description" content="Guide complet du grenadier, arbre fruitier adapté aux climats secs et froids. Culture, variétés et propriétés des grenades." />
+  <meta property="og:type" content="article" />
+  <title>Grenadier (Punica granatum) — Jardin de demain</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --hue: 76;
+      --accent: oklch(93% 0.28 var(--hue));
+      --bg-0: oklch(16% 0.01 var(--hue));
+      --bg-1: oklch(18% 0.01 var(--hue));
+      --bg-2: oklch(20% 0.01 var(--hue));
+      --text: oklch(96% 0.01 var(--hue));
+      --text-secondary: oklch(78% 0.01 var(--hue));
+      --text-tertiary: oklch(68% 0.01 var(--hue));
+      --border: color-mix(in oklch, var(--text) 10%, transparent);
+      --shadow-1: 0 8px 24px rgba(0, 0, 0, .3);
+      --shadow-2: 0 12px 32px rgba(0, 0, 0, .4);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-0);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      z-index: 1;
+      mix-blend-mode: overlay;
+    }
+
+    body > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .container { width: min(calc(100% - 40px), 960px); margin: 0 auto; }
+
+    header {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+      font-size: 1.5rem;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: relative;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border: 2px solid oklch(8% 0.01 var(--hue));
+      border-radius: 50%;
+      top: 5px;
+      left: 5px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: all 160ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    .back-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    main { padding: 64px 0 128px; }
+
+    .hero {
+      text-align: center;
+      padding: 48px 24px;
+      margin-bottom: 48px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-weight: 500;
+      background: rgba(123, 201, 111, .2);
+      color: oklch(70% 0.12 145);
+      margin-bottom: 24px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    h1 { font-size: clamp(2.5rem, 7vw, 4rem); margin-bottom: 16px; }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); margin: 48px 0 24px; }
+    h3 { font-size: 1.25rem; margin: 32px 0 16px; }
+
+    .latin { font-size: 1.125rem; color: var(--text-secondary); font-style: italic; }
+
+    .properties {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin: 48px 0;
+    }
+
+    .property-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .property-label {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .property-value {
+      color: var(--text);
+      font-size: 1.125rem;
+      font-weight: 500;
+    }
+
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .content p {
+      margin: 0 0 24px;
+      color: var(--text-secondary);
+    }
+
+    .content ul {
+      margin: 24px 0;
+      padding-left: 24px;
+      color: var(--text-secondary);
+    }
+
+    .content li {
+      margin: 12px 0;
+    }
+
+    .highlight {
+      background: var(--bg-1);
+      border-left: 4px solid oklch(70% 0.12 145);
+      padding: 24px 32px;
+      border-radius: 8px;
+      margin: 32px 0;
+    }
+
+    .highlight p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 32px 0;
+      justify-content: center;
+    }
+
+    .tag {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 768px) {
+      .properties {
+        grid-template-columns: 1fr;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a href="index.html" class="brand">
+          <div class="brand-mark"></div>
+          <span>Jardin de demain</span>
+        </a>
+        <a href="arbres-secheresse.html" class="back-link">← Retour aux arbres</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="hero">
+        <div class="badge">Très bonne résistance</div>
+        <h1>Grenadier</h1>
+        <p class="latin">Punica granatum</p>
+      </div>
+
+      <div class="properties">
+        <div class="property-card">
+          <div class="property-label">Résistance sécheresse</div>
+          <div class="property-value">Très bonne</div>
+        </div>
+        <div class="property-card">
+          <div class="property-label">Productivité</div>
+          <div class="property-value">Bonne</div>
+        </div>
+        <div class="property-card">
+          <div class="property-label">Rusticité</div>
+          <div class="property-value">-12°C à -15°C</div>
+        </div>
+        <div class="property-card">
+          <div class="property-label">Période de récolte</div>
+          <div class="property-value">Oct.-Nov.</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <h2>Présentation</h2>
+        <p>Le grenadier offre un compromis remarquable entre résistance à la sécheresse et tolérance au froid. Originaire d'Asie centrale, il s'est parfaitement adapté au bassin méditerranéen et progresse maintenant vers des climats plus continentaux.</p>
+        <p>Ses fleurs rouge-orangé sont spectaculaires, et ses fruits, les grenades, sont riches en antioxydants et en vitamines. Le grenadier peut être cultivé en petit arbre ou en arbuste selon la taille pratiquée.</p>
+
+        <div class="highlight">
+          <p><strong>Atout majeur :</strong> Le grenadier tolère aussi bien les canicules que les hivers rigoureux. Il supporte des étés secs sans arrosage et des gelées jusqu'à -12°C sans dommage, ce qui en fait un excellent choix pour les climats en transition.</p>
+        </div>
+
+        <h2>Culture et plantation</h2>
+
+        <h3>Sol idéal</h3>
+        <p>Le grenadier est très adaptable et tolère la plupart des types de sols, à condition qu'ils soient bien drainés.</p>
+        <ul>
+          <li>S'adapte aux sols pauvres, caillouteux, calcaires</li>
+          <li>Drainage important pour éviter l'humidité stagnante</li>
+          <li>pH large : acide à alcalin (5.5 à 8)</li>
+          <li>Tolère les sols légèrement salins</li>
+        </ul>
+
+        <h3>Exposition</h3>
+        <p>Plein soleil indispensable. Plus le grenadier reçoit de chaleur estivale, meilleure sera la maturation des fruits. Dans les régions limites, privilégier une exposition sud abritée.</p>
+
+        <h3>Plantation</h3>
+        <p>Période idéale : printemps (mars-avril) ou automne (octobre-novembre) selon le climat. Préférer le printemps en régions froides.</p>
+        <ul>
+          <li>Creuser un trou de 50-60 cm de profondeur</li>
+          <li>Espacement : 3 à 5 mètres entre les arbres</li>
+          <li>Arroser régulièrement la première année</li>
+          <li>Paillage recommandé pour conserver l'humidité initiale</li>
+        </ul>
+
+        <h2>Variétés recommandées</h2>
+        <ul>
+          <li><strong>Wonderful</strong> : variété américaine productive, gros fruits, grains rouges sucrés</li>
+          <li><strong>Mollar de Elche</strong> : variété espagnole, grains tendres sans pépins durs, très sucrée</li>
+          <li><strong>Provence</strong> : variété française rustique, bonne adaptation au froid</li>
+          <li><strong>Fina Tendral</strong> : grains rosés très juteux, récolte tardive</li>
+          <li><strong>Nana</strong> : variété naine ornementale (1-1.5m), fruits petits mais comestibles</li>
+        </ul>
+
+        <div class="highlight">
+          <p><strong>Conseil :</strong> La plupart des grenadiers sont autofertiles. Un seul arbre suffit pour obtenir des fruits. Les variétés à grains tendres (sans pépins durs) sont plus agréables à consommer fraîches.</p>
+        </div>
+
+        <h2>Entretien</h2>
+        <p>Le grenadier est un arbre fruitier facile d'entretien, peu exigeant une fois installé.</p>
+        <ul>
+          <li>Taille de formation les premières années : arbre 3-4m ou arbuste 2-3m</li>
+          <li>Taille annuelle fin d'hiver : aérer le centre, supprimer rejets et bois mort</li>
+          <li>Arrosage estival les 2-3 premières années, puis facultatif</li>
+          <li>Pas d'engrais nécessaire en sol normal</li>
+          <li>Surveiller les rejets à la base : peuvent envahir</li>
+        </ul>
+
+        <h3>Floraison et fructification</h3>
+        <p>Les fleurs apparaissent de mai à juillet sur le bois de l'année. Seules 10-20% des fleurs donneront des fruits. La floraison est spectaculaire mais la production reste modérée : 10-20 fruits par arbre jeune, jusqu'à 50-80 pour un arbre mature.</p>
+
+        <h2>Récolte et utilisation</h2>
+        <p>Les grenades se récoltent d'octobre à novembre lorsqu'elles atteignent leur couleur définitive (rouge, rose ou jaune selon variété) et qu'elles commencent à se fendre légèrement. Ne pas attendre qu'elles éclatent complètement.</p>
+
+        <h3>Consommation</h3>
+        <ul>
+          <li><strong>Fraîches :</strong> grains nature, en salade de fruits</li>
+          <li><strong>Jus frais :</strong> riche en antioxydants, vitamines C et K</li>
+          <li><strong>Sirop de grenadine</strong> (fait maison, sans colorant)</li>
+          <li><strong>Mélasse de grenade :</strong> jus réduit utilisé en cuisine orientale</li>
+          <li><strong>Grains séchés :</strong> condiment acidulé</li>
+        </ul>
+
+        <h3>Vertus nutritionnelles</h3>
+        <p>La grenade est l'un des fruits les plus riches en antioxydants. Elle contient des polyphénols puissants (punicalagine) et des vitamines C et K. Consommation régulière traditionnellement associée à la santé cardiovasculaire.</p>
+
+        <h2>Atouts pour le climat de demain</h2>
+        <ul>
+          <li>Excellente résistance à la sécheresse estivale</li>
+          <li>Bonne tolérance au froid hivernal (-12 à -15°C)</li>
+          <li>S'adapte à une large gamme de sols</li>
+          <li>Floraison décorative longue durée</li>
+          <li>Peu sensible aux maladies et ravageurs</li>
+          <li>Fruits riches en antioxydants et vitamines</li>
+          <li>Faible besoin d'entretien</li>
+        </ul>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Chaleur + froid</span>
+        <span class="tag">Floraison décorative</span>
+        <span class="tag">Sol adaptable</span>
+        <span class="tag">Antioxydants</span>
+        <span class="tag">Peu d'entretien</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Jardin de demain — Pour une agriculture résiliente et nourricière</p>
+    </div>
+  </footer>
+  <!-- retours:debut --><script src="retours/retours-config.js"></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fiche détaillée de l'olivier : symbole méditerranéen, culture, variétés rustiques et production d'olives sans arrosage." />
+  <meta property="og:title" content="Olivier — Fiche détaillée" />
+  <meta property="og:description" content="Guide complet de l'olivier, arbre millénaire résistant à la sécheresse. Variétés rustiques, plantation et production d'olives." />
+  <meta property="og:type" content="article" />
+  <title>Olivier (Olea europaea) — Jardin de demain</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --hue: 76;
+      --accent: oklch(93% 0.28 var(--hue));
+      --bg-0: oklch(16% 0.01 var(--hue));
+      --bg-1: oklch(18% 0.01 var(--hue));
+      --bg-2: oklch(20% 0.01 var(--hue));
+      --text: oklch(96% 0.01 var(--hue));
+      --text-secondary: oklch(78% 0.01 var(--hue));
+      --text-tertiary: oklch(68% 0.01 var(--hue));
+      --border: color-mix(in oklch, var(--text) 10%, transparent);
+      --shadow-1: 0 8px 24px rgba(0, 0, 0, .3);
+      --shadow-2: 0 12px 32px rgba(0, 0, 0, .4);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-0);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      z-index: 1;
+      mix-blend-mode: overlay;
+    }
+
+    body > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .container { width: min(calc(100% - 40px), 960px); margin: 0 auto; }
+
+    header {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+      font-size: 1.5rem;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: relative;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border: 2px solid oklch(8% 0.01 var(--hue));
+      border-radius: 50%;
+      top: 5px;
+      left: 5px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: all 160ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    .back-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    main { padding: 64px 0 128px; }
+
+    .hero {
+      text-align: center;
+      padding: 48px 24px;
+      margin-bottom: 48px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-weight: 500;
+      background: rgba(214, 249, 0, .2);
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    h1 { font-size: clamp(2.5rem, 7vw, 4rem); margin-bottom: 16px; }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); margin: 48px 0 24px; }
+    h3 { font-size: 1.25rem; margin: 32px 0 16px; }
+
+    .latin { font-size: 1.125rem; color: var(--text-secondary); font-style: italic; }
+
+    .properties {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin: 48px 0;
+    }
+
+    .property-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .property-label {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .property-value {
+      color: var(--text);
+      font-size: 1.125rem;
+      font-weight: 500;
+    }
+
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .content p {
+      margin: 0 0 24px;
+      color: var(--text-secondary);
+    }
+
+    .content ul {
+      margin: 24px 0;
+      padding-left: 24px;
+      color: var(--text-secondary);
+    }
+
+    .content li {
+      margin: 12px 0;
+    }
+
+    .highlight {
+      background: var(--bg-1);
+      border-left: 4px solid var(--accent);
+      padding: 24px 32px;
+      border-radius: 8px;
+      margin: 32px 0;
+    }
+
+    .highlight p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 32px 0;
+      justify-content: center;
+    }
+
+    .tag {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 768px) {
+      .properties {
+        grid-template-columns: 1fr;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a href="index.html" class="brand">
+          <div class="brand-mark"></div>
+          <span>Jardin de demain</span>
+        </a>
+        <a href="arbres-secheresse.html" class="back-link">← Retour aux arbres</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="hero">
+        <div class="badge">Résistance exceptionnelle</div>
+        <h1>Olivier</h1>
+        <p class="latin">Olea europaea</p>
+      </div>
+
+      <div class="properties">
+        <div class="property-card">
+          <div class="property-label">Résistance sécheresse</div>
+          <div class="property-value">Exceptionnelle</div>
+        </div>
+        <div class="property-card">
+          <div class="property-label">Productivité</div>
+          <div class="property-value">Bonne à très bonne</div>
+        </div>
+        <div class="property-card">
+          <div class="property-label">Rusticité</div>
+          <div class="property-value">-10°C à -15°C</div>
+        </div>
+        <div class="property-card">
+          <div class="property-label">Période de récolte</div>
+          <div class="property-value">Oct.-Déc.</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <h2>Présentation</h2>
+        <p>Symbole méditerranéen par excellence, l'olivier incarne la longévité et la résistance. Certains spécimens ont plus de mille ans et produisent encore. Cet arbre au feuillage persistant argenté résiste remarquablement à la sécheresse grâce à un système racinaire profond et étalé.</p>
+        <p>Cultivé depuis l'Antiquité pour ses fruits et son huile, l'olivier s'adapte progressivement aux climats tempérés grâce aux variétés rustiques. Sa croissance est lente, mais sa durée de vie peut dépasser plusieurs siècles.</p>
+
+        <div class="highlight">
+          <p><strong>Atout majeur :</strong> Une fois établi, l'olivier survit sans arrosage durant les sécheresses les plus intenses. Son bois dur et dense le rend très résistant aux vents et aux conditions difficiles.</p>
+        </div>
+
+        <h2>Culture et plantation</h2>
+
+        <h3>Sol idéal</h3>
+        <p>L'olivier préfère les sols très drainants, même pauvres. Il tolère remarquablement bien le calcaire et les terrains caillouteux.</p>
+        <ul>
+          <li>Drainage impératif : craint l'humidité stagnante hivernale</li>
+          <li>Tolère les sols calcaires, caillouteux, pauvres</li>
+          <li>pH idéal : neutre à alcalin (7 à 8.5)</li>
+          <li>Éviter les sols argileux et compacts</li>
+        </ul>
+
+        <h3>Exposition</h3>
+        <p>Plein soleil indispensable. L'olivier a besoin de chaleur pour bien fructifier. Dans les régions aux hivers froids, choisir une exposition sud abritée des vents du nord.</p>
+
+        <h3>Plantation</h3>
+        <p>Période idéale : printemps (mars-avril) pour permettre un bon enracinement avant l'hiver. Éviter la plantation automnale en climat froid.</p>
+        <ul>
+          <li>Creuser un trou profond (60-80 cm) et large</li>
+          <li>Espacement : 5 à 8 mètres entre les arbres</li>
+          <li>Arroser modérément les 2-3 premières années</li>
+          <li>Paillage minéral (graviers) pour limiter l'humidité du collet</li>
+        </ul>
+
+        <h2>Variétés rustiques recommandées</h2>
+        <p>Pour la culture hors zone méditerranéenne stricte, privilégier les variétés résistantes au froid :</p>
+        <ul>
+          <li><strong>Aglandau</strong> : très rustique (-15°C), olives de table et huile, pollinisateur</li>
+          <li><strong>Picholine</strong> : rustique (-12°C), olives vertes de table, productive</li>
+          <li><strong>Cipressino</strong> : port colonnaire, rustique (-12°C), gain de place</li>
+          <li><strong>Bouteillan</strong> : très rustique (-15°C), huile douce, bonne productivité</li>
+          <li><strong>Olivière</strong> : variété française rustique, olives noires pour huile</li>
+        </ul>
+
+        <div class="highlight">
+          <p><strong>Conseil :</strong> La plupart des oliviers nécessitent une pollinisation croisée. Planter au moins 2 variétés différentes pour assurer une bonne fructification. L'Aglandau est un excellent pollinisateur universel.</p>
+        </div>
+
+        <h2>Entretien</h2>
+        <p>L'olivier demande très peu d'entretien. Sa culture est simple une fois l'arbre bien installé.</p>
+        <ul>
+          <li>Taille de formation les premières années : forme en gobelet ou axe central</li>
+          <li>Taille annuelle légère fin d'hiver : aérer le centre, supprimer bois mort</li>
+          <li>Pas d'engrais nécessaire en sol pauvre : favorise bois et feuilles</li>
+          <li>Protection hivernale (voile) les premières années en climat froid</li>
+        </ul>
+
+        <h3>Particularités physiologiques</h3>
+        <p>L'olivier a besoin d'une période de froid hivernal (vernalisation) pour induire la floraison. Environ 200-300h sous 10°C sont nécessaires. C'est pourquoi il ne fructifie pas en climat tropical.</p>
+
+        <h2>Récolte et utilisation</h2>
+        <p>La récolte se fait d'octobre à décembre selon le stade de maturité souhaité. Les premières productions apparaissent vers 5-7 ans, optimales vers 15-20 ans.</p>
+
+        <h3>Olives vertes</h3>
+        <ul>
+          <li>Récolte : octobre-novembre</li>
+          <li>Usage : olives de table (cassées, en saumure)</li>
+          <li>Préparation nécessaire : désamérisation (saumure, cendre)</li>
+        </ul>
+
+        <h3>Olives noires</h3>
+        <ul>
+          <li>Récolte : novembre-décembre (maturité complète)</li>
+          <li>Usage : olives de table, huile d'olive</li>
+          <li>Rendement huile : 15-20% du poids des fruits</li>
+        </ul>
+
+        <div class="highlight">
+          <p><strong>Production d'huile :</strong> Prévoir environ 5kg d'olives pour obtenir 1L d'huile. La première pression à froid se fait idéalement dans les 24h suivant la récolte pour une huile de qualité optimale.</p>
+        </div>
+
+        <h2>Atouts pour le climat de demain</h2>
+        <ul>
+          <li>Résistance exceptionnelle à la sécheresse et aux canicules</li>
+          <li>Zéro arrosage nécessaire une fois mature</li>
+          <li>Adapté aux sols pauvres et calcaires</li>
+          <li>Très longue durée de vie (plusieurs siècles)</li>
+          <li>Faible sensibilité aux maladies en climat sec</li>
+          <li>Feuillage persistant : protection du sol toute l'année</li>
+          <li>Production d'huile riche en antioxydants</li>
+        </ul>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Très longue vie</span>
+        <span class="tag">Zéro arrosage mature</span>
+        <span class="tag">Croissance lente</span>
+        <span class="tag">Variétés rustiques</span>
+        <span class="tag">Huile d'olive</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Jardin de demain — Pour une agriculture résiliente et nourricière</p>
+    </div>
+  </footer>
+  <!-- retours:debut --><script src="retours/retours-config.js"></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
+</body>
+</html>

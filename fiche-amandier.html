@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fiche détaillée de l'amandier : culture, variétés résistantes à la sécheresse, floraison précoce et production d'amandes." />
+  <meta property="og:title" content="Amandier — Fiche détaillée" />
+  <meta property="og:description" content="Guide complet de l'amandier, arbre fruitier méditerranéen résistant à la sécheresse. Variétés autofertiles et conseils de culture." />
+  <meta property="og:type" content="article" />
+  <title>Amandier (Prunus dulcis) — Jardin de demain</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --hue: 76;
+      --accent: oklch(93% 0.28 var(--hue));
+      --bg-0: oklch(16% 0.01 var(--hue));
+      --bg-1: oklch(18% 0.01 var(--hue));
+      --bg-2: oklch(20% 0.01 var(--hue));
+      --text: oklch(96% 0.01 var(--hue));
+      --text-secondary: oklch(78% 0.01 var(--hue));
+      --text-tertiary: oklch(68% 0.01 var(--hue));
+      --border: color-mix(in oklch, var(--text) 10%, transparent);
+      --shadow-1: 0 8px 24px rgba(0, 0, 0, .3);
+      --shadow-2: 0 12px 32px rgba(0, 0, 0, .4);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-0);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      z-index: 1;
+      mix-blend-mode: overlay;
+    }
+
+    body > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .container { width: min(calc(100% - 40px), 960px); margin: 0 auto; }
+
+    header {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+      font-size: 1.5rem;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: relative;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border: 2px solid oklch(8% 0.01 var(--hue));
+      border-radius: 50%;
+      top: 5px;
+      left: 5px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: all 160ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    .back-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    main { padding: 64px 0 128px; }
+
+    .hero {
+      text-align: center;
+      padding: 48px 24px;
+      margin-bottom: 48px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-weight: 500;
+      background: rgba(123, 201, 111, .2);
+      color: oklch(70% 0.12 145);
+      margin-bottom: 24px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    h1 { font-size: clamp(2.5rem, 7vw, 4rem); margin-bottom: 16px; }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); margin: 48px 0 24px; }
+    h3 { font-size: 1.25rem; margin: 32px 0 16px; }
+
+    .latin { font-size: 1.125rem; color: var(--text-secondary); font-style: italic; }
+
+    .properties {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin: 48px 0;
+    }
+
+    .property-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .property-label {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .property-value {
+      color: var(--text);
+      font-size: 1.125rem;
+      font-weight: 500;
+    }
+
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .content p {
+      margin: 0 0 24px;
+      color: var(--text-secondary);
+    }
+
+    .content ul {
+      margin: 24px 0;
+      padding-left: 24px;
+      color: var(--text-secondary);
+    }
+
+    .content li {
+      margin: 12px 0;
+    }
+
+    .highlight {
+      background: var(--bg-1);
+      border-left: 4px solid oklch(70% 0.12 145);
+      padding: 24px 32px;
+      border-radius: 8px;
+      margin: 32px 0;
+    }
+
+    .highlight p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 32px 0;
+      justify-content: center;
+    }
+
+    .tag {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 768px) {
+      .properties {
+        grid-template-columns: 1fr;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a href="index.html" class="brand">
+          <div class="brand-mark"></div>
+          <span>Jardin de demain</span>
+        </a>
+        <a href="arbres-secheresse.html" class="back-link">← Retour aux arbres</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="hero">
+        <div class="badge">Très bonne résistance</div>
+        <h1>Amandier</h1>
+        <p class="latin">Prunus dulcis</p>
+      </div>
+
+      <div class="properties">
+        <div class="property-card">
+          <div class="property-label">Résistance sécheresse</div>
+          <div class="property-value">Très bonne</div>
+        </div>
+        <div class="property-card">
+          <div class="property-label">Productivité</div>
+          <div class="property-value">Bonne à très bonne</div>
+        </div>
+        <div class="property-card">
+          <div class="property-label">Rusticité</div>
+          <div class="property-value">-15°C à -20°C</div>
+        </div>
+        <div class="property-card">
+          <div class="property-label">Période de récolte</div>
+          <div class="property-value">Sept.-Oct.</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <h2>Présentation</h2>
+        <p>L'amandier est un arbre méditerranéen emblématique, célèbre pour sa floraison blanche ou rosée spectaculaire en fin d'hiver. Très résistant à la sécheresse estivale, il développe un système racinaire profond qui lui permet de prospérer sans arrosage une fois bien installé.</p>
+        <p>Ses amandes, fruits à coque riches en lipides et protéines, sont appréciées en alimentation et en cosmétique. L'amandier est l'un des premiers arbres fruitiers à fleurir, ce qui le rend sensible aux gelées tardives dans certaines régions.</p>
+
+        <div class="highlight">
+          <p><strong>Atout majeur :</strong> Une fois mature, l'amandier supporte parfaitement la sécheresse estivale grâce à ses racines profondes. Il tolère aussi les sols pauvres et calcaires, ce qui en fait un excellent choix pour les terrains difficiles.</p>
+        </div>
+
+        <h2>Culture et plantation</h2>
+
+        <h3>Sol idéal</h3>
+        <p>L'amandier préfère les sols profonds, légers et bien drainés. Il tolère bien le calcaire et les terrains caillouteux.</p>
+        <ul>
+          <li>Sol profond (minimum 80 cm) pour l'enracinement</li>
+          <li>Drainage impératif : craint l'humidité stagnante</li>
+          <li>Tolère les sols calcaires et pauvres</li>
+          <li>Éviter les sols argileux compacts</li>
+        </ul>
+
+        <h3>Exposition</h3>
+        <p>Plein soleil obligatoire. L'amandier a besoin de chaleur pour bien fructifier. Privilégier une exposition sud dans les régions aux étés frais.</p>
+
+        <h3>Plantation</h3>
+        <p>Période idéale : automne (octobre-novembre) pour permettre un enracinement avant l'été. Éviter les zones de gel tardif pour limiter les dégâts sur la floraison précoce.</p>
+        <ul>
+          <li>Creuser un trou profond (60-80 cm) et large</li>
+          <li>Espacement : 5 à 7 mètres entre les arbres</li>
+          <li>Arroser régulièrement la première année</li>
+          <li>Éviter les cuvettes où l'air froid stagne au printemps</li>
+        </ul>
+
+        <h2>Variétés recommandées</h2>
+
+        <h3>Variétés autofertiles</h3>
+        <p>Plus pratiques pour les petits jardins, elles ne nécessitent qu'un seul arbre :</p>
+        <ul>
+          <li><strong>All in One</strong> : amandes douces, coque tendre, bonne productivité</li>
+          <li><strong>Lauranne</strong> : variété française récente, amandes douces, floraison mi-tardive</li>
+          <li><strong>Garden Prince</strong> : variété naine (3-4m), autofertile, idéale petits espaces</li>
+        </ul>
+
+        <h3>Variétés à pollinisation croisée</h3>
+        <p>Planter au moins 2 variétés compatibles :</p>
+        <ul>
+          <li><strong>Ferragnes</strong> : amandes douces, très productive, floraison tardive</li>
+          <li><strong>Ferraduel</strong> : pollinisateur de Ferragnes, floraison simultanée</li>
+          <li><strong>Texas</strong> : rustique, floraison tardive évitant les gelées</li>
+          <li><strong>Princesse</strong> : amandes douces, coque tendre, bonne productivité</li>
+        </ul>
+
+        <div class="highlight">
+          <p><strong>Conseil :</strong> Les variétés à floraison tardive (Ferragnes, Texas, Lauranne) limitent les risques de gel printanier. Les amandes amères ne sont pas comestibles : privilégier les variétés à amandes douces.</p>
+        </div>
+
+        <h2>Entretien</h2>
+        <p>L'amandier demande peu d'entretien une fois bien installé. Les principales interventions concernent les premières années.</p>
+        <ul>
+          <li>Taille de formation les 3-4 premières années : forme en gobelet aéré</li>
+          <li>Taille annuelle légère fin d'hiver : aérer le centre, supprimer bois mort</li>
+          <li>Arrosage estival les 2-3 premières années, puis facultatif</li>
+          <li>Pas d'engrais en sol normal : favorise bois au détriment des fruits</li>
+          <li>Surveiller la moniliose (fonte des fleurs) en climat humide</li>
+        </ul>
+
+        <h3>Floraison et pollinisation</h3>
+        <p>La floraison intervient très tôt, généralement en février-mars, parfois dès janvier dans le sud. Les fleurs sont sensibles au gel (dégâts dès -2°C). La présence d'abeilles est essentielle pour la pollinisation.</p>
+
+        <h2>Récolte et utilisation</h2>
+        <p>Les amandes se récoltent de septembre à octobre lorsque la coque verte se fend et se dessèche. Secouer l'arbre et ramasser les fruits au sol, ou récolter à la main.</p>
+
+        <h3>Post-récolte</h3>
+        <ul>
+          <li>Décortiquer les coques vertes rapidement (1-2 jours)</li>
+          <li>Laver les coques à l'eau claire</li>
+          <li>Sécher au soleil 5-7 jours ou four basse température</li>
+          <li>Stocker en coque dans un endroit sec et frais</li>
+        </ul>
+
+        <h3>Consommation</h3>
+        <ul>
+          <li><strong>Fraîches :</strong> croquantes, récoltées en juillet-août (coque encore verte)</li>
+          <li><strong>Sèches :</strong> nature, grillées, salées</li>
+          <li><strong>Poudre d'amande :</strong> pâtisserie, pâte d'amande</li>
+          <li><strong>Lait d'amande :</strong> boisson végétale riche en nutriments</li>
+          <li><strong>Huile d'amande douce :</strong> cosmétique et culinaire</li>
+        </ul>
+
+        <h2>Atouts pour le climat de demain</h2>
+        <ul>
+          <li>Excellente résistance à la sécheresse estivale</li>
+          <li>Très bonne rusticité hivernale (-15 à -20°C)</li>
+          <li>Adapté aux sols pauvres, calcaires et profonds</li>
+          <li>Racines profondes limitant l'érosion</li>
+          <li>Faible besoin en intrants une fois mature</li>
+          <li>Production d'amandes riches en nutriments</li>
+          <li>Floraison décorative précoce</li>
+        </ul>
+
+        <h3>Point de vigilance</h3>
+        <p>La floraison très précoce expose l'amandier aux gelées tardives. Dans les régions continentales, privilégier les variétés à floraison tardive et éviter les cuvettes où l'air froid stagne.</p>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Floraison précoce</span>
+        <span class="tag">Gelées tardives</span>
+        <span class="tag">Sol profond</span>
+        <span class="tag">Zéro arrosage mature</span>
+        <span class="tag">Amandes nutritives</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Jardin de demain — Pour une agriculture résiliente et nourricière</p>
+    </div>
+  </footer>
+  <!-- retours:debut --><script src="retours/retours-config.js"></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fiche détaillée du figuier : culture, variétés, plantation et entretien pour un arbre méditerranéen résistant à la sécheresse." />
+  <meta property="og:title" content="Figuier — Fiche détaillée" />
+  <meta property="og:description" content="Guide complet du figuier, arbre emblématique méditerranéen. Culture sans arrosage, variétés adaptées et conseils pratiques." />
+  <meta property="og:type" content="article" />
+  <title>Figuier (Ficus carica) — Jardin de demain</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --hue: 76;
+      --accent: oklch(93% 0.28 var(--hue));
+      --bg-0: oklch(16% 0.01 var(--hue));
+      --bg-1: oklch(18% 0.01 var(--hue));
+      --bg-2: oklch(20% 0.01 var(--hue));
+      --text: oklch(96% 0.01 var(--hue));
+      --text-secondary: oklch(78% 0.01 var(--hue));
+      --text-tertiary: oklch(68% 0.01 var(--hue));
+      --border: color-mix(in oklch, var(--text) 10%, transparent);
+      --shadow-1: 0 8px 24px rgba(0, 0, 0, .3);
+      --shadow-2: 0 12px 32px rgba(0, 0, 0, .4);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-0);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      z-index: 1;
+      mix-blend-mode: overlay;
+    }
+
+    body > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .container { width: min(calc(100% - 40px), 960px); margin: 0 auto; }
+
+    header {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+      font-size: 1.5rem;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: relative;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border: 2px solid oklch(8% 0.01 var(--hue));
+      border-radius: 50%;
+      top: 5px;
+      left: 5px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: all 160ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    .back-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    main { padding: 64px 0 128px; }
+
+    .hero {
+      text-align: center;
+      padding: 48px 24px;
+      margin-bottom: 48px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-weight: 500;
+      background: rgba(214, 249, 0, .2);
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    h1 { font-size: clamp(2.5rem, 7vw, 4rem); margin-bottom: 16px; }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); margin: 48px 0 24px; }
+    h3 { font-size: 1.25rem; margin: 32px 0 16px; }
+
+    .latin { font-size: 1.125rem; color: var(--text-secondary); font-style: italic; }
+
+    .properties {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin: 48px 0;
+    }
+
+    .property-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .property-label {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .property-value {
+      color: var(--text);
+      font-size: 1.125rem;
+      font-weight: 500;
+    }
+
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .content p {
+      margin: 0 0 24px;
+      color: var(--text-secondary);
+    }
+
+    .content ul {
+      margin: 24px 0;
+      padding-left: 24px;
+      color: var(--text-secondary);
+    }
+
+    .content li {
+      margin: 12px 0;
+    }
+
+    .highlight {
+      background: var(--bg-1);
+      border-left: 4px solid var(--accent);
+      padding: 24px 32px;
+      border-radius: 8px;
+      margin: 32px 0;
+    }
+
+    .highlight p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 32px 0;
+      justify-content: center;
+    }
+
+    .tag {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 768px) {
+      .properties {
+        grid-template-columns: 1fr;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a href="index.html" class="brand">
+          <div class="brand-mark"></div>
+          <span>Jardin de demain</span>
+        </a>
+        <a href="arbres-secheresse.html" class="back-link">← Retour aux arbres</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="hero">
+        <div class="badge">Résistance exceptionnelle</div>
+        <h1>Figuier</h1>
+        <p class="latin">Ficus carica</p>
+      </div>
+
+      <div class="properties">
+        <div class="property-card">
+          <div class="property-label">Résistance sécheresse</div>
+          <div class="property-value">Exceptionnelle</div>
+        </div>
+        <div class="property-card">
+          <div class="property-label">Productivité</div>
+          <div class="property-value">Élevée</div>
+        </div>
+        <div class="property-card">
+          <div class="property-label">Rusticité</div>
+          <div class="property-value">-12°C à -15°C</div>
+        </div>
+        <div class="property-card">
+          <div class="property-label">Période de récolte</div>
+          <div class="property-value">Juillet-Sept.</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <h2>Présentation</h2>
+        <p>Arbre emblématique du bassin méditerranéen, le figuier incarne la résistance à la sécheresse. Cultivé depuis des millénaires, il offre des fruits sucrés et énergétiques sans exiger d'arrosage une fois bien installé.</p>
+        <p>Ses racines puissantes explorent le sol en profondeur et en largeur, lui permettant de trouver l'eau même dans les terrains les plus secs. Le feuillage caduc offre une ombre dense l'été et laisse passer la lumière l'hiver.</p>
+
+        <div class="highlight">
+          <p><strong>Atout majeur :</strong> Le figuier adulte n'a besoin d'aucun arrosage en climat méditerranéen ou continental tempéré. Il prospère même dans les sols pauvres, caillouteux ou calcaires.</p>
+        </div>
+
+        <h2>Culture et plantation</h2>
+
+        <h3>Sol idéal</h3>
+        <p>Le figuier s'adapte à presque tous les types de sols, pourvu qu'ils soient bien drainés. Il tolère remarquablement bien le calcaire et les terrains rocailleux.</p>
+        <ul>
+          <li>Drainage impératif : craint l'humidité stagnante</li>
+          <li>Tolère les sols pauvres, calcaires, caillouteux</li>
+          <li>Éviter les terres trop riches : favorise le bois au détriment des fruits</li>
+        </ul>
+
+        <h3>Exposition</h3>
+        <p>Plein soleil indispensable. Le figuier adore la chaleur. Dans les régions aux hivers rigoureux, le placer contre un mur exposé sud pour profiter de la chaleur accumulée.</p>
+
+        <h3>Plantation</h3>
+        <p>Période idéale : automne (octobre-novembre) pour permettre un bon enracinement avant l'été. Printemps possible (mars-avril) en climat froid.</p>
+        <ul>
+          <li>Creuser un trou profond (60-80 cm) pour favoriser l'enracinement</li>
+          <li>Espacement : 5 à 8 mètres entre les arbres (racines envahissantes)</li>
+          <li>Arroser régulièrement la première année, puis sevrer progressivement</li>
+          <li>Éviter le compost trop riche : préférer un sol pauvre</li>
+        </ul>
+
+        <h2>Variétés recommandées</h2>
+
+        <h3>Variétés bifères (2 récoltes)</h3>
+        <ul>
+          <li><strong>Goutte d'Or</strong> : fruits jaunes-verts, chair ambrée, très sucrée</li>
+          <li><strong>Madeleine des 2 saisons</strong> : précoce, fruits verts à chair rouge</li>
+          <li><strong>Sollies</strong> : petits fruits violets, très productif</li>
+        </ul>
+
+        <h3>Variétés unifères (1 récolte)</h3>
+        <ul>
+          <li><strong>Ronde de Bordeaux</strong> : fruits violets, excellente en frais et en confiture</li>
+          <li><strong>Pastilière</strong> : petits fruits très sucrés, idéale pour sécher</li>
+          <li><strong>Brown Turkey</strong> : rustique, fruits pourpres, bonne productivité</li>
+        </ul>
+
+        <div class="highlight">
+          <p><strong>Conseil :</strong> Privilégier les variétés autofertiles (la plupart le sont). Les variétés bifères donnent une première récolte en juillet (figues-fleurs) et une seconde en septembre (figues d'automne).</p>
+        </div>
+
+        <h2>Entretien</h2>
+        <p>Le figuier demande très peu d'entretien. C'est l'un des arbres fruitiers les moins exigeants.</p>
+        <ul>
+          <li>Taille minimale : supprimer le bois mort et aérer le centre</li>
+          <li>Éviter la taille sévère : le figuier cicatrise lentement</li>
+          <li>Pas d'engrais nécessaire : un sol pauvre favorise la fructification</li>
+          <li>Paillage utile les premières années pour conserver l'humidité</li>
+        </ul>
+
+        <h2>Récolte et utilisation</h2>
+        <p>Les figues se récoltent lorsqu'elles sont bien mûres, souples au toucher et parfois légèrement fendillées. Un fruit mûr se détache facilement de la branche.</p>
+
+        <h3>Consommation</h3>
+        <ul>
+          <li><strong>Fraîches :</strong> nature, en salade de fruits, avec du fromage</li>
+          <li><strong>Séchées :</strong> excellente conservation, très énergétiques</li>
+          <li><strong>Confitures et pâtes de fruits</strong></li>
+          <li><strong>Poêlées au miel</strong>, accompagnement de viandes</li>
+        </ul>
+
+        <h2>Atouts pour le climat de demain</h2>
+        <ul>
+          <li>Résistance exceptionnelle aux canicules et à la sécheresse</li>
+          <li>Aucun arrosage nécessaire une fois mature</li>
+          <li>Adapté aux sols pauvres et dégradés</li>
+          <li>Peu sensible aux maladies et ravageurs</li>
+          <li>Longévité importante (plusieurs dizaines d'années)</li>
+          <li>Double usage : fruitier et ombrage</li>
+        </ul>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Zéro arrosage mature</span>
+        <span class="tag">Murs chauds</span>
+        <span class="tag">Sol pauvre</span>
+        <span class="tag">Peu d'entretien</span>
+        <span class="tag">2 récoltes possibles</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Jardin de demain — Pour une agriculture résiliente et nourricière</p>
+    </div>
+  </footer>
+  <!-- retours:debut --><script src="retours/retours-config.js"></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
+</body>
+</html>
