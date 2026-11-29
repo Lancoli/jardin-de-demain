@@ -982,6 +982,7 @@ function button(item, svg, size){
   b.setAttribute("aria-label", item.nom);
   b.style.setProperty("--w", `${Math.round((size ?? .88) * 100)}%`);
   b.innerHTML = svg;
+  b.querySelector("svg")?.setAttribute("aria-hidden", "true");
   b.addEventListener("click", () => chooseItem(item.id, true));
   return b;
 }
