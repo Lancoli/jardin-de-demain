@@ -48,4 +48,28 @@
     <loc>/JardinDeDemain/jardins-vivants.html</loc>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>/JardinDeDemain/recuperation-eau.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>/JardinDeDemain/fiche-amandier.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>/JardinDeDemain/fiche-figuier.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>/JardinDeDemain/fiche-grenadier.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>/JardinDeDemain/fiche-jujubier.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>/JardinDeDemain/fiche-olivier.html</loc>
+    <priority>0.6</priority>
+  </url>
 </urlset>
