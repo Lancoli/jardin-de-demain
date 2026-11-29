@@ -65,3 +65,16 @@
   --text-tertiary: oklch(52% 0.01 var(--hue));
   --text-muted: oklch(48% 0.01 var(--hue));
 }
+
+/* Mobile (arc 360 px): minimum touch target of 44 px on navigation, footer links, filters and form controls. */
+:root { --touch-min: 44px; }
+@media (max-width: 600px), (pointer: coarse) {
+  nav a, .brand, .back-link, .tool-link, footer a, .lang-switch, .filtre, .filter-btn, .presets button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+  }
+  nav a, footer a { padding-inline: 4px; min-width: var(--touch-min); justify-content: center; }
+  .input-row input { min-height: var(--touch-min); }
+  .input-row input[type="checkbox"], .input-row input[type="radio"] { min-height: 0; }
+}

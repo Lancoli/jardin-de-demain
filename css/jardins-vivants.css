@@ -492,10 +492,6 @@ nav{
   z-index:2;
 }
 
-.card:hover{
-  transform:translateY(-2px);
-}
-
 .card{
   transition: transform .25s cubic-bezier(.2,.8,.2,1),
     box-shadow .25s ease;
@@ -1188,8 +1184,6 @@ a.article{
 }
 
 a.article:hover{
-  transform:translateY(-2px);
-
   box-shadow:
     var(--shadow-soft);
 }
