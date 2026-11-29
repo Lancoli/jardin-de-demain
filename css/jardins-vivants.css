@@ -47,7 +47,7 @@ body{
       feTurbulence generates the texture directly.
       No external image, no file to load.
     */
-    image-set(url("../assets/textures/paper-grain.png") 2x);
+    image-set(url("../assets/textures/paper-grain.png.webp") 2x);
 
   background-blend-mode:
     normal,
@@ -229,7 +229,7 @@ nav{
       transparent 45%
     ),
 
-    image-set(url("../assets/textures/paper-grain.png") 2x);
+    image-set(url("../assets/textures/paper-grain.png.webp") 2x);
 
   background-blend-mode:
     normal,
@@ -325,7 +325,7 @@ nav{
       transparent 40%
     ),
 
-    image-set(url("../assets/textures/paper-grain.png") 2x);
+    image-set(url("../assets/textures/paper-grain.png.webp") 2x);
 
   background-blend-mode:
     normal,
@@ -573,7 +573,7 @@ nav{
       transparent 40%
     ),
 
-    image-set(url("../assets/textures/paper-grain.png") 2x);
+    image-set(url("../assets/textures/paper-grain.png.webp") 2x);
 
   background-blend-mode:
     normal,
@@ -685,7 +685,7 @@ nav{
       transparent 30%
     ),
 
-    image-set(url("../assets/textures/paper-grain.png") 2x);
+    image-set(url("../assets/textures/paper-grain.png.webp") 2x);
 
   background-blend-mode:
     normal,
@@ -1093,7 +1093,7 @@ footer{
       rgba(255,255,255,.12),
       transparent 40%
     ),
-    image-set(url("../assets/textures/paper-grain.png") 2x);
+    image-set(url("../assets/textures/paper-grain.png.webp") 2x);
 
   background-blend-mode:
     normal,
@@ -1652,14 +1652,14 @@ button,
   border-radius:var(--radius-2xl);
 
   /* a slightly warmer green than --green, like the gouache of the brand guide */
-  background:image-set(url("../assets/textures/paper-grain.png") 2x), var(--green-500);
+  background:image-set(url("../assets/textures/paper-grain.png.webp") 2x), var(--green-500);
   background-blend-mode:soft-light;
 
   filter:url(#aquarelle);
 }
 
 .watercolor.paper > .wash{
-  background:image-set(url("../assets/textures/paper-grain.png") 2x), var(--cream-100);
+  background:image-set(url("../assets/textures/paper-grain.png.webp") 2x), var(--cream-100);
   background-blend-mode:soft-light;
 
   filter:
