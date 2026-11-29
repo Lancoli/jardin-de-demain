@@ -24,18 +24,18 @@
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
       "preuve": "2 fichier(s) non commité(s)",
-      "fait": false,
+      "fait": true,
       "auto": true,
-      "fait_le": "2026-11-26T20:05:34.143Z"
+      "fait_le": "2026-11-29T05:17:18.243Z"
     },
     {
       "id": "auto-github",
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
       "preuve": "3 commit(s) non poussé(s)",
-      "fait": false,
+      "fait": true,
       "auto": true,
-      "fait_le": "2026-11-27T08:47:03.365Z"
+      "fait_le": "2026-11-29T05:17:18.243Z"
     },
     {
       "id": "auto-readme",
@@ -63,31 +63,38 @@
       "fait": true,
       "auto": true,
       "fait_le": "2026-11-27T03:37:46.433Z"
+    },
+    {
+      "id": "auto-mobile",
+      "texte": "N1 · aucune page plus large que 375 px",
+      "pour": "mobile",
+      "preuve": "trop large : recuperation-eau.html (497 px)",
+      "fait": false,
+      "auto": true
     }
   ],
   "etat": {
-    "date": "2026-11-29T03:26:52.878Z",
-    "niveau": null,
-    "prochain": "N0",
+    "date": "2026-11-29T05:17:18.243Z",
+    "niveau": "N0",
+    "prochain": "N1",
     "bloque": [
-      "git",
-      "github"
+      "mobile"
     ],
     "humain": {},
     "criteres": {
       "git": {
-        "ok": false,
-        "preuve": "2 fichier(s) non commité(s)",
+        "ok": true,
+        "preuve": "propre",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
-        "type": "auto"
+        "type": "avert"
       },
       "github": {
-        "ok": false,
-        "preuve": "3 commit(s) non poussé(s)",
+        "ok": true,
+        "preuve": "Lancoli/jardin-de-demain.git",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
-        "type": "auto"
+        "type": "avert"
       },
       "readme": {
         "ok": true,
@@ -105,21 +112,21 @@
       },
       "liens": {
         "ok": true,
-        "preuve": "126 références",
+        "preuve": "128 références",
         "niveau": "N1",
         "texte": "tout ce qui est cité existe (tools/liens.mjs)",
         "type": "auto"
       },
       "console": {
-        "ok": false,
-        "preuve": "11 erreur(s), ex. arbres-secheresse.html : Unexpected identifier 's' (dernier passage)",
+        "ok": true,
+        "preuve": "17 page(s) sans erreur",
         "niveau": "N1",
         "texte": "chaque page s'ouvre sans erreur JS ni ressource en erreur",
         "type": "auto"
       },
       "mobile": {
-        "ok": true,
-        "preuve": "11 page(s) à 375 px (dernier passage)",
+        "ok": false,
+        "preuve": "trop large : recuperation-eau.html (497 px)",
         "niveau": "N1",
         "texte": "aucune page plus large que 375 px",
         "type": "auto"
@@ -174,15 +181,15 @@
         "type": "auto"
       },
       "lighthouse": {
-        "ok": null,
-        "preuve": "outil pas encore installé",
+        "ok": true,
+        "preuve": "mobile : perf 100, bonnes pratiques 96, SEO 100",
         "niveau": "N2",
         "texte": "Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
         "type": "auto"
       },
       "a11y": {
-        "ok": null,
-        "preuve": "outil pas encore installé",
+        "ok": false,
+        "preuve": "1 violation(s), ex. pharmacopee.html : label-content-name-mismatch ×16",
         "niveau": "N2",
         "texte": "axe-core : 0 violation serious ou critical",
         "type": "auto"
