@@ -178,7 +178,7 @@ nav{
   display:flex;
   gap:32px;
 
-  font-size:0.625rem;
+  font-size:var(--text-sm);
   font-weight:bold;
   letter-spacing:.14em;
 }
@@ -1689,8 +1689,7 @@ button,
 
   border-radius:var(--radius-lg);
 
-  transition: transform .5s cubic-bezier(.2,.8,.2,1),
-    box-shadow .5s cubic-bezier(.2,.8,.2,1);
+  transition: box-shadow .5s cubic-bezier(.2,.8,.2,1);
 }
 
 /* inner rule, like a herbarium label */
@@ -1715,8 +1714,6 @@ button,
 }
 
 .plate:hover{
-  transform:translateY(-3px);
-
   box-shadow:
     var(--shadow-lift);
 }
@@ -1766,15 +1763,7 @@ button,
   animation:plateDraw 1.8s .25s cubic-bezier(.6,0,.2,1) backwards;
 }
 
-[data-view].is-active .plate:hover svg *{
-  animation:plateRedraw 1.4s cubic-bezier(.6,0,.2,1) backwards;
-}
-
 @keyframes plateDraw{
-  from{ stroke-dashoffset:1; }
-}
-
-@keyframes plateRedraw{
   from{ stroke-dashoffset:1; }
 }
 
