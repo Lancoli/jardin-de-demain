@@ -79,6 +79,10 @@
   .input-row input[type="checkbox"], .input-row input[type="radio"] { min-height: 0; }
 }
 
+/* Filters and presets: 44 px at every width (measured by tools/mobile-check.mjs). */
+.filtre, .filter-btn, .presets button, .stepper a, footer > a { display: inline-flex; align-items: center; min-height: var(--touch-min); }
+input[type="range"] { min-height: var(--touch-min); }
+
 /* Visible keyboard focus everywhere (WCAG 2.4.7), including pages whose own stylesheet omits it. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);

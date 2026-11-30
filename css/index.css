@@ -231,7 +231,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .month-carousel-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
 .month-carousel-title { margin: 0; }
 .month-carousel-nav { display: flex; gap: 8px; }
-.carousel-btn { border: 1px solid var(--border); background: var(--bg-1); color: inherit; width: 40px; height: 40px; cursor: pointer; font: inherit; }
+.carousel-btn { border: 1px solid var(--border); background: var(--bg-1); color: inherit; width: var(--touch-min, 44px); height: var(--touch-min, 44px); cursor: pointer; font: inherit; }
 .carousel-btn:hover { border-color: var(--green-600); }
 .month-carousel-track { display: flex; gap: 12px; list-style: none; margin: 0; padding: 0 0 8px; overflow-x: auto; scroll-snap-type: x mandatory; }
 .month-carousel-item { flex: 0 0 168px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--border); background: var(--bg-1); }

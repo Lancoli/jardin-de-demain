@@ -12,7 +12,7 @@
   padding: 14px 0;
   border-bottom: 1px solid var(--border);
 }
-.site-header .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 1.125rem; }
+.site-header .brand { display: inline-flex; min-height: var(--touch-min, 44px); align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 1.125rem; }
 .site-header .brand-mark { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--accent); background: none; }
 .site-header .brand-mark::after { content: none; }
 
@@ -51,14 +51,14 @@
 .menu-group li a {
   display: flex;
   align-items: center;
-  min-height: 40px;
+  min-height: var(--touch-min, 44px);
   padding: 0 12px;
   border-radius: var(--radius-sm);
   color: var(--text);
   text-decoration: none;
   justify-content: flex-start;
 }
-.menu-group li.menu-sub a { padding-left: 28px; color: var(--text-secondary); font-size: 0.875rem; min-height: 36px; }
+.menu-group li.menu-sub a { padding-left: 28px; color: var(--text-secondary); font-size: 0.875rem; min-height: var(--touch-min, 44px); }
 .menu-group li a:hover { background: var(--bg-2); }
 .menu-group li a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 

@@ -194,6 +194,9 @@ main { padding: 64px 0 128px; }
 }
 
 .tree-name a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min, 44px);
   transition: color 160ms cubic-bezier(.2,.8,.2,1);
 }
 
