@@ -45,10 +45,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/JardinDeDemain/index.html</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>/JardinDeDemain/jardins-vivants.html</loc>
     <priority>0.6</priority>
   </url>
