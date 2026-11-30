@@ -1,18 +1,15 @@
-// Landing as a stepper: one section visible at a time, moved by click (step menu, previous / next,
+// Landing as a stepper: one section visible at a time, moved by click (previous / next,
 // arrow keys) rather than by scrolling. The open step is in the URL (#services).
 // Without script, all sections stay displayed one after the other.
 (function () {
   const wire = () => {
     const main = document.getElementById('contenu');
     const steps = [...document.querySelectorAll('[data-step]')];
-    const bar = document.getElementById('stepper');
     const pager = document.getElementById('stepper-pager');
-    if (!main || steps.length < 2 || !bar || !pager) return;
-    const links = [...bar.querySelectorAll('a')];
+    if (!main || steps.length < 2 || !pager) return;
     const prev = pager.querySelector('[data-step-prev]');
     const next = pager.querySelector('[data-step-next]');
     main.classList.add('stepper-on');
-    bar.hidden = false;
     pager.hidden = false;
 
     const indexFromHash = () => {
@@ -22,9 +19,6 @@
     const show = (i, push) => {
       i = Math.max(0, Math.min(steps.length - 1, i));
       steps.forEach((s, n) => { s.hidden = n !== i; });
-      links.forEach((a, n) => {
-        if (n === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
-      });
       prev.disabled = i === 0;
       next.disabled = i === steps.length - 1;
       if (push && location.hash !== '#' + steps[i].id) history.pushState(null, '', '#' + steps[i].id);
@@ -33,7 +27,7 @@
     let current = indexFromHash();
     const go = (i, push) => { current = Math.max(0, Math.min(steps.length - 1, i)); show(current, push); };
 
-    // Any internal link to a step (menu, "Discover" button) goes through the stepper.
+    // Any internal link to a step ("Discover" button) goes through the stepper.
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a[href^="#"]');
       if (!a) return;
