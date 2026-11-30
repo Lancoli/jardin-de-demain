@@ -19,6 +19,16 @@ What sets us apart is the number of edible species planted, far beyond what othe
 - Paid back in 3 years; by year 6, worth 4× its price in fruit, small fruits and leaves.
 - The garden is a big job (up to a week on site), sold as such.
 
+## The garden as an asset (added 30/11/2026)
+
+We sell the garden as something that adds value: we show, prove and document what their plot can produce.
+
+- **In money**: what the household spends on food, and how much the garden could take off it.
+  Around 25–30%, depending on how far they want to commit and the size of the plot.
+- **Adapted to the profile**: a beginner gets a garden that feeds them. An advanced gardener gets help to multiply
+  their production chain (more cuttings, more species, more yield).
+- **The first consultation is free.** It is where we estimate the garden's potential with them.
+
 ## Services
 
 1. **Planting** the edible forest (the big job).
@@ -44,6 +54,7 @@ year and had plenty. Hence: no reason for a lawn not to be eaten.
 
 - [ ] Plant list: edible perennials, self-sowing annuals, edible ground covers, by sun/shade and soil
 - [ ] ROI sheet: cost of a planting vs. yield by year (1, 3, 6), with sources
+- [ ] Free-consultation sheet: household food budget, plot size, commitment level -> estimated share saved (25-30% target)
 - [ ] Offer page on the site (replaces "free guides only" as the main tunnel; the guides stay)
 - [ ] Re-cutting service: what it takes, what can run without coming back
 - [ ] Find a first plot (older owners in the owner's circle)
