@@ -62,7 +62,7 @@
   --bg-2: oklch(90% 0.025 var(--hue));
   --text: oklch(24% 0.01 var(--hue));
   --text-secondary: oklch(42% 0.01 var(--hue));
-  --text-tertiary: oklch(52% 0.01 var(--hue));
+  --text-tertiary: oklch(47% 0.01 var(--hue)); /* ≥ 4.5:1 on --bg-2 (AA) */
   --text-muted: oklch(48% 0.01 var(--hue));
 }
 
@@ -77,4 +77,10 @@
   nav a, footer a { padding-inline: 4px; min-width: var(--touch-min); justify-content: center; }
   .input-row input { min-height: var(--touch-min); }
   .input-row input[type="checkbox"], .input-row input[type="radio"] { min-height: 0; }
+}
+
+/* Visible keyboard focus everywhere (WCAG 2.4.7), including pages whose own stylesheet omits it. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
