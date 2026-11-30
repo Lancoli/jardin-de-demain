@@ -54,6 +54,18 @@ The consultation also takes **how the household eats** (share of fruit, vegetabl
 The Naturalistes subscription is what follows: accompaniment in the garden and in gardening, over the years.
 Say it explicitly in the offer.
 
+## Harvest and store the abundance: needs × what nature offers (added 30/11/2026)
+
+> « Première clé, c’est non, c’est pas tous les jours à scrap de la bouffe. Et Dieu merci. The key is to harvest and store the abundance. Comme une batterie. »
+
+> « On part des besoins nutritifs. […] C’est un double croisement. C’est à la fois les besoins en entrée et les possibilités en entrée. Et le résultat c’est l’effort et la précision de ce qu’on met et l’écart avec le réel. »
+
+- **Two inputs**: the household’s nutritional needs, and what is available around them (garden + wild: « les murs, les noyers, les noisettes, les pissenlits » — « murs » heard by ear, probably *mûres*, à confirmer).
+- **Output**: how much to harvest, when it becomes possible, the effort it takes, and the gap with reality.
+- **Storage is the key**, not daily gathering: harvest at the peak, keep it like a battery.
+- « Si on est prêt à suivre le programme, là ça change complètement la donne. »
+- **Wild spots on a map, but kept a little inaccessible**: safe zones would get pillaged. « Un peu comme la carte des champignons. » Members only, never a public map.
+
 ## Services
 
 1. **Planting** the edible forest (the big job).
