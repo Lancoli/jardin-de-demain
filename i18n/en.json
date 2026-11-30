@@ -1058,5 +1058,8 @@
   "index.63": "Previous",
   "index.64": "Next",
   "index.65": "See the full harvest calendar ↗",
-  "index.title": "Jardin de demain — Home"
+  "index.title": "Jardin de demain — Home",
+  "calendrier-recoltes.e1": "The harvest calendar needs JavaScript. Turn it on, or browse the guides from the home page.",
+  "calendrier-semis.e1": "The sowing calendar needs JavaScript. Turn it on, or browse the guides from the home page.",
+  "associations-plantes.e1": "Plant companions need JavaScript. Turn it on, or browse the guides from the home page."
 }

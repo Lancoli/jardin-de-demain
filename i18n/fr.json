@@ -1058,5 +1058,8 @@
   "index.63": "Précédent",
   "index.64": "Suivant",
   "index.65": "Voir tout le calendrier des récoltes ↗",
-  "index.title": "Jardin de demain — Accueil"
+  "index.title": "Jardin de demain — Accueil",
+  "calendrier-recoltes.e1": "Le calendrier des récoltes s’affiche avec JavaScript. Activez-le, ou consultez les guides depuis l’accueil.",
+  "calendrier-semis.e1": "Le calendrier des semis s’affiche avec JavaScript. Activez-le, ou consultez les guides depuis l’accueil.",
+  "associations-plantes.e1": "Les associations de plantes s’affichent avec JavaScript. Activez-le, ou consultez les guides depuis l’accueil."
 }
