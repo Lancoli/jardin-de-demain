@@ -19,14 +19,15 @@ Static site, no build step.
 
 ## Tools
 
+- `node tools/nav.mjs`: writes the shared header into every page (`--check` verifies it). `node tools/seo-check.mjs`: checks titles, descriptions, Open Graph, headings, image alts, `sitemap.xml` and `robots.txt`.
 - `node tools/generate-grain.mjs`: regenerates `assets/textures/paper-grain.png` (reproducible, no dependency).
 - `tools/replace-css-vars.mjs`, `tools/finish-css-vars.mjs`, `tools/migrate-to-oklch.mjs`: the one-off CSS migrations, kept for reference.
 
 ## Layout
 
 Pages at the root (`index.html`, guides, `fiche-*.html` tree sheets), styles in `css/` (`tokens.css` shared), scripts in
-`js/` (`i18n.js`, `analytics.js`), strings in `i18n/` (`fr.json`, `en.json`), data in `data/`, media in `assets/`.
-Tests: `npm test`; end to end: `node tests/e2e.mjs`.
+`js/` (`i18n.js`, `theme.js`, `nav.js`, `analytics.js`, page scripts), strings in `i18n/` (`fr.json`, `en.json`), feedback widget in `retours/` (shared copy, do not edit), docs in `docs/`, data in `data/`, media in `assets/`.
+Tests: `npm test` (nav, SEO, i18n, links, pages, tools, scripts syntax, smoke); end to end: `node tests/e2e.mjs`.
 
 ## Quality
 
