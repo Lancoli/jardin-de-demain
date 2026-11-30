@@ -929,6 +929,8 @@
   "temps-au-jardin.h7": "The area against the <em>time available.</em>",
   "temps-au-jardin.h8": "<span>© Jardin de demain</span> <span>Legal notice · GDPR · Contact</span>",
   "lang.switch": "Français",
+  "theme.switch.dark": "Dark mode",
+  "theme.switch.light": "Light mode",
   "div.1": "A tree of Asian origin perfectly suited to dry, hot summers. Resists drought remarkably well once established. Fruit rich in vitamin C, eaten fresh or dried. Slow growth in the first years, then very vigorous.",
   "div.2": "An iconic Mediterranean tree, perfectly suited to dry climates. Copes very well with heat and drought. Powerful roots that explore deep down. Two-crop (2 harvests) or single-crop varieties. Prefer self-fertile varieties.",
   "div.3": "The Mediterranean symbol par excellence, the olive resists drought remarkably well thanks to its deep, spreading root system. Slow growth but a very long life span. Hardy varieties such as 'Aglandau' or 'Picholine' tolerate cold well. Needs a period of winter cold to fruit.",
@@ -1052,5 +1054,9 @@
   "index.59": "← Previous",
   "index.60": "Next →",
   "index.61": "Page steps",
+  "index.62": "To harvest this month",
+  "index.63": "Previous",
+  "index.64": "Next",
+  "index.65": "See the full harvest calendar ↗",
   "index.title": "Jardin de demain — Home"
 }

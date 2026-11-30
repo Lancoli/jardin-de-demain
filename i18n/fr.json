@@ -929,6 +929,8 @@
   "temps-au-jardin.h7": "La surface face au <em>temps disponible.</em>",
   "temps-au-jardin.h8": "<span>© Jardin de demain</span> <span>Mentions légales · RGPD · Contact</span>",
   "lang.switch": "English",
+  "theme.switch.dark": "Mode sombre",
+  "theme.switch.light": "Mode clair",
   "div.1": "Arbre d'origine asiatique parfaitement adapté aux étés secs et chauds. Résiste remarquablement à la sécheresse une fois installé. Fruits riches en vitamine C, à consommer frais ou séchés. Croissance lente les premières années, puis très vigoureux.",
   "div.2": "Arbre méditerranéen emblématique, parfaitement adapté aux climats secs. Supporte très bien la chaleur et la sécheresse. Racines puissantes qui explorent en profondeur. Variétés bifères (2 récoltes) ou unifères. Préférer les variétés autofertiles.",
   "div.3": "Symbole méditerranéen par excellence, l'olivier résiste remarquablement à la sécheresse grâce à son système racinaire profond et étalé. Croissance lente mais très longue durée de vie. Les variétés rustiques comme 'Aglandau' ou 'Picholine' tolèrent bien le froid. Besoin d'une période de froid hivernal pour fructifier.",
@@ -1052,5 +1054,9 @@
   "index.59": "← Précédent",
   "index.60": "Suivant →",
   "index.61": "Étapes de la page",
+  "index.62": "À récolter ce mois-ci",
+  "index.63": "Précédent",
+  "index.64": "Suivant",
+  "index.65": "Voir tout le calendrier des récoltes ↗",
   "index.title": "Jardin de demain — Accueil"
 }
