@@ -137,11 +137,11 @@ section { padding: 95px 0; }
   background: var(--bg-1);
 }
 
-/* the method is a cycle: four steps around a ring, Évaluer first, then it starts again */
+/* the method is a cycle: three steps around a ring, Évaluer first, then it starts again */
 .method-cycle {
   display: grid;
   grid-template-columns: 1fr minmax(160px, 220px) 1fr;
-  grid-template-areas: ". top ." "left ring right" ". bottom .";
+  grid-template-areas: ". top ." "left ring right";
   gap: 22px 40px;
   align-items: center;
   max-width: 880px;
@@ -149,7 +149,6 @@ section { padding: 95px 0; }
 }
 .method-step--top { grid-area: top; }
 .method-step--right { grid-area: right; }
-.method-step--bottom { grid-area: bottom; }
 .method-step--left { grid-area: left; }
 .cycle-ring {
   grid-area: ring;
@@ -215,7 +214,7 @@ footer {
   .hero { padding: 75px 10px; }
   section { padding: 65px 0; }
   .service-grid, .articles-grid { grid-template-columns: 1fr; }
-  .method-cycle { grid-template-columns: 1fr; grid-template-areas: "top" "right" "bottom" "left" "ring"; }
+  .method-cycle { grid-template-columns: 1fr; grid-template-areas: "top" "right" "left" "ring"; }
   .cycle-ring { width: 96px; justify-self: center; font-size: 2rem; }
   .service-card { padding: 24px; gap: 17px; }
   .service-icon { flex-basis: 82px; height: 82px; font-size: 2.25rem; }
