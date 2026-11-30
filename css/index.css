@@ -137,10 +137,29 @@ section { padding: 95px 0; }
   background: var(--bg-1);
 }
 
-.method-grid {
+/* the method is a cycle: four steps around a ring, Évaluer first, then it starts again */
+.method-cycle {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
+  grid-template-columns: 1fr minmax(160px, 220px) 1fr;
+  grid-template-areas: ". top ." "left ring right" ". bottom .";
+  gap: 22px 40px;
+  align-items: center;
+  max-width: 880px;
+  margin: 0 auto;
+}
+.method-step--top { grid-area: top; }
+.method-step--right { grid-area: right; }
+.method-step--bottom { grid-area: bottom; }
+.method-step--left { grid-area: left; }
+.cycle-ring {
+  grid-area: ring;
+  aspect-ratio: 1;
+  border: 2px dashed var(--green-600);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--green-600);
+  font-size: 2.875rem;
 }
 
 .method-step { padding-top: 22px; border-top: 2px solid var(--green-600); }
@@ -195,7 +214,9 @@ footer {
   nav { display: none; }
   .hero { padding: 75px 10px; }
   section { padding: 65px 0; }
-  .service-grid, .articles-grid, .method-grid { grid-template-columns: 1fr; }
+  .service-grid, .articles-grid { grid-template-columns: 1fr; }
+  .method-cycle { grid-template-columns: 1fr; grid-template-areas: "top" "right" "bottom" "left" "ring"; }
+  .cycle-ring { width: 96px; justify-self: center; font-size: 2rem; }
   .service-card { padding: 24px; gap: 17px; }
   .service-icon { flex-basis: 82px; height: 82px; font-size: 2.25rem; }
   .service-card h3 { font-size: 1.875rem; }
@@ -218,8 +239,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .stepper a { display: inline-block; padding: 8px 16px; border: 1px solid rgba(40,92,66,.22); border-radius: var(--radius-sm); background: var(--bg-1); color: var(--text-muted); font-size: 0.875rem; }
 .stepper a:hover { border-color: var(--green-600); color: var(--green-800); }
 .stepper a[aria-current="step"] { background: var(--accent); border-color: var(--accent); color: var(--cream-50); }
-.stepper-pager { display: flex; justify-content: center; gap: 12px; padding: 0 16px 60px; }
+.stepper-pager { display: flex; justify-content: center; gap: 48px; padding: 0 16px 60px; }
 .stepper-pager .button { margin-top: 0; border: 0; font-family: inherit; cursor: pointer; }
+/* tertiary: the way back is text only, the way forward keeps the button */
+.stepper-pager .button-text { background: none; color: var(--text-muted); padding-inline: 4px; }
+.stepper-pager .button-text:hover { background: none; box-shadow: none; color: var(--text); text-decoration: underline; }
 .stepper-pager .button:disabled { opacity: .4; cursor: default; box-shadow: none; }
 [hidden] { display: none !important; }
 @media (max-width: 760px) {
