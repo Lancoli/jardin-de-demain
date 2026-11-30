@@ -6,11 +6,13 @@
 
 ## For whom, for what
 
-Local gardeners and owners of a private plot, with little money, who want to adapt to drought and a changing climate.
-They get free, practical guides they can apply this season.
+Owners of a private plot, beginners or already advanced, who want a garden that feeds them: an edible forest, dense in
+species, almost self-running (see [OFFER.md](OFFER.md), the offer since 30/11/2026). The first consultation is free.
+The free practical guides stay: they show the approach and bring people in.
 
 ## What I want to present
 
+- The offer: free consultation, edible-forest planting, harvest and transformation, follow-up (OFFER.md).
 - Where to start: one entry path (water, mulch, drought trees, nurse plants).
 - Calendars (sowing, harvest) usable from the garden, on phone.
 - Plant sheets and the apothecary, linked to the seeds of Archive Botanique.
@@ -33,4 +35,5 @@ They get free, practical guides they can apply this season.
 
 ## Not planned
 
-- Accounts, forum, or selling on this site (selling is Archive Botanique).
+- Accounts or a forum. Seeds and cuttings are sold by Archive Botanique; garden work is sold as a service (OFFER.md).
+- Medicinal advice in public: reserved to Naturalistes members.
