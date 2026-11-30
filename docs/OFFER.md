@@ -29,6 +29,31 @@ We sell the garden as something that adds value: we show, prove and document wha
   their production chain (more cuttings, more species, more yield).
 - **The first consultation is free.** It is where we estimate the garden's potential with them.
 
+## What they eat decides the garden (added 30/11/2026)
+
+The consultation also takes **how the household eats** (share of fruit, vegetables, starches, protein…).
+
+- **Be frank, never lie on the goals**: if the garden does not match their diet, it will hit a wall
+  ("you have never eaten all the apples this will give"). Then the question is put plainly: do you want to eat differently?
+  If not, we propose a garden that is mostly **beautiful**, and say so.
+- **Steer gently, through pleasure**: jams, gourmet uses, recipes where one bought ingredient (flour…) turns the harvest
+  into pizzas, pies, etc. Telling people to "eat differently" is delicate: we offer tasty ways, not rules.
+- **Concrete ways to transform and keep value over time** (drying, preserving, jams) matter as much as the planting:
+  once it enters their habits, the savings run for years.
+- **The pitch**: the garden is a real life insurance. You put ~3,000 € in, it pays back every year.
+
+### Protein: simulate, refer, don't over-engineer
+
+- Animals are not Lancoli's specialty: no husbandry advice from him. He can **supply a henhouse**, and refer to people
+  or quality documents he trusts (to find; none known yet).
+- The consultation can still **simulate** it ("if you kept hens: this much protein") to give an idea.
+- Fish farming / aquaponics: can be mentioned, not pushed. Priority stays on very interesting plants and how to use them.
+
+### Naturalistes = the follow-up
+
+The Naturalistes subscription is what follows: accompaniment in the garden and in gardening, over the years.
+Say it explicitly in the offer.
+
 ## Services
 
 1. **Planting** the edible forest (the big job).
@@ -54,7 +79,9 @@ year and had plenty. Hence: no reason for a lawn not to be eaten.
 
 - [ ] Plant list: edible perennials, self-sowing annuals, edible ground covers, by sun/shade and soil
 - [ ] ROI sheet: cost of a planting vs. yield by year (1, 3, 6), with sources
-- [ ] Free-consultation sheet: household food budget, plot size, commitment level -> estimated share saved (25-30% target)
+- [ ] Free-consultation sheet: household food budget and diet breakdown, plot size, commitment level -> estimated share saved (25-30% target)
 - [ ] Offer page on the site (replaces "free guides only" as the main tunnel; the guides stay)
 - [ ] Re-cutting service: what it takes, what can run without coming back
 - [ ] Find a first plot (older owners in the owner's circle)
+- [ ] Transformation guides: drying, jams, preserves, "add flour" recipes
+- [ ] Animal husbandry: find trusted people or documents to refer to (henhouse supplied by Lancoli)
