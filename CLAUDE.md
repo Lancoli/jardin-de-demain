@@ -15,6 +15,11 @@ Guides to garden for a changing climate (see [README.md](README.md)). Shared rul
 - **`jardins-vivants.html`**: standalone design exploration, kept on purpose; excluded from the header (`SKIP` in
   `tools/nav.mjs`), linked only from `pharmacopee.html`. Not part of the menu tree.
 - **Background**: `js/particules.js` (pollen, petals, leaves with depth of field) is loaded by `index.html` only for now.
+- **Themes**: All pages must have `data-theme="clair"` on the `<html>` tag for the light theme by default. Dark/light
+  switching is handled by `js/theme.js` (loaded before `js/i18n.js`), which stores the user's preference in localStorage
+  and provides a toggle via the footer button `<button id="theme-switch">`. The button text updates dynamically to show
+  the theme you'll switch TO. Theme colors are defined in `css/tokens.css` with `:root` (dark) and `:root[data-theme="clair"]`
+  (light). `js/particules.js` adapts its palette to the active theme.
 - **Styles live in `css/`**: one `css/<page>.css` per page (`css/legal.css` for the legal pages), all on the shared
   `css/tokens.css` (oklch colours from `--hue`). Measured by `node tools/design-lint.mjs JardinDeDemain` (from the root).
 - `tools/replace-css-vars.mjs`, `tools/finish-css-vars.mjs`, `tools/migrate-to-oklch.mjs`: one-off migration scripts,
@@ -28,5 +33,5 @@ Guides to garden for a changing climate (see [README.md](README.md)). Shared rul
 
 ## Check
 
-`npm test` (i18n, links, pages, tools, smoke; `node tests/e2e.mjs` separately) ·
+`npm test` (nav, seo, i18n, links, pages, tools, scripts, smoke; `node tests/e2e.mjs` separately) ·
 `node tools/jalons.mjs JardinDeDemain` · `lancer liens JardinDeDemain` (from the root).
