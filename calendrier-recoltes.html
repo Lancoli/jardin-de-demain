@@ -44,12 +44,6 @@
 
   <main id="contenu">
     <div class="container">
-      <div class="intro">
-        <p data-i18n-html="calendrier-recoltes.h1"><strong>Comment utiliser ce calendrier :</strong></p>
-        <p data-i18n="calendrier-recoltes.3">Chaque mois indique les cultures principales à récolter. Les périodes peuvent varier selon ta région et le climat. Ce calendrier est indicatif et basé sur un climat tempéré français.</p>
-        <p data-i18n="calendrier-recoltes.4">Les récoltes listées sont celles qui arrivent à maturité ce mois-ci. Certaines cultures peuvent être récoltées sur plusieurs mois.</p>
-      </div>
-
       <div class="calendar-grid" id="calendar"></div>
 
       <noscript><p class="plants-empty" data-i18n="calendrier-recoltes.e1">Le calendrier des récoltes s’affiche avec JavaScript. Activez-le, ou consultez les guides depuis l’accueil.</p></noscript>
@@ -73,11 +67,18 @@
     // Build the calendar
     const container = document.getElementById('calendar');
     function buildCalendar() {
-    for (let months = 1; months <= 12; months++) {
+    // Ordre : mois dernier, mois courant (mis en avant), puis les suivants
+    const courant = new Date().getMonth() + 1;
+    for (let i = 0; i < 12; i++) {
+      const months = ((courant - 2 + i) % 12 + 12) % 12 + 1;
       const data = calendar[months];
 
       const card = document.createElement('div');
       card.className = `month-card season-${data.saison}`;
+      if (months === courant) {
+        card.classList.add('is-current');
+        card.setAttribute('aria-current', 'date');
+      }
 
       const label = document.createElement('div');
       label.className = 'season-label';
