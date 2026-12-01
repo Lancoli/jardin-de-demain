@@ -181,7 +181,7 @@ h1 em, h2 em{ font-style:italic; }
 
 .filtre:focus-visible,
 .bocal:focus-visible{
-  outline:2px solid var(--green-800);
+  outline:2px solid var(--accent);
   outline-offset:3px;
 }
 

@@ -33,3 +33,15 @@
 .lang-switch:hover {
   color: var(--text);
 }
+
+/* Visible keyboard focus on every page (WCAG 2.4.7): token colour, so AA in both themes. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
