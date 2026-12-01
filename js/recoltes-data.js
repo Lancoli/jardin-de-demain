@@ -45,7 +45,16 @@ const icons = {
   'Châtaignes': '🌰',
   'Noix': '🥜',
   'Navets': '🫚',
-  'Kiwis': '🥝'
+  'Kiwis': '🥝',
+  'Ortie': '🌿',
+  'Pissenlit': '🌼',
+  'Plantain lancéolé': '🌿',
+  'Plantain majeur': '🌿',
+  'Tilleul': '🌸',
+  'Reine-des-prés': '🌼',
+  'Berce commune': '🌿',
+  'Amarante': '🌾',
+  'Prunelle': '🫐'
 };
 
 // Harvest calendar data
@@ -59,7 +68,8 @@ const calendar = {
       { nom: 'Mâche', note: '' },
       { nom: 'Épinards d\'hiver', note: '' },
       { nom: 'Topinambours', note: '' },
-      { nom: 'Panais', note: '' }
+      { nom: 'Panais', note: '' },
+      { nom: 'Pissenlit', note: 'sauvage · rosettes de feuilles' }
     ]
   },
   2: {
@@ -71,7 +81,9 @@ const calendar = {
       { nom: 'Mâche', note: '' },
       { nom: 'Épinards', note: '' },
       { nom: 'Carottes de conservation', note: '' },
-      { nom: 'Betteraves', note: 'stockées' }
+      { nom: 'Betteraves', note: 'stockées' },
+      { nom: 'Pissenlit', note: 'sauvage · feuilles tendres' },
+      { nom: 'Ortie', note: 'sauvage · premières pousses si doux' }
     ]
   },
   3: {
@@ -83,7 +95,11 @@ const calendar = {
       { nom: 'Radis', note: 'sous abri' },
       { nom: 'Oseille', note: '' },
       { nom: 'Ciboulette', note: 'reprend' },
-      { nom: 'Rhubarbe', note: 'premières tiges' }
+      { nom: 'Rhubarbe', note: 'premières tiges' },
+      { nom: 'Ortie', note: 'sauvage · jeunes pousses' },
+      { nom: 'Pissenlit', note: 'sauvage · feuilles avant la floraison' },
+      { nom: 'Plantain lancéolé', note: 'sauvage · jeunes feuilles' },
+      { nom: 'Berce commune', note: 'sauvage · jeunes pousses · voir la prudence' }
     ]
   },
   4: {
@@ -95,7 +111,12 @@ const calendar = {
       { nom: 'Laitues', note: '' },
       { nom: 'Épinards', note: '' },
       { nom: 'Roquette', note: '' },
-      { nom: 'Petits pois', note: 'début' }
+      { nom: 'Petits pois', note: 'début' },
+      { nom: 'Ortie', note: 'sauvage · sommités tendres' },
+      { nom: 'Plantain majeur', note: 'sauvage · jeunes feuilles' },
+      { nom: 'Plantain lancéolé', note: 'sauvage · jeunes feuilles' },
+      { nom: 'Tilleul', note: 'sauvage · jeunes feuilles' },
+      { nom: 'Berce commune', note: 'sauvage · jeunes pousses · voir la prudence' }
     ]
   },
   5: {
@@ -107,7 +128,10 @@ const calendar = {
       { nom: 'Laitues', note: '' },
       { nom: 'Radis', note: '' },
       { nom: 'Fraises', note: 'début' },
-      { nom: 'Cerises', note: 'précoces' }
+      { nom: 'Cerises', note: 'précoces' },
+      { nom: 'Ortie', note: 'sauvage · avant la floraison' },
+      { nom: 'Plantain lancéolé', note: 'sauvage · feuilles, boutons floraux' },
+      { nom: 'Tilleul', note: 'sauvage · jeunes feuilles, début des fleurs' }
     ]
   },
   6: {
@@ -119,7 +143,10 @@ const calendar = {
       { nom: 'Petits pois', note: '' },
       { nom: 'Courgettes', note: 'début' },
       { nom: 'Tomates', note: 'premières' },
-      { nom: 'Pommes de terre nouvelles', note: '' }
+      { nom: 'Pommes de terre nouvelles', note: '' },
+      { nom: 'Tilleul', note: 'sauvage · fleurs (avec la bractée)' },
+      { nom: 'Reine-des-prés', note: 'sauvage · fleurs' },
+      { nom: 'Plantain majeur', note: 'sauvage · feuilles, graines' }
     ]
   },
   7: {
@@ -132,7 +159,9 @@ const calendar = {
       { nom: 'Poivrons', note: '' },
       { nom: 'Haricots verts', note: '' },
       { nom: 'Abricots', note: '' },
-      { nom: 'Framboises', note: '' }
+      { nom: 'Framboises', note: '' },
+      { nom: 'Reine-des-prés', note: 'sauvage · fleurs' },
+      { nom: 'Amarante', note: 'sauvage · jeunes feuilles' }
     ]
   },
   8: {
@@ -145,7 +174,10 @@ const calendar = {
       { nom: 'Pastèques', note: '' },
       { nom: 'Pêches', note: '' },
       { nom: 'Prunes', note: '' },
-      { nom: 'Maïs doux', note: '' }
+      { nom: 'Maïs doux', note: '' },
+      { nom: 'Amarante', note: 'sauvage · feuilles et premières graines' },
+      { nom: 'Ortie', note: 'sauvage · graines' },
+      { nom: 'Plantain lancéolé', note: 'sauvage · graines' }
     ]
   },
   9: {
@@ -157,7 +189,10 @@ const calendar = {
       { nom: 'Raisins', note: '' },
       { nom: 'Figues', note: '' },
       { nom: 'Pommes', note: 'début' },
-      { nom: 'Poires', note: '' }
+      { nom: 'Poires', note: '' },
+      { nom: 'Amarante', note: 'sauvage · graines' },
+      { nom: 'Ortie', note: 'sauvage · graines' },
+      { nom: 'Berce commune', note: 'sauvage · graines, en épice · voir la prudence' }
     ]
   },
   10: {
@@ -169,7 +204,9 @@ const calendar = {
       { nom: 'Poires', note: '' },
       { nom: 'Châtaignes', note: '' },
       { nom: 'Noix', note: '' },
-      { nom: 'Carottes', note: 'conservation' }
+      { nom: 'Carottes', note: 'conservation' },
+      { nom: 'Prunelle', note: 'sauvage · après les premières gelées' },
+      { nom: 'Berce commune', note: 'sauvage · graines, en épice · voir la prudence' }
     ]
   },
   11: {
@@ -181,7 +218,8 @@ const calendar = {
       { nom: 'Poireaux', note: 'début' },
       { nom: 'Betteraves', note: '' },
       { nom: 'Navets', note: '' },
-      { nom: 'Kiwis', note: '' }
+      { nom: 'Kiwis', note: '' },
+      { nom: 'Prunelle', note: 'sauvage · après les gelées' }
     ]
   },
   12: {
@@ -193,7 +231,9 @@ const calendar = {
       { nom: 'Mâche', note: '' },
       { nom: 'Épinards d\'hiver', note: '' },
       { nom: 'Carottes', note: 'stockées' },
-      { nom: 'Pommes', note: 'conservation' }
+      { nom: 'Pommes', note: 'conservation' },
+      { nom: 'Prunelle', note: 'sauvage · fin de saison' },
+      { nom: 'Pissenlit', note: 'sauvage · rosettes de feuilles' }
     ]
   }
 };
