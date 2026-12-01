@@ -54,7 +54,34 @@ const icons = {
   'Reine-des-prés': '🌼',
   'Berce commune': '🌿',
   'Amarante': '🌾',
-  'Prunelle': '🫐'
+  'Prunelle': '🫐',
+  'Ail des ours': '🌿',
+  'Stellaire (mouron des oiseaux)': '🌱',
+  'Lamier blanc': '🌿',
+  'Cardamine hérissée': '🌱',
+  'Bourse-à-pasteur': '🌱',
+  'Alliaire': '🌿',
+  'Violette odorante': '💜',
+  'Primevère': '🌼',
+  'Pâquerette': '🌼',
+  'Oseille sauvage': '🌿',
+  'Houblon sauvage': '🌱',
+  'Silène enflé': '🌱',
+  'Salsifis des prés': '🌱',
+  'Sureau noir': '🌸',
+  'Aubépine': '🌸',
+  'Robinier (acacia)': '🌸',
+  'Chénopode blanc': '🌿',
+  'Mauve sauvage': '🌸',
+  'Épilobe en épi': '🌸',
+  'Achillée millefeuille': '🌼',
+  'Pourpier': '🌿',
+  'Mûres sauvages': '🫐',
+  'Cynorhodon (églantier)': '🌹',
+  'Noisettes sauvages': '🌰',
+  'Cornouiller mâle': '🍒',
+  'Bardane': '🌿',
+  'Fenouil sauvage': '🌿'
 };
 
 // Harvest calendar data
@@ -69,7 +96,9 @@ const calendar = {
       { nom: 'Épinards d\'hiver', note: '' },
       { nom: 'Topinambours', note: '' },
       { nom: 'Panais', note: '' },
-      { nom: 'Pissenlit', note: 'sauvage · rosettes de feuilles' }
+      { nom: 'Pissenlit', note: 'sauvage · rosettes de feuilles' },
+      { nom: 'Stellaire (mouron des oiseaux)', note: 'sauvage · tiges tendres si doux' },
+      { nom: 'Bourse-à-pasteur', note: 'sauvage · rosettes' }
     ]
   },
   2: {
@@ -83,7 +112,11 @@ const calendar = {
       { nom: 'Carottes de conservation', note: '' },
       { nom: 'Betteraves', note: 'stockées' },
       { nom: 'Pissenlit', note: 'sauvage · feuilles tendres' },
-      { nom: 'Ortie', note: 'sauvage · premières pousses si doux' }
+      { nom: 'Ortie', note: 'sauvage · premières pousses si doux' },
+      { nom: 'Violette odorante', note: 'sauvage · fleurs' },
+      { nom: 'Stellaire (mouron des oiseaux)', note: 'sauvage · tiges tendres' },
+      { nom: 'Bourse-à-pasteur', note: 'sauvage · rosettes' },
+      { nom: 'Pâquerette', note: 'sauvage · feuilles, fleurs' }
     ]
   },
   3: {
@@ -99,7 +132,15 @@ const calendar = {
       { nom: 'Ortie', note: 'sauvage · jeunes pousses' },
       { nom: 'Pissenlit', note: 'sauvage · feuilles avant la floraison' },
       { nom: 'Plantain lancéolé', note: 'sauvage · jeunes feuilles' },
-      { nom: 'Berce commune', note: 'sauvage · jeunes pousses · voir la prudence' }
+      { nom: 'Berce commune', note: 'sauvage · jeunes pousses · voir la prudence' },
+      { nom: 'Ail des ours', note: 'sauvage · feuilles · ne pas confondre avec colchique et muguet' },
+      { nom: 'Lamier blanc', note: 'sauvage · jeunes pousses, fleurs' },
+      { nom: 'Cardamine hérissée', note: 'sauvage · feuilles' },
+      { nom: 'Alliaire', note: 'sauvage · jeunes feuilles' },
+      { nom: 'Violette odorante', note: 'sauvage · fleurs' },
+      { nom: 'Houblon sauvage', note: 'sauvage · jeunes pousses' },
+      { nom: 'Oseille sauvage', note: 'sauvage · jeunes feuilles' },
+      { nom: 'Pâquerette', note: 'sauvage · feuilles, fleurs' }
     ]
   },
   4: {
@@ -116,7 +157,17 @@ const calendar = {
       { nom: 'Plantain majeur', note: 'sauvage · jeunes feuilles' },
       { nom: 'Plantain lancéolé', note: 'sauvage · jeunes feuilles' },
       { nom: 'Tilleul', note: 'sauvage · jeunes feuilles' },
-      { nom: 'Berce commune', note: 'sauvage · jeunes pousses · voir la prudence' }
+      { nom: 'Berce commune', note: 'sauvage · jeunes pousses · voir la prudence' },
+      { nom: 'Ail des ours', note: 'sauvage · feuilles · ne pas confondre avec colchique et muguet' },
+      { nom: 'Lamier blanc', note: 'sauvage · pousses, fleurs' },
+      { nom: 'Alliaire', note: 'sauvage · feuilles' },
+      { nom: 'Primevère', note: 'sauvage · fleurs' },
+      { nom: 'Houblon sauvage', note: 'sauvage · jeunes pousses' },
+      { nom: 'Oseille sauvage', note: 'sauvage · feuilles' },
+      { nom: 'Silène enflé', note: 'sauvage · jeunes pousses' },
+      { nom: 'Salsifis des prés', note: 'sauvage · jeunes pousses' },
+      { nom: 'Chénopode blanc', note: 'sauvage · jeunes pousses' },
+      { nom: 'Pâquerette', note: 'sauvage · feuilles, fleurs' }
     ]
   },
   5: {
@@ -131,7 +182,19 @@ const calendar = {
       { nom: 'Cerises', note: 'précoces' },
       { nom: 'Ortie', note: 'sauvage · avant la floraison' },
       { nom: 'Plantain lancéolé', note: 'sauvage · feuilles, boutons floraux' },
-      { nom: 'Tilleul', note: 'sauvage · jeunes feuilles, début des fleurs' }
+      { nom: 'Tilleul', note: 'sauvage · jeunes feuilles, début des fleurs' },
+      { nom: 'Ail des ours', note: 'sauvage · boutons et fleurs · ne pas confondre avec colchique et muguet' },
+      { nom: 'Sureau noir', note: 'sauvage · fleurs' },
+      { nom: 'Aubépine', note: 'sauvage · jeunes feuilles, fleurs' },
+      { nom: 'Robinier (acacia)', note: 'sauvage · fleurs (en beignets)' },
+      { nom: 'Primevère', note: 'sauvage · fleurs' },
+      { nom: 'Silène enflé', note: 'sauvage · jeunes pousses' },
+      { nom: 'Salsifis des prés', note: 'sauvage · pousses, boutons' },
+      { nom: 'Chénopode blanc', note: 'sauvage · jeunes pousses' },
+      { nom: 'Mauve sauvage', note: 'sauvage · feuilles, fleurs' },
+      { nom: 'Épilobe en épi', note: 'sauvage · jeunes pousses' },
+      { nom: 'Oseille sauvage', note: 'sauvage · feuilles' },
+      { nom: 'Pâquerette', note: 'sauvage · feuilles, fleurs' }
     ]
   },
   6: {
@@ -146,7 +209,13 @@ const calendar = {
       { nom: 'Pommes de terre nouvelles', note: '' },
       { nom: 'Tilleul', note: 'sauvage · fleurs (avec la bractée)' },
       { nom: 'Reine-des-prés', note: 'sauvage · fleurs' },
-      { nom: 'Plantain majeur', note: 'sauvage · feuilles, graines' }
+      { nom: 'Plantain majeur', note: 'sauvage · feuilles, graines' },
+      { nom: 'Sureau noir', note: 'sauvage · fleurs' },
+      { nom: 'Mauve sauvage', note: 'sauvage · feuilles, fleurs' },
+      { nom: 'Épilobe en épi', note: 'sauvage · jeunes pousses, fleurs' },
+      { nom: 'Achillée millefeuille', note: 'sauvage · feuilles, fleurs' },
+      { nom: 'Chénopode blanc', note: 'sauvage · jeunes feuilles' },
+      { nom: 'Pâquerette', note: 'sauvage · fleurs' }
     ]
   },
   7: {
@@ -161,7 +230,11 @@ const calendar = {
       { nom: 'Abricots', note: '' },
       { nom: 'Framboises', note: '' },
       { nom: 'Reine-des-prés', note: 'sauvage · fleurs' },
-      { nom: 'Amarante', note: 'sauvage · jeunes feuilles' }
+      { nom: 'Amarante', note: 'sauvage · jeunes feuilles' },
+      { nom: 'Mauve sauvage', note: 'sauvage · feuilles, fleurs' },
+      { nom: 'Achillée millefeuille', note: 'sauvage · feuilles, fleurs' },
+      { nom: 'Chénopode blanc', note: 'sauvage · jeunes feuilles' },
+      { nom: 'Pourpier', note: 'sauvage · tiges et feuilles' }
     ]
   },
   8: {
@@ -177,7 +250,12 @@ const calendar = {
       { nom: 'Maïs doux', note: '' },
       { nom: 'Amarante', note: 'sauvage · feuilles et premières graines' },
       { nom: 'Ortie', note: 'sauvage · graines' },
-      { nom: 'Plantain lancéolé', note: 'sauvage · graines' }
+      { nom: 'Plantain lancéolé', note: 'sauvage · graines' },
+      { nom: 'Mûres sauvages', note: 'sauvage · fruits' },
+      { nom: 'Mauve sauvage', note: 'sauvage · fleurs, fruits verts' },
+      { nom: 'Achillée millefeuille', note: 'sauvage · fleurs' },
+      { nom: 'Pourpier', note: 'sauvage · tiges et feuilles' },
+      { nom: 'Chénopode blanc', note: 'sauvage · feuilles, graines' }
     ]
   },
   9: {
@@ -192,7 +270,14 @@ const calendar = {
       { nom: 'Poires', note: '' },
       { nom: 'Amarante', note: 'sauvage · graines' },
       { nom: 'Ortie', note: 'sauvage · graines' },
-      { nom: 'Berce commune', note: 'sauvage · graines, en épice · voir la prudence' }
+      { nom: 'Berce commune', note: 'sauvage · graines, en épice · voir la prudence' },
+      { nom: 'Mûres sauvages', note: 'sauvage · fruits' },
+      { nom: 'Sureau noir', note: 'sauvage · baies mûres, à cuire (jamais crues)' },
+      { nom: 'Aubépine', note: 'sauvage · baies (cuites)' },
+      { nom: 'Noisettes sauvages', note: 'sauvage · fruits' },
+      { nom: 'Cornouiller mâle', note: 'sauvage · fruits bien mûrs' },
+      { nom: 'Fenouil sauvage', note: 'sauvage · graines' },
+      { nom: 'Pourpier', note: 'sauvage · tiges et feuilles' }
     ]
   },
   10: {
@@ -206,7 +291,14 @@ const calendar = {
       { nom: 'Noix', note: '' },
       { nom: 'Carottes', note: 'conservation' },
       { nom: 'Prunelle', note: 'sauvage · après les premières gelées' },
-      { nom: 'Berce commune', note: 'sauvage · graines, en épice · voir la prudence' }
+      { nom: 'Berce commune', note: 'sauvage · graines, en épice · voir la prudence' },
+      { nom: 'Cynorhodon (églantier)', note: 'sauvage · fruits, à cuire et filtrer les poils' },
+      { nom: 'Sureau noir', note: 'sauvage · baies mûres, à cuire (jamais crues)' },
+      { nom: 'Aubépine', note: 'sauvage · baies (cuites)' },
+      { nom: 'Noisettes sauvages', note: 'sauvage · fruits' },
+      { nom: 'Cornouiller mâle', note: 'sauvage · fruits bien mûrs' },
+      { nom: 'Bardane', note: 'sauvage · racines de première année' },
+      { nom: 'Stellaire (mouron des oiseaux)', note: 'sauvage · tiges tendres' }
     ]
   },
   11: {
@@ -219,7 +311,11 @@ const calendar = {
       { nom: 'Betteraves', note: '' },
       { nom: 'Navets', note: '' },
       { nom: 'Kiwis', note: '' },
-      { nom: 'Prunelle', note: 'sauvage · après les gelées' }
+      { nom: 'Prunelle', note: 'sauvage · après les gelées' },
+      { nom: 'Cynorhodon (églantier)', note: 'sauvage · fruits après les premières gelées, à cuire' },
+      { nom: 'Bardane', note: 'sauvage · racines de première année' },
+      { nom: 'Stellaire (mouron des oiseaux)', note: 'sauvage · tiges tendres' },
+      { nom: 'Bourse-à-pasteur', note: 'sauvage · rosettes' }
     ]
   },
   12: {
@@ -233,7 +329,10 @@ const calendar = {
       { nom: 'Carottes', note: 'stockées' },
       { nom: 'Pommes', note: 'conservation' },
       { nom: 'Prunelle', note: 'sauvage · fin de saison' },
-      { nom: 'Pissenlit', note: 'sauvage · rosettes de feuilles' }
+      { nom: 'Pissenlit', note: 'sauvage · rosettes de feuilles' },
+      { nom: 'Cynorhodon (églantier)', note: 'sauvage · fruits, à cuire' },
+      { nom: 'Stellaire (mouron des oiseaux)', note: 'sauvage · tiges tendres' },
+      { nom: 'Bourse-à-pasteur', note: 'sauvage · rosettes' }
     ]
   }
 };
