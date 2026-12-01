@@ -244,19 +244,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .stepper-pager .button-text { background: none; color: var(--text-muted); padding-inline: 4px; }
 .stepper-pager .button-text:hover { background: none; box-shadow: none; color: var(--text); text-decoration: underline; }
 .stepper-pager .button:disabled { opacity: .4; cursor: default; box-shadow: none; }
-.stepper-pager[hidden], .month-carousel[hidden] { display: none; }
+.stepper-pager[hidden] { display: none; }
 @media (max-width: 760px) {
   .stepper a { padding: 8px 12px; }
 }
-
-/* Current-month harvest carousel (home) */
-.month-carousel { margin-top: 40px; max-width: 760px; }
-.month-carousel-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
-.month-carousel-title { margin: 0; }
-.month-carousel-nav { display: flex; gap: 8px; }
-.carousel-btn { border: 1px solid var(--border); background: var(--bg-1); color: inherit; width: var(--touch-min, 44px); height: var(--touch-min, 44px); cursor: pointer; font: inherit; }
-.carousel-btn:hover { border-color: var(--green-600); }
-.month-carousel-track { display: flex; gap: 12px; list-style: none; margin: 0; padding: 0 0 8px; overflow-x: auto; scroll-snap-type: x mandatory; }
-.month-carousel-item { flex: 0 0 168px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--border); background: var(--bg-1); }
-.month-carousel-item small { color: var(--text-muted); }
-.month-carousel-more { margin: 10px 0 0; }
