@@ -70,141 +70,157 @@
   </footer>
 
   <script>
+    // L(fr, en): a text in both languages, read with i18n.pick()
+    const L = (fr, en) => ({ fr, en });
     const plantsList = [
       {
         type: 'arbuste',
         nom: 'Sureau noir',
+        nomEn: 'Elder',
         latin: 'Sambucus nigra',
-        hauteur: '2-3m en 2 ans',
-        eau: 'Modérée',
-        exposition: 'Mi-ombre à soleil',
-        sol: 'Tous types, frais',
-        note: 'Croissance très rapide, feuillage dense créant une bonne ombre. Floraison et fructification comestibles. Supporte bien la taille. Se bouture facilement. Idéal en haie temporaire.',
-        tags: ['Croissance rapide', 'Comestible', 'Bouturage facile']
+        hauteur: L('2-3m en 2 ans', '2-3m in 2 years'),
+        eau: L('Modérée', 'Moderate'),
+        exposition: L('Mi-ombre à soleil', 'Part shade to full sun'),
+        sol: L('Tous types, frais', 'Any type, cool'),
+        note: L('Croissance très rapide, feuillage dense créant une bonne ombre. Floraison et fructification comestibles. Supporte bien la taille. Se bouture facilement. Idéal en haie temporaire.', 'Very fast growth, dense foliage giving good shade. Flowers and fruit are edible. Tolerates pruning well. Easy to propagate from cuttings. Ideal as a temporary hedge.'),
+        tags: [L('Croissance rapide', 'Fast growth'), L('Comestible', 'Edible'), L('Bouturage facile', 'Easy to propagate from cuttings')]
       },
       {
         type: 'arbuste',
         nom: 'Argousier',
+        nomEn: 'Sea buckthorn',
         latin: 'Hippophae rhamnoides',
-        hauteur: '1.5-2m en 2 ans',
-        eau: 'Faible à modérée',
-        exposition: 'Plein soleil',
-        sol: 'Pauvre, drainant, sableux',
-        note: 'Très résistant à la sécheresse, feuillage argenté léger. Fruits riches en vitamine C. Fixateur d\'azote qui enrichit le sol. Supporte les sols pauvres. Épineux, attention lors de la suppression.',
-        tags: ['Sécheresse', 'Fixateur azote', 'Sol pauvre']
+        hauteur: L('1.5-2m en 2 ans', '1.5-2m in 2 years'),
+        eau: L('Faible à modérée', 'Low to moderate'),
+        exposition: L('Plein soleil', 'Full sun'),
+        sol: L('Pauvre, drainant, sableux', 'Poor, free-draining, sandy'),
+        note: L('Très résistant à la sécheresse, feuillage argenté léger. Fruits riches en vitamine C. Fixateur d\'azote qui enrichit le sol. Supporte les sols pauvres. Épineux, attention lors de la suppression.', 'Very drought-resistant, light silvery foliage. Fruit rich in vitamin C. Nitrogen fixer that enriches the soil. Tolerates poor soils. Thorny: take care when removing it.'),
+        tags: [L('Sécheresse', 'Drought'), L('Fixateur azote', 'Nitrogen fixer'), L('Sol pauvre', 'Poor soil')]
       },
       {
         type: 'arbuste',
         nom: 'Lavande papillon',
+        nomEn: 'French lavender',
         latin: 'Lavandula stoechas',
-        hauteur: '0.8-1.2m en 1 an',
-        eau: 'Faible',
-        exposition: 'Plein soleil',
-        sol: 'Drainant, calcaire',
-        note: 'Parfaite pour climat sec et chaud. Floraison longue attirant les pollinisateurs. Ombre légère adaptée aux jeunes plants. Peu concurrentielle pour l\'eau. Aromatique et décorative.',
-        tags: ['Sécheresse', 'Pollinisateurs', 'Aromatique']
+        hauteur: L('0.8-1.2m en 1 an', '0.8-1.2m in 1 year'),
+        eau: L('Faible', 'Low'),
+        exposition: L('Plein soleil', 'Full sun'),
+        sol: L('Drainant, calcaire', 'Free-draining, chalky'),
+        note: L('Parfaite pour climat sec et chaud. Floraison longue attirant les pollinisateurs. Ombre légère adaptée aux jeunes plants. Peu concurrentielle pour l\'eau. Aromatique et décorative.', 'Perfect for a dry, hot climate. Long flowering period that attracts pollinators. Light shade suited to young plants. Competes little for water. Aromatic and decorative.'),
+        tags: [L('Sécheresse', 'Drought'), L('Pollinisateurs', 'Pollinators'), L('Aromatique', 'Aromatic')]
       },
       {
         type: 'arbuste',
         nom: 'Caryopteris',
+        nomEn: 'Bluebeard',
         latin: 'Caryopteris x clandonensis',
-        hauteur: '1-1.5m en 1 an',
-        eau: 'Faible à modérée',
-        exposition: 'Plein soleil',
-        sol: 'Drainant, calcaire toléré',
-        note: 'Arbuste caduc à floraison bleue tardive (août-septembre). Feuillage aromatique. Très mellifère. Résiste bien à la sécheresse une fois installé. Taille facile pour contrôler la hauteur.',
-        tags: ['Sécheresse', 'Mellifère', 'Floraison tardive']
+        hauteur: L('1-1.5m en 1 an', '1-1.5m in 1 year'),
+        eau: L('Faible à modérée', 'Low to moderate'),
+        exposition: L('Plein soleil', 'Full sun'),
+        sol: L('Drainant, calcaire toléré', 'Free-draining, tolerates chalk'),
+        note: L('Arbuste caduc à floraison bleue tardive (août-septembre). Feuillage aromatique. Très mellifère. Résiste bien à la sécheresse une fois installé. Taille facile pour contrôler la hauteur.', 'Deciduous shrub with late blue flowers (August–September). Aromatic foliage. Very bee-friendly. Resists drought well once established. Easy to prune to control its height.'),
+        tags: [L('Sécheresse', 'Drought'), L('Mellifère', 'Bee-friendly'), L('Floraison tardive', 'Late flowering')]
       },
       {
         type: 'vivace',
         nom: 'Consoude',
+        nomEn: 'Comfrey',
         latin: 'Symphytum officinale',
-        hauteur: '0.8-1.2m',
-        eau: 'Modérée',
-        exposition: 'Mi-ombre à soleil',
-        sol: 'Profond, riche',
-        note: 'Racines profondes qui remontent les nutriments. Feuillage dense créant de l\'ombre au sol. Excellent paillage après coupe. Mellifère. Disparaît en hiver, laissant place à l\'arbre. Attention : envahissante.',
-        tags: ['Nutriments', 'Paillage', 'Mellifère']
+        hauteur: L('0.8-1.2m', '0.8-1.2m'),
+        eau: L('Modérée', 'Moderate'),
+        exposition: L('Mi-ombre à soleil', 'Part shade to full sun'),
+        sol: L('Profond, riche', 'Deep, rich'),
+        note: L('Racines profondes qui remontent les nutriments. Feuillage dense créant de l\'ombre au sol. Excellent paillage après coupe. Mellifère. Disparaît en hiver, laissant place à l\'arbre. Attention : envahissante.', 'Deep roots that bring nutrients up. Dense foliage shading the ground. Excellent mulch after cutting. Bee-friendly. Dies back in winter, leaving room for the tree. Caution: invasive.'),
+        tags: [L('Nutriments', 'Nutrients'), L('Paillage', 'Mulch'), L('Mellifère', 'Bee-friendly')]
       },
       {
         type: 'vivace',
         nom: 'Grande ortie',
+        nomEn: 'Stinging nettle',
         latin: 'Urtica dioica',
-        hauteur: '1-1.5m',
-        eau: 'Modérée',
-        exposition: 'Mi-ombre',
-        sol: 'Riche, azote',
-        note: 'Indicateur de sol riche. Feuillage dense protecteur. Disparaît en hiver. Excellente pour purin fertilisant. Attire auxiliaires. Se contrôle par fauchage régulier. Urticante mais utile.',
-        tags: ['Indicatrice sol', 'Purin', 'Auxiliaires']
+        hauteur: L('1-1.5m', '1-1.5m'),
+        eau: L('Modérée', 'Moderate'),
+        exposition: L('Mi-ombre', 'Part shade'),
+        sol: L('Riche, azote', 'Rich, nitrogen-rich'),
+        note: L('Indicateur de sol riche. Feuillage dense protecteur. Disparaît en hiver. Excellente pour purin fertilisant. Attire auxiliaires. Se contrôle par fauchage régulier. Urticante mais utile.', 'Indicator of rich soil. Dense, protective foliage. Dies back in winter. Excellent for fertilising liquid feed. Attracts beneficial insects. Controlled by regular mowing. Stinging but useful.'),
+        tags: [L('Indicatrice sol', 'Soil indicator'), L('Purin', 'Liquid feed'), L('Auxiliaires', 'Beneficial insects')]
       },
       {
         type: 'vivace',
         nom: 'Rhubarbe',
+        nomEn: 'Rhubarb',
         latin: 'Rheum rhabarbarum',
-        hauteur: '1-1.5m (feuillage)',
-        eau: 'Modérée à élevée',
-        exposition: 'Mi-ombre à soleil',
-        sol: 'Profond, riche, frais',
-        note: 'Très grandes feuilles créant une ombre dense. Pétioles comestibles. Vivace robuste demandant peu d\'entretien. Feuillage caduc laissant place en hiver. Préfère les sols frais.',
-        tags: ['Ombre dense', 'Comestible', 'Grandes feuilles']
+        hauteur: L('1-1.5m (feuillage)', '1-1.5m (foliage)'),
+        eau: L('Modérée à élevée', 'Moderate to high'),
+        exposition: L('Mi-ombre à soleil', 'Part shade to full sun'),
+        sol: L('Profond, riche, frais', 'Deep, rich, cool'),
+        note: L('Très grandes feuilles créant une ombre dense. Pétioles comestibles. Vivace robuste demandant peu d\'entretien. Feuillage caduc laissant place en hiver. Préfère les sols frais.', 'Very large leaves casting dense shade. Edible stalks. Robust perennial needing little maintenance. Deciduous foliage, leaving room in winter. Prefers cool soils.'),
+        tags: [L('Ombre dense', 'Dense shade'), L('Comestible', 'Edible'), L('Grandes feuilles', 'Large leaves')]
       },
       {
         type: 'vivace',
         nom: 'Hosta géant',
+        nomEn: 'Giant hosta',
         latin: 'Hosta sieboldiana',
-        hauteur: '0.6-1m',
-        eau: 'Modérée',
-        exposition: 'Mi-ombre',
-        sol: 'Frais, riche',
-        note: 'Très grandes feuilles bleutées. Parfait en sous-bois clair. Disparaît en hiver. Peu concurrentiel pour les racines. Craint le soleil direct et la sécheresse. Préfère les situations fraîches.',
-        tags: ['Mi-ombre', 'Grandes feuilles', 'Sol frais']
+        hauteur: L('0.6-1m', '0.6-1m'),
+        eau: L('Modérée', 'Moderate'),
+        exposition: L('Mi-ombre', 'Part shade'),
+        sol: L('Frais, riche', 'Cool, rich'),
+        note: L('Très grandes feuilles bleutées. Parfait en sous-bois clair. Disparaît en hiver. Peu concurrentiel pour les racines. Craint le soleil direct et la sécheresse. Préfère les situations fraîches.', 'Very large bluish leaves. Perfect in light woodland. Dies back in winter. Little root competition. Dislikes direct sun and drought. Prefers cool situations.'),
+        tags: [L('Mi-ombre', 'Part shade'), L('Grandes feuilles', 'Large leaves'), L('Sol frais', 'Cool soil')]
       },
       {
         type: 'graminee',
         nom: 'Miscanthus',
+        nomEn: 'Miscanthus',
         latin: 'Miscanthus sinensis',
-        hauteur: '1.5-2m en 1 an',
-        eau: 'Modérée',
-        exposition: 'Plein soleil',
-        sol: 'Tous types, drainant',
-        note: 'Croissance rapide au printemps. Port en touffe dense. Feuillage persistant l\'hiver (peut rester pour protection hivernale). Peu concurrentiel. Floraison décorative en fin d\'été.',
-        tags: ['Croissance rapide', 'Port touffe', 'Peu concurrentiel']
+        hauteur: L('1.5-2m en 1 an', '1.5-2m in 1 year'),
+        eau: L('Modérée', 'Moderate'),
+        exposition: L('Plein soleil', 'Full sun'),
+        sol: L('Tous types, drainant', 'Any type, free-draining'),
+        note: L('Croissance rapide au printemps. Port en touffe dense. Feuillage persistant l\'hiver (peut rester pour protection hivernale). Peu concurrentiel. Floraison décorative en fin d\'été.', 'Fast growth in spring. Dense clumping habit. Foliage stays in winter (can be left for winter protection). Low competition. Decorative flowering in late summer.'),
+        tags: [L('Croissance rapide', 'Fast growth'), L('Port touffe', 'Clumping habit'), L('Peu concurrentiel', 'Low competition')]
       },
       {
         type: 'graminee',
         nom: 'Panic érigé',
+        nomEn: 'Switchgrass',
         latin: 'Panicum virgatum',
-        hauteur: '1-1.8m',
-        eau: 'Faible à modérée',
-        exposition: 'Plein soleil',
-        sol: 'Tous types, drainant',
-        note: 'Graminée indigène très résistante à la sécheresse. Port dressé léger. Floraison vaporeuse. Feuillage caduc. Très peu exigeante. Idéale en climat sec. Peu de concurrence racinaire.',
-        tags: ['Sécheresse', 'Indigène', 'Sol pauvre']
+        hauteur: L('1-1.8m', '1-1.8m'),
+        eau: L('Faible à modérée', 'Low to moderate'),
+        exposition: L('Plein soleil', 'Full sun'),
+        sol: L('Tous types, drainant', 'Any type, free-draining'),
+        note: L('Graminée indigène très résistante à la sécheresse. Port dressé léger. Floraison vaporeuse. Feuillage caduc. Très peu exigeante. Idéale en climat sec. Peu de concurrence racinaire.', 'Native grass, very drought-resistant. Light, upright habit. Airy flowering. Deciduous foliage. Very undemanding. Ideal in a dry climate. Little root competition.'),
+        tags: [L('Sécheresse', 'Drought'), L('Indigène', 'Native'), L('Sol pauvre', 'Poor soil')]
       },
       {
         type: 'arbuste',
         nom: 'Eleagnus',
+        nomEn: 'Elaeagnus',
         latin: 'Elaeagnus x ebbingei',
-        hauteur: '2-3m en 2-3 ans',
-        eau: 'Faible',
-        exposition: 'Soleil à mi-ombre',
-        sol: 'Tous types, drainant',
-        note: 'Persistant, croissance rapide. Feuillage argenté dessous. Très résistant à la sécheresse. Fixateur d\'azote enrichissant le sol. Floraison parfumée en automne. Peu d\'entretien.',
-        tags: ['Persistant', 'Fixateur azote', 'Sécheresse']
+        hauteur: L('2-3m en 2-3 ans', '2-3m in 2-3 years'),
+        eau: L('Faible', 'Low'),
+        exposition: L('Soleil à mi-ombre', 'Full sun to part shade'),
+        sol: L('Tous types, drainant', 'Any type, free-draining'),
+        note: L('Persistant, croissance rapide. Feuillage argenté dessous. Très résistant à la sécheresse. Fixateur d\'azote enrichissant le sol. Floraison parfumée en automne. Peu d\'entretien.', 'Evergreen, fast growth. Foliage silvery underneath. Very drought-resistant. Nitrogen fixer that enriches the soil. Fragrant flowering in autumn. Low maintenance.'),
+        tags: [L('Persistant', 'Evergreen'), L('Fixateur azote', 'Nitrogen fixer'), L('Sécheresse', 'Drought')]
       },
       {
         type: 'arbuste',
         nom: 'Troène de Californie',
+        nomEn: 'California privet',
         latin: 'Ligustrum ovalifolium',
-        hauteur: '1.5-2m en 1 an',
-        eau: 'Faible à modérée',
-        exposition: 'Soleil à ombre',
-        sol: 'Tous types',
-        note: 'Très rustique et adaptable. Croissance rapide. Semi-persistant. Supporte très bien la taille. Floraison mellifère. Baies toxiques. Idéal en haie temporaire, facile à supprimer ensuite.',
-        tags: ['Adaptable', 'Croissance rapide', 'Mellifère']
+        hauteur: L('1.5-2m en 1 an', '1.5-2m in 1 year'),
+        eau: L('Faible à modérée', 'Low to moderate'),
+        exposition: L('Soleil à ombre', 'Full sun to shade'),
+        sol: L('Tous types', 'Any type'),
+        note: L('Très rustique et adaptable. Croissance rapide. Semi-persistant. Supporte très bien la taille. Floraison mellifère. Baies toxiques. Idéal en haie temporaire, facile à supprimer ensuite.', 'Very hardy and adaptable. Fast growth. Semi-evergreen. Tolerates pruning very well. Bee-friendly flowers. Toxic berries. Ideal as a temporary hedge, easy to remove afterwards.'),
+        tags: [L('Adaptable', 'Adaptable'), L('Croissance rapide', 'Fast growth'), L('Mellifère', 'Bee-friendly')]
       }
     ];
 
+    const pick = (fr, en) => i18n.pick({ fr, en });
+    const TYPES = { arbuste: ['Arbuste', 'Shrub'], vivace: ['Vivace', 'Perennial'], graminee: ['Graminée', 'Grass'] };
     const container = document.getElementById('plants');
     const filterBtns = document.querySelectorAll('.filter-btn');
 
@@ -215,7 +231,7 @@
       if (filtered.length === 0) {
         const empty = document.createElement('p');
         empty.className = 'plants-empty';
-        empty.textContent = 'Aucune plante dans cette catégorie. Choisissez « Tous » pour revoir la liste.';
+        empty.textContent = pick('Aucune plante dans cette catégorie. Choisissez « Tous » pour revoir la liste.', 'No plant in this category. Choose “All” to see the full list again.');
         container.appendChild(empty);
         return;
       }
@@ -226,31 +242,31 @@
         card.setAttribute('data-type', plant.type);
 
         card.innerHTML = `
-          <h3 class="plant-name">${plant.nom}</h3>
+          <h3 class="plant-name">${pick(plant.nom, plant.nomEn)}</h3>
           <p class="plant-latin">${plant.latin}</p>
 
           <div class="plant-property">
-            <span class="plant-property-label">Hauteur</span>
-            <span class="plant-property-value">${plant.hauteur}</span>
+            <span class="plant-property-label">${pick('Hauteur', 'Height')}</span>
+            <span class="plant-property-value">${i18n.pick(plant.hauteur)}</span>
           </div>
           <div class="plant-property">
-            <span class="plant-property-label">Besoin en eau</span>
-            <span class="plant-property-value">${plant.eau}</span>
+            <span class="plant-property-label">${pick('Besoin en eau', 'Water need')}</span>
+            <span class="plant-property-value">${i18n.pick(plant.eau)}</span>
           </div>
           <div class="plant-property">
-            <span class="plant-property-label">Exposition</span>
-            <span class="plant-property-value">${plant.exposition}</span>
+            <span class="plant-property-label">${pick('Exposition', 'Exposure')}</span>
+            <span class="plant-property-value">${i18n.pick(plant.exposition)}</span>
           </div>
           <div class="plant-property">
-            <span class="plant-property-label">Sol</span>
-            <span class="plant-property-value">${plant.sol}</span>
+            <span class="plant-property-label">${pick('Sol', 'Soil')}</span>
+            <span class="plant-property-value">${i18n.pick(plant.sol)}</span>
           </div>
 
-          <div class="plant-note">${plant.note}</div>
+          <div class="plant-note">${i18n.pick(plant.note)}</div>
 
           <div class="plant-tags">
-            <span class="plant-tag type-${plant.type}">${plant.type.charAt(0).toUpperCase() + plant.type.slice(1)}</span>
-            ${plant.tags.map(tag => `<span class="plant-tag">${tag}</span>`).join('')}
+            <span class="plant-tag type-${plant.type}">${pick(TYPES[plant.type][0], TYPES[plant.type][1])}</span>
+            ${plant.tags.map(tag => `<span class="plant-tag">${i18n.pick(tag)}</span>`).join('')}
           </div>
         `;
 
@@ -266,7 +282,10 @@
       });
     });
 
-    renderPlants();
+    // The dictionary loads after this script (i18n.js is deferred): render on DOMContentLoaded, then on each language change
+    const activeFilter = () => document.querySelector('.filter-btn.active').dataset.filter;
+    document.addEventListener('DOMContentLoaded', () => i18n.ready.then(() => renderPlants(activeFilter())));
+    document.addEventListener('i18n:change', () => renderPlants(activeFilter()));
   </script>
     <!-- retours:debut --><script src="retours/retours-config.js"></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
   <script src="js/theme.js"></script>
