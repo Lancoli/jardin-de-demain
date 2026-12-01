@@ -8,7 +8,6 @@
   --bg-2: oklch(20% 0.01 var(--hue));
   --text: oklch(96% 0.01 var(--hue));
   --text-secondary: oklch(78% 0.01 var(--hue));
-  --text-tertiary: oklch(68% 0.01 var(--hue));
   --text-muted: oklch(72% 0.01 var(--hue));
   --border: color-mix(in oklch, var(--text) 10%, transparent);
   --shadow-1: 0 8px 24px rgba(0, 0, 0, .3);
@@ -62,7 +61,6 @@
   --bg-2: oklch(90% 0.025 var(--hue));
   --text: oklch(24% 0.01 var(--hue));
   --text-secondary: oklch(42% 0.01 var(--hue));
-  --text-tertiary: oklch(47% 0.01 var(--hue)); /* ≥ 4.5:1 on --bg-2 (AA) */
   --text-muted: oklch(48% 0.01 var(--hue));
 }
 
