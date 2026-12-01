@@ -20,7 +20,7 @@ Guides to garden for a changing climate (see [README.md](README.md)). Shared rul
   and provides a toggle via the footer button `<button id="theme-switch">`. The button text updates dynamically to show
   the theme you'll switch TO. Theme colors are defined in `css/tokens.css` with `:root` (dark) and `:root[data-theme="clair"]`
   (light). `js/particules.js` adapts its palette to the active theme.
-- **Styles live in `css/`**: one `css/<page>.css` per page (`css/legal.css` for the legal pages), all on the shared
+- **Styles live in `css/`**: `css/base.css` (shared base, see `docs/style-reduction.md`) then one `css/<page>.css` per page (`css/fiche.css` for the five tree sheets, `css/legal.css` for the legal pages), all on the shared
   `css/tokens.css` (oklch colours from `--hue`). Measured by `node tools/design-lint.mjs JardinDeDemain` (from the root).
 - `tools/replace-css-vars.mjs`, `tools/finish-css-vars.mjs`, `tools/migrate-to-oklch.mjs`: one-off migration scripts,
   kept for reference. `tools/generate-grain.mjs` regenerates `assets/textures/paper-grain.png`.
