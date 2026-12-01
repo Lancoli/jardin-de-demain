@@ -11,6 +11,7 @@
   <meta property="og:type" content="article" />
   <title>Calendrier des récoltes — Jardin de demain</title>
   <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/legal.css" />
   <link rel="stylesheet" href="css/calendrier-recoltes.css" />
   <link rel="stylesheet" href="css/nav.css" />
@@ -93,6 +94,13 @@
       const list = document.createElement('ul');
       list.className = 'harvest-list';
 
+      if (!data.recoltes.length) {
+        const vide = document.createElement('li');
+        vide.className = 'plants-empty';
+        vide.textContent = 'Rien à récolter ce mois-ci : le jardin se repose.';
+        list.appendChild(vide);
+      }
+
       data.recoltes.forEach(item => {
         const li = document.createElement('li');
         li.className = 'harvest-item';
@@ -147,7 +155,16 @@
       .then(r => (r.ok ? r.json() : { images: {} }))
       .then(j => { photos = j.images || {}; })
       .catch(() => {})
-      .finally(buildCalendar);
+      .finally(() => {
+        try { buildCalendar(); } catch (e) {
+          container.innerHTML = '';
+          const err = document.createElement('p');
+          err.className = 'plants-empty';
+          err.setAttribute('role', 'alert');
+          err.textContent = 'Le calendrier n’a pas pu s’afficher. Rechargez la page, ou consultez les guides depuis l’accueil.';
+          container.appendChild(err);
+        }
+      });
   </script>
     <!-- retours:debut --><script src="retours/retours-config.js"></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
   <script src="js/theme.js"></script>

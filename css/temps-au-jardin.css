@@ -1,41 +1,11 @@
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg-0);
-  color: var(--text);
-  font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  line-height: 1.5;
-  position: relative;
-}
 
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.08;
-  background-image: url("../assets/textures/paper-grain.png.webp");
-  z-index: 1;
-  mix-blend-mode: overlay;
-}
 
-body > * {
-  position: relative;
-  z-index: 2;
-}
-
-a { color: inherit; text-decoration: none; }
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.container { width: min(calc(100% - 40px), 1280px); margin: 0 auto; }
 
 header {
   padding: 16px 0;
@@ -88,23 +58,8 @@ nav a:hover { color: oklch(93% 0.28 var(--hue)); }
     radial-gradient(in oklch circle at 70% 70%, oklch(18% 0.01 var(--hue) / .08), transparent 38%);
 }
 
-.eyebrow {
-  color: oklch(93% 0.28 var(--hue));
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  font-size: 0.6875rem;
-  font-weight: 500;
-}
-
-h1, h2, h3 {
-  font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-weight: 600;
-  line-height: 1.02;
-  margin: 0;
-}
-
 h1 { font-size: clamp(2.875rem, 7vw, 6rem); max-width: 900px; margin: 16px auto; }
-h1 em, h2 em { color: oklch(93% 0.28 var(--hue)); font-style: italic; }
+
 .hero p { max-width: 600px; margin: 25px auto 0; color: var(--text-muted); font-size: var(--text-base); }
 
 .button {

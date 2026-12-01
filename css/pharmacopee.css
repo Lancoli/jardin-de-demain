@@ -3,73 +3,11 @@
 ========================================================= */
 
 *{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; }
-
-body{
-  margin:0;
-  color: var(--accent);
-  font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  line-height:1.55;
-  background-color: var(--bg-0);
-  background-image:
-    radial-gradient(circle at 12% 8%, rgba(255,255,255,.55), transparent 32%),
-    radial-gradient(circle at 88% 30%, rgba(40,92,66,.035), transparent 30%),
-    image-set(url("../assets/textures/paper-grain.png.webp") 2x);
-  background-size:auto, auto, 256px 256px;
-  /* the grain is a centred grey: it only shows in soft-light */
-  background-blend-mode:normal, normal, soft-light;
-  position: relative;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.08;
-  background-image: url("../assets/textures/paper-grain.png.webp");
-  z-index: 1;
-  mix-blend-mode: overlay;
-}
-
-body > * {
-  position: relative;
-  z-index: 2;
-}
-
-a{ color:inherit; }
-
-h1, h2, h3{
-  font-family:"Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
-  font-weight:600;
-  line-height:1.05;
-  margin:0;
-  color:var(--green-800);
-}
-
-h1 em, h2 em{ font-style:italic; }
-
-.container{
-  width:min(calc(100% - 32px), 1180px);
-  margin:0 auto;
-}
-
-.eyebrow{
-  text-transform:uppercase;
-  letter-spacing:.06em;
-  font-size:0.6875rem;
-  font-weight:500;
-  color:var(--green-600);
-}
 
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto; }
   *{ transition:none !important; animation:none !important; }
 }
-
 
 /* =========================================================
    03. HEADER
@@ -137,7 +75,6 @@ h1 em, h2 em{ font-style:italic; }
   .hero{ grid-template-columns:1fr; gap:16px; padding:40px 0 24px; }
 }
 
-
 /* =========================================================
    04. FILTERS
 ========================================================= */
@@ -184,7 +121,6 @@ h1 em, h2 em{ font-style:italic; }
   outline:2px solid var(--accent);
   outline-offset:3px;
 }
-
 
 /* =========================================================
    05. APOTHECARY: CABINET + SHEET
@@ -318,7 +254,6 @@ h1 em, h2 em{ font-style:italic; }
   .etagere::after{ margin:0 -10px; }
 }
 
-
 /* =========================================================
    06. SHEET
 ========================================================= */
@@ -425,7 +360,6 @@ h1 em, h2 em{ font-style:italic; }
   cursor:pointer;
 }
 
-
 /* =========================================================
    07. QUALITY + WARNING
 ========================================================= */
@@ -504,7 +438,6 @@ footer{
   gap:16px;
   flex-wrap:wrap;
 }
-
 
     .skip-link { position: absolute; left: 12px; top: -64px; z-index: 1000; padding: 10px 16px; border-radius: var(--radius-md); background: var(--bg-2); color: var(--text); border: 2px solid var(--accent); text-decoration: none; font-weight: 600; }
     .skip-link:focus { top: 12px; }
