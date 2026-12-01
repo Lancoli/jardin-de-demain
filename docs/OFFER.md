@@ -96,7 +96,15 @@ year and had plenty. Hence: no reason for a lawn not to be eaten.
 - [ ] Re-cutting service: what it takes, what can run without coming back
 - [ ] Find a first plot (older owners in the owner's circle)
 - [ ] Transformation guides: drying, jams, preserves, "add flour" recipes
+- [ ] Price the first catalogue (apple, edible shrubs, drought shrubs, xerophytes), each price sourced and dated
+- [ ] Showcase page reading the Plantae catalogue export
 - [ ] Animal husbandry: find trusted people or documents to refer to (henhouse supplied by Lancoli)
+
+## Nursery showcase and pricing (added 01/12/2026)
+
+- Jardin de demain is also a landscaping and nursery showcase, an extension of Plantae / Naturalis (may merge into it).
+- Each plant gets an indicative price by format, shown on the site, used to pre-fill quotes. Spec: `../naturalis/plantae/docs/NURSERY_PRICING.md`.
+- Large quantities, few trips (we bring what is needed), planting up to 3 days on site.
 
 ## The owner's words (verbatim, 30/11/2026)
 
@@ -111,3 +119,7 @@ Kept as dictated (voice transcription, words in [brackets] corrected), so nothin
 > Non, mets à jour l'approche sur les sites où ça se désaligne.
 
 > Évaluer, c'est un peu le premier et on fait un cycle et du coup on a une représentation plus dans un cercle avec des phases et un cycle qui recommence, tu vois, un peu comme dans des trucs de pratique agile, méthode RAD, trucs comme ça, on reprend un peu cette visualisation-là mais pour le jardin. Pour cette étape-là, après je pense là il est primordial de passer le bouton précédent en secondary button voire tertiary button, juste le texte, et de les écarter un petit peu plus aussi.
+
+**01/12/2026**
+
+> Je me disais, ça pourrait être très bien de commencer à mettre des tarifs dans les sites des jardins de demain. Mais juste en termes de ce que représente chaque plante. C'est-à-dire que dans le modèle de plante, il faut qu'on remplisse du prix, du pricing, et qu'on fasse descendre tout ça. Parce que ce serait bien d'avoir une sorte de vitrine de pépinière qui donne des indicatifs après. Comme ça on peut pré-remplir les devis correctement. Avec du pommier, avec de l'arbuste. Toutes les variantes d'arbustes résistants à la sécheresse. Le xérophyte. Ça, [CLAUDE.md], enfin en tout cas dans les structures qui méritent de le noter pour qu'après on bosse bien. Il faut le noter. On veut de l'arbuste, on veut du pricing, on veut aller vers du devis. Jardin de demain, ça va être une extension de Plantae, de Naturalis. Peut-être que ça va se merger dedans. Mais pour l'instant, c'est une vitrine paysagère, pépiniériste. Sous-jacente. Juste permettant aussi de livrer de la plante en grande quantité. Voilà, il n'y a pas beaucoup de transport. Et quand il y en a, on emmène ce qu'il faut. Après, niveau plantation, bah, ça dure 3 jours s'il faut.

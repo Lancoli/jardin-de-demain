@@ -5,6 +5,7 @@ Guides to garden for a changing climate (see [README.md](README.md)). Shared rul
 ## Own rules
 
 - **Low-cost approach**: every guide must be doable without expensive equipment, in a private garden.
+- **Nursery showcase and pricing** (01/12/2026): Jardin de demain is a landscaping and nursery showcase, an extension of Plantae / Naturalis (it may merge into it). Plants carry indicative prices by format (fruit trees, edible shrubs, drought-resistant shrubs, xerophytes…) so quotes can be pre-filled; the price model lives in Plantae (`../naturalis/plantae/docs/NURSERY_PRICING.md`). Every price shown has a source and a date: never invent one. Large quantities, few trips, planting up to 3 days on site.
 - **Invent nothing in botany**: a sowing date, a companion planting or a medicinal property comes from a cited
   source. When in doubt, write less.
 - **Tree and header**: `index.html` is the client landing (services, method, contact). Every other page is reached
