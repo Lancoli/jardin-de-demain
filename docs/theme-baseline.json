@@ -1,0 +1,16 @@
+{
+  "app": "JardinDeDemain",
+  "date": "2026-12-01",
+  "measures": {
+    "cssFiles": 21,
+    "htmlFiles": 19,
+    "bannedFonts": 0,
+    "fontFamiliesUsed": 1,
+    "accentColors": 3,
+    "signatureEffects": 1,
+    "chromePatterns": 0,
+    "doubleBorders": 0,
+    "cornerDecorations": 0,
+    "backgroundPatterns": 0
+  }
+}
