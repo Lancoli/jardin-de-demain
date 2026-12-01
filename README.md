@@ -25,8 +25,8 @@ Static site, no build step.
 
 ## Layout
 
-Pages at the root (`index.html`, guides, `fiche-*.html` tree sheets), styles in `css/` (`tokens.css` shared), scripts in
-`js/` (`i18n.js`, `theme.js`, `nav.js`, `analytics.js`, page scripts), strings in `i18n/` (`fr.json`, `en.json`), feedback widget in `retours/` (shared copy, do not edit), docs in `docs/`, data in `data/`, media in `assets/`.
+Pages at the root (`index.html`, guides, `fiche-*.html` tree sheets), styles in `css/` (`tokens.css`, `base.css`, `nav.css`, `legal.css` shared, then one sheet per page), scripts in
+`js/` (`i18n.js`, `theme.js`, `nav.js`, `analytics.js`, `particules.js` and `stepper.js` for the landing, `recoltes-data.js`), strings in `i18n/` (`fr.json`, `en.json`), feedback widget in `retours/` (shared copy, do not edit), docs in `docs/`, data in `data/` (`plantes-images.json`), media in `assets/`, the old prototype in `_archive/`.
 Tests: `npm test` (nav, SEO, i18n, links, pages, tools, scripts syntax, smoke); end to end: `node tests/e2e.mjs`.
 
 ## Quality
