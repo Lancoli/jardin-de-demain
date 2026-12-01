@@ -39,10 +39,10 @@
       <div class="eyebrow" data-i18n="index.14">Forêts comestibles · Jardins nourriciers</div>
       <h1 data-i18n-html="index.15">Des jardins prêts pour <em>demain.</em></h1>
       <p data-i18n="index.16">Des jardins où presque tout se mange : beaucoup d'espèces, des vivaces qui reviennent chaque année, peu d'entretien.</p>
-      <a class="button" href="#services" data-i18n="index.17">Découvrir ↗</a>
+      <a class="button" href="#methode" data-i18n="index.17">Découvrir ↗</a>
     </section>
 
-    <section id="services" data-step>
+    <section id="services" data-step-skip>
       <div class="container">
         <div class="section-head">
           <div class="eyebrow" data-i18n="index.18">01 · Ce que je propose</div>
@@ -99,19 +99,22 @@
         </div>
 
         <div class="method-cycle">
-          <div class="cycle-ring" aria-hidden="true"><span>↻</span></div>
+          <svg class="cycle-ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <defs><marker id="cycle-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+            <circle class="cycle-guide" cx="100" cy="100" r="58"/>
+            <g class="cycle-arcs"><path d="M130.0 25.8 A80 80 0 0 1 179.2 111.1" marker-end="url(#cycle-arrow)"/><path d="M149.3 163.0 A80 80 0 0 1 50.7 163.0" marker-end="url(#cycle-arrow)"/><path d="M20.8 111.1 A80 80 0 0 1 70.0 25.8" marker-end="url(#cycle-arrow)"/></g>
+            <g class="cycle-nodes"><g transform="translate(100.0 20.0)"><circle r="17"/><text y="5" font-size="13" text-anchor="middle">01</text></g><g transform="translate(169.3 140.0)"><circle r="17"/><text y="5" font-size="13" text-anchor="middle">02</text></g><g transform="translate(30.7 140.0)"><circle r="17"/><text y="5" font-size="13" text-anchor="middle">03</text></g></g>
+            <text class="cycle-loop" font-size="34" x="100" y="112" text-anchor="middle">↻</text>
+          </svg>
           <article class="method-step method-step--top">
-            <div class="number">01</div>
             <h3 data-i18n="index.7">Évaluer</h3>
             <p data-i18n="index.31">Faire le point : ce qui pousse, ce que vous mangez, ce que le terrain peut donner.</p>
           </article>
           <article class="method-step method-step--right">
-            <div class="number">02</div>
             <h3 data-i18n="index.6">Concevoir</h3>
             <p data-i18n="index.29">Définir les plantations et les priorités.</p>
           </article>
           <article class="method-step method-step--left">
-            <div class="number">03</div>
             <h3 data-i18n="common.73">Planter</h3>
             <p data-i18n="index.30">Mettre en œuvre progressivement, avec ou sans participation.</p>
           </article>

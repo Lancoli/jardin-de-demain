@@ -152,14 +152,16 @@ section { padding: 95px 0; }
 .method-step--left { grid-area: left; }
 .cycle-ring {
   grid-area: ring;
-  aspect-ratio: 1;
-  border: 2px dashed var(--green-600);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
+  width: 100%;
+  height: auto;
   color: var(--green-600);
-  font-size: 2.875rem;
+  overflow: visible;
 }
+.cycle-ring .cycle-guide { fill: none; stroke: var(--green-600); stroke-width: 1; stroke-dasharray: 2 5; opacity: .5; }
+.cycle-ring .cycle-arcs path { fill: none; stroke: var(--green-600); stroke-width: 2.5; stroke-linecap: round; }
+.cycle-ring .cycle-nodes circle { fill: var(--bg-1); stroke: var(--green-600); stroke-width: 2; }
+.cycle-ring .cycle-nodes text { fill: var(--green-600); font-family: "Inter var", "Inter", system-ui, sans-serif; font-weight: 600; }
+.cycle-ring .cycle-loop { fill: var(--green-600); }
 
 .method-step { padding-top: 22px; border-top: 2px solid var(--green-600); }
 .method-step .number { color: var(--green-600); font-size: 2.875rem; font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif; }
@@ -215,7 +217,7 @@ footer {
   section { padding: 65px 0; }
   .service-grid, .articles-grid { grid-template-columns: 1fr; }
   .method-cycle { grid-template-columns: 1fr; grid-template-areas: "top" "right" "left" "ring"; }
-  .cycle-ring { width: 96px; justify-self: center; font-size: 2rem; }
+  .cycle-ring { width: 180px; justify-self: center; }
   .service-card { padding: 24px; gap: 17px; }
   .service-icon { flex-basis: 82px; height: 82px; font-size: 2.25rem; }
   .service-card h3 { font-size: 1.875rem; }
@@ -244,6 +246,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .stepper-pager .button-text { background: none; color: var(--text-muted); padding-inline: 4px; }
 .stepper-pager .button-text:hover { background: none; box-shadow: none; color: var(--text); text-decoration: underline; }
 .stepper-pager .button:disabled { opacity: .4; cursor: default; box-shadow: none; }
+.stepper-pager [data-step-prev][hidden] { display: none; }
+.stepper-on [data-step-skip] { display: none; }
 .stepper-pager[hidden] { display: none; }
 @media (max-width: 760px) {
   .stepper a { padding: 8px 12px; }

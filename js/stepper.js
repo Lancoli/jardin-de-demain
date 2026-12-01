@@ -19,7 +19,7 @@
     const show = (i, push) => {
       i = Math.max(0, Math.min(steps.length - 1, i));
       steps.forEach((s, n) => { s.hidden = n !== i; });
-      prev.disabled = i === 0;
+      prev.hidden = i === 0;
       next.disabled = i === steps.length - 1;
       if (push && location.hash !== '#' + steps[i].id) history.pushState(null, '', '#' + steps[i].id);
       window.scrollTo({ top: 0, behavior: 'auto' });
