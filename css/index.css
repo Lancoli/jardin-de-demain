@@ -246,7 +246,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .stepper-pager .button-text { background: none; color: var(--text-muted); padding-inline: 4px; }
 .stepper-pager .button-text:hover { background: none; box-shadow: none; color: var(--text); text-decoration: underline; }
 .stepper-pager .button:disabled { opacity: .4; cursor: default; box-shadow: none; }
-.stepper-pager [data-step-prev][hidden] { display: none; }
+.stepper-pager [data-step-prev][hidden],
+.stepper-pager [data-step-next][hidden] { display: none; }
 .stepper-on [data-step-skip] { display: none; }
 .stepper-pager[hidden] { display: none; }
 @media (max-width: 760px) {

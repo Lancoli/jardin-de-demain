@@ -21,6 +21,7 @@
       steps.forEach((s, n) => { s.hidden = n !== i; });
       prev.hidden = i === 0;
       next.disabled = i === steps.length - 1;
+      next.hidden = i === 0; // accueil : « Découvrir » suffit
       if (push && location.hash !== '#' + steps[i].id) history.pushState(null, '', '#' + steps[i].id);
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
