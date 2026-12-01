@@ -244,7 +244,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .stepper-pager .button-text { background: none; color: var(--text-muted); padding-inline: 4px; }
 .stepper-pager .button-text:hover { background: none; box-shadow: none; color: var(--text); text-decoration: underline; }
 .stepper-pager .button:disabled { opacity: .4; cursor: default; box-shadow: none; }
-[hidden] { display: none !important; }
+.stepper-pager[hidden], .month-carousel[hidden] { display: none; }
 @media (max-width: 760px) {
   .stepper a { padding: 8px 12px; }
 }
