@@ -1,3 +1,4 @@
+/* Shared by the five tree sheets (fiche-*.html). */
 
 
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -55,7 +56,7 @@ header {
 
 .back-link:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--green-800);
 }
 
 main { padding: 64px 0 128px; }
@@ -74,8 +75,8 @@ main { padding: 64px 0 128px; }
   text-transform: uppercase;
   letter-spacing: .06em;
   font-weight: 500;
-  background: rgba(123, 201, 111, .2);
-  color: oklch(70% 0.12 145);
+  background: color-mix(in oklch, var(--green-600) 14%, transparent);
+  color: var(--green-800);
   margin-bottom: 24px;
 }
 
@@ -135,7 +136,7 @@ h3 { font-size: 1.25rem; margin: 32px 0 16px; }
 
 .highlight {
   background: var(--bg-1);
-  border-left: 4px solid oklch(70% 0.12 145);
+  border-left: 4px solid var(--accent);
   padding: 24px 32px;
   border-radius: var(--radius-md);
   margin: 32px 0;

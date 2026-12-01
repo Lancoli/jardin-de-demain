@@ -33,7 +33,7 @@ eyebrows no longer neon lime, the same paper background on every page.
 
 ## Next steps, in order
 
-1. Five `fiche-*.css` → one `fiche.css` (identical files: no visual change).
+1. ~~Five `fiche-*.css` → one `fiche.css`~~ done 01/12/2026 (the chip is now green on paper, not lime).
 2. Hero: move the 404 hero into `base.css` as `.page-hero`, apply to guides and fiches.
 3. Tiles: extract the jardins-vivants card engine into `css/tile.css`, rework it, then migrate the 12 card classes one
    page at a time (screenshots at three widths for each).
