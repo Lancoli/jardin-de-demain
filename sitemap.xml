@@ -56,6 +56,10 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>/JardinDeDemain/calculateur-survie-alimentaire.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>/JardinDeDemain/recuperation-eau.html</loc>
     <priority>0.6</priority>
   </url>
