@@ -24,6 +24,7 @@ export const MENU = [
     ['fiche-jujubier.html', 'nav.jujubier', 'Jujubier', true],
     ['plantes-nurses.html', 'common.65', 'Plantes nurses'],
     ['pharmacopee.html', 'common.9', 'Pharmacopée'],
+    ['pinede.html', 'nav.pinede', 'La pinède'],
   ] },
   { key: 'nav.methodo', label: 'Méthodologie', items: [
     ['temps-au-jardin.html', 'common.6', 'Temps au jardin'],

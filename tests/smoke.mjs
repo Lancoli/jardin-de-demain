@@ -72,6 +72,7 @@ const pages = [
   'calendrier-recoltes.html',
   'associations-plantes.html',
   'guide-paillage.html',
+  'pinede.html',
   'arbres-secheresse.html',
   'semis-arbres.html',
   'plantes-nurses.html',

@@ -1,0 +1,11 @@
+/* Article « Pinède » : une colonne de lecture, sources en fin de bloc. */
+.hero { padding: 56px 0 24px; }
+.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+.lead { max-width: 60ch; color: var(--muted, inherit); }
+.article { max-width: 70ch; padding-bottom: 48px; }
+.article h2 { margin: 40px 0 12px; }
+.article p, .article li { line-height: 1.65; }
+.article ul { padding-left: 1.2em; }
+.src { font-size: .85rem; opacity: .8; }
+.src a { text-decoration: underline; }
+.a-completer { border: 1px dashed var(--border); border-radius: 10px; padding: 14px 16px; margin: 16px 0; }
