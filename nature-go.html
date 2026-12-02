@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" data-i18n-title="nature-go.1" data-theme="clair">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta name="description" content="Nature Go : ce que la nature offre en abondance cette semaine, comment le transformer et le stocker. Prototype." data-i18n-attr="content:nature-go.2" />
+  <meta property="og:title" content="Nature Go — Jardin de demain" data-i18n-attr="content:nature-go.1" />
+  <meta property="og:description" content="Nature Go : ce que la nature offre en abondance cette semaine, comment le transformer et le stocker. Prototype." data-i18n-attr="content:nature-go.2" />
+  <meta property="og:image" content="assets/og-image.png" />
+  <meta property="og:type" content="website" />
+  <title>Nature Go — Jardin de demain</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/tile.css" />
+  <link rel="stylesheet" href="css/nature-go.css" />
+</head>
+<body>
+  <main id="contenu" class="container ng">
+    <header class="ng-head">
+      <a class="ng-back" href="index.html" data-i18n="nature-go.3">← Jardin de demain</a>
+      <div class="eyebrow" data-i18n="nature-go.4">Prototype · Nature Go</div>
+      <h1 data-i18n-html="nature-go.5">Prélever l'abondance, <em>la stocker.</em></h1>
+      <p class="ng-lead" data-i18n="nature-go.6">Pas besoin de courir après la nourriture chaque jour : chaque semaine, ce qui abonde dehors, ce qu'on en fait et comment le garder.</p>
+    </header>
+
+    <section class="ng-week" aria-labelledby="week-title">
+      <h2 id="week-title"></h2>
+      <div class="ng-timeline" id="timeline"></div>
+    </section>
+
+    <section aria-labelledby="now-title">
+      <div class="eyebrow" data-i18n="nature-go.7">À récolter maintenant</div>
+      <h2 id="now-title" class="ng-h2"></h2>
+      <div class="ng-tiles" id="now"></div>
+    </section>
+
+    <section class="ng-badges" aria-labelledby="badges-title">
+      <div class="eyebrow" data-i18n="nature-go.8">Mes badges</div>
+      <h2 id="badges-title" class="ng-h2"></h2>
+      <ul class="ng-shelf" id="badges"></ul>
+      <p class="ng-warn" data-i18n="nature-go.9">Ne cueillez que ce que vous identifiez avec certitude. Les photos restent sur votre appareil ; la vérification automatique viendra plus tard.</p>
+    </section>
+  </main>
+  <script src="js/aquarelle.js"></script>
+  <script src="js/nature-go.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* Nature Go prototype: a weekly abundance timeline, watercolour tiles (use, transformation, storage), photo badges. */
+.ng { padding: 32px 0 96px; }
+.ng-head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+.ng-back { display: inline-block; margin-bottom: 32px; color: var(--text-muted); font-size: 0.875rem; }
+.ng-back:hover { color: var(--green-800); text-decoration: underline; }
+.ng-head h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); margin: 12px 0 16px; }
+.ng-lead { color: var(--text-muted); margin: 0; }
+.ng-h2 { font-size: 2rem; margin: 8px 0 24px; }
+
+/* the weeks: one row per species, one column per week, filled where it abounds */
+.ng-week { margin-bottom: 72px; }
+.ng-week h2 { font-size: 1.25rem; margin: 0 0 16px; }
+.ng-timeline { display: grid; grid-template-columns: minmax(120px, 180px) repeat(12, 1fr); gap: 4px; align-items: center; font-size: 0.75rem; }
+.ng-timeline .wk { text-align: center; color: var(--text-muted); padding-bottom: 4px; }
+.ng-timeline .wk.now { color: var(--green-800); font-weight: 600; }
+.ng-timeline .name { color: var(--green-800); font-weight: 500; padding-right: 8px; }
+.ng-timeline .cell { height: 22px; border-radius: var(--radius-xs); background: color-mix(in oklch, var(--green-600) 8%, transparent); }
+.ng-timeline .cell.on { background: var(--green-600); }
+.ng-timeline .cell.now { outline: 2px solid var(--green-800); outline-offset: 1px; }
+
+.ng-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 32px; margin-bottom: 72px; }
+.ng-tile { padding: 36px; }
+.ng-tile h3 { font-size: 1.75rem; margin: 4px 0 0; color: inherit; }
+.ng-tile .latin { font-style: italic; opacity: .75; margin: 0 0 20px; }
+.ng-tile dl { margin: 0 0 16px; display: grid; gap: 4px 0; font-size: 0.9375rem; }
+.ng-tile dt { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; margin-top: 10px; }
+.ng-tile dd { margin: 0; }
+.ng-alert { font-size: 0.875rem; padding: 10px 14px; border-left: 3px solid currentColor; margin: 16px 0 20px; }
+.ng-tile .row { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.ng-proof { font: inherit; font-size: 0.875rem; padding: 12px 20px; border-radius: var(--radius-sm); background: var(--green-600); color: var(--cream-50); cursor: pointer; }
+.ng-proof input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.ng-proof:focus-within { outline: 2px solid var(--green-800); outline-offset: 2px; }
+.ng-source { font-size: 0.8125rem; text-decoration: underline; opacity: .8; }
+
+.ng-shelf { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+.ng-shelf li { text-align: center; font-size: 0.8125rem; }
+.ng-shelf img, .ng-shelf .empty { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 8px; border: 3px solid var(--green-600); }
+.ng-shelf .empty { border-style: dashed; opacity: .4; }
+.ng-shelf .state { display: block; color: var(--text-muted); font-size: 0.75rem; }
+.ng-warn { color: var(--text-muted); font-size: 0.8125rem; margin-top: 32px; }
+
+@media (max-width: 760px) {
+  .ng-timeline { grid-template-columns: 96px repeat(12, 1fr); gap: 2px; font-size: 0.625rem; }
+  .ng-tiles { grid-template-columns: 1fr; }
+  .ng-tile { padding: 28px; }
+}

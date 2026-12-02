@@ -1048,5 +1048,14 @@
   "calendrier-recoltes.n1": "Prudence : les plantes « sauvage » ne se cueillent que si on est sûr de l’espèce, loin des routes et des zones traitées. La berce commune se confond avec la berce du Caucase, dont la sève brûle la peau au soleil ; l’ail des ours ressemble au colchique et au muguet, toxiques ; les baies de sureau se mangent cuites seulement. En cas de doute, s’abstenir.",
   "calendrier-recoltes.e1": "Le calendrier des récoltes s’affiche avec JavaScript. Activez-le, ou consultez les guides depuis l’accueil.",
   "calendrier-semis.e1": "Le calendrier des semis s’affiche avec JavaScript. Activez-le, ou consultez les guides depuis l’accueil.",
-  "associations-plantes.e1": "Les associations de plantes s’affichent avec JavaScript. Activez-le, ou consultez les guides depuis l’accueil."
+  "associations-plantes.e1": "Les associations de plantes s’affichent avec JavaScript. Activez-le, ou consultez les guides depuis l’accueil.",
+  "nature-go.1": "Nature Go — Jardin de demain",
+  "nature-go.2": "Nature Go : ce que la nature offre en abondance cette semaine, comment le transformer et le stocker. Prototype.",
+  "nature-go.3": "← Jardin de demain",
+  "nature-go.4": "Prototype · Nature Go",
+  "nature-go.5": "Prélever l'abondance, <em>la stocker.</em>",
+  "nature-go.6": "Pas besoin de courir après la nourriture chaque jour : chaque semaine, ce qui abonde dehors, ce qu'on en fait et comment le garder.",
+  "nature-go.7": "À récolter maintenant",
+  "nature-go.8": "Mes badges",
+  "nature-go.9": "Ne cueillez que ce que vous identifiez avec certitude. Les photos restent sur votre appareil ; la vérification automatique viendra plus tard."
 }

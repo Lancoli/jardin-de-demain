@@ -1,0 +1,23 @@
+/* Tile engine: the jardins-vivants watercolour, reusable on any card.
+   Markup: <article class="tile watercolor [paper]"><span class="wash" aria-hidden="true"></span>…content…</article>
+   The filters (#aquarelle, #aquarelle-papier) are injected by js/aquarelle.js. Content stays sharp; only .wash is filtered. */
+.tile { position: relative; padding: 24px; border-radius: var(--radius-2xl); }
+.tile > * { position: relative; z-index: 1; }
+.fx-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.watercolor { overflow: visible; background: none; box-shadow: none; color: var(--cream-50); }
+.watercolor > .wash {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: var(--radius-2xl);
+  background: image-set(url("../assets/textures/paper-grain.png.webp") 2x), var(--green-500);
+  background-blend-mode: soft-light;
+  filter: url(#aquarelle);
+}
+.watercolor.paper { color: var(--green-800); }
+.watercolor.paper > .wash {
+  background: image-set(url("../assets/textures/paper-grain.png.webp") 2x), var(--cream-100);
+  background-blend-mode: soft-light;
+  filter: url(#aquarelle-papier) drop-shadow(0 8px 16px color-mix(in oklch, var(--green-800) 8%, transparent));
+}

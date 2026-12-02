@@ -49,6 +49,10 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>/JardinDeDemain/nature-go.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>/JardinDeDemain/recuperation-eau.html</loc>
     <priority>0.6</priority>
   </url>
