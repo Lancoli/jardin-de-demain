@@ -58,15 +58,35 @@ const TABS=[["stock","Mon stock","i-box"],["preparer","Préparer","i-pot"],["jou
 const C_REST=[.36,.47,.6],C_OK=[.24,.86,.59],C_OVER=[1,.71,.28];
 
 /* =========================================================
+   Langue : le français est dans le code (repli sans dictionnaire), l'anglais vient de i18n/en.json
+   (clés calculateur.t.*, .f.*, .r.*, .g.*, .p.*). L(clé, français, variables).
+   ========================================================= */
+const isEn=()=>!!window.i18n&&window.i18n.lang!=="fr";
+const L=(key,fr,v)=>isEn()?window.i18n.t(key,v):(v?fr.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m):fr);
+const tt=(k,fr,v)=>L("calculateur.t."+k,fr,v);
+// names carried by the data objects are read through a getter: the data stay French, the display follows the language
+const tr=(o,prop,key)=>{const fr=o[prop];Object.defineProperty(o,prop,{get:()=>L(key,fr)})};
+for(const [id,x] of Object.entries(foods)){tr(x,"name","calculateur.f."+id);if(x.raw){x.rawName=x.raw[1];tr(x,"rawName","calculateur.raw."+id)}}
+for(const [id,r] of Object.entries(recipes)){
+  tr(r,"name","calculateur.r."+id);tr(r,"cat","calculateur.rc."+id);
+  const fr=r.steps;Object.defineProperty(r,"steps",{get:()=>fr.map((t,i)=>L(`calculateur.rs.${id}.${i}`,t))});
+}
+for(const [id,p] of Object.entries(PROFILES)){tr(p,"label","calculateur.p."+id);tr(p,"hint","calculateur.ph."+id)}
+for(const g of GAUGES){tr(g,"name","calculateur.g."+g.id);tr(g,"organ","calculateur.go."+g.id)}
+const TAB_FR={stock:"Mon stock",preparer:"Préparer",journal:"Journal"};
+const gname=id=>GAUGES.find(g=>g.id===id).name;
+
+/* =========================================================
    Outils
    ========================================================= */
 const $=id=>document.getElementById(id);
 const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#${n}"/></svg>`;
-const fmt=(n,d=0)=>n.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmt=(n,d=0)=>n.toLocaleString(isEn()?"en-GB":"fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
 const eur=n=>fmt(n,2)+" €";
 const qty=(n,u)=>n>=1000?fmt(n/1000,n%1000?2:0)+(u==="ml"?" L":" kg"):fmt(n)+" "+u;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const plural=(n,w)=>`${n} ${w}${n>1?"s":""}`;
+const WORDS={portion:["portion","portions"],ingredient:["ingrédient","ingrédients"]};
+const plural=(n,w)=>`${n} ${tt(w+(n>1?"_other":"_one"),WORDS[w][n>1?1:0])}`;
 const zero=()=>({kcal:0,p:0,f:0,c:0,fib:0,w:0});
 const needs=()=>{const k=PROFILES[S.profile].k,o={};for(const n of NUTS)o[n]=NEEDS[n]*k;return o};
 function nutrOf(id,q){const x=foods[id],o={};for(const n of NUTS)o[n]=q/100*x[n];return o}
@@ -80,10 +100,10 @@ function recipeTotals(r){
   return {total:t,per,cost};
 }
 function statusOf(id,cov){
-  if(cov>TOO_MUCH&&EXCESS.has(id))return {key:"over",label:"Trop",rgb:C_OVER};
-  if(cov>=GOAL)return {key:"ok",label:"Atteint",rgb:C_OK};
+  if(cov>TOO_MUCH&&EXCESS.has(id))return {key:"over",label:tt("st_over","Trop"),rgb:C_OVER};
+  if(cov>=GOAL)return {key:"ok",label:tt("st_ok","Atteint"),rgb:C_OK};
   const t=cov/GOAL*.7;
-  return {key:cov<.4?"verylow":"low",label:"En cours",rgb:C_REST.map((c,i)=>c+(C_OK[i]-c)*t)};
+  return {key:cov<.4?"verylow":"low",label:tt("st_prog","En cours"),rgb:C_REST.map((c,i)=>c+(C_OK[i]-c)*t)};
 }
 const css=rgb=>`rgb(${rgb.map(x=>Math.round(x*255)).join()})`;
 
@@ -96,27 +116,29 @@ function newGame(profile){
   S={day:1,money:12,health:80,time:DAY_TIME,energy:DAY_ENERGY,profile,over:null,
      stock:{FARINE_T55:1000,EAU:10000,SEL:500,LENTILLES:500,LEVURE:42,POMMES:600},
      plates:[{r:"PAIN",n:3,exp:3}],intake:zero(),log:[]};
-  say("Suivi nutritionnel démarré. Gérez votre alimentation pour couvrir vos besoins et prévenir les carences.");
+  say("start","Suivi nutritionnel démarré. Gérez votre alimentation pour couvrir vos besoins et prévenir les carences.");
 }
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(s&&s.stock&&PROFILES[s.profile])return s}catch(e){}return null}
-function say(msg){S.log.unshift({d:S.day,m:msg});if(S.log.length>80)S.log.pop();$("status").textContent=msg}
+// log entry = key + French + variables, rendered by logText() in the current language (an old save keeps its text in m)
+const logText=l=>l.k?tt(l.k,l.fr,l.v):l.m;
+function say(k,fr,v){S.log.unshift({d:S.day,k,fr,v});if(S.log.length>80)S.log.pop();$("status").textContent=logText(S.log[0])}
 const have=id=>S.stock[id]||0;
 const platesOf=rid=>S.plates.filter(p=>p.r===rid).reduce((a,p)=>a+p.n,0);
 const missing=(r,n)=>r.inputs.filter(([id,q])=>have(id)<q*n-1e-6);
 
 function whyNotCook(r,n){
   const why=[],m=missing(r,n);
-  if(m.length)why.push(`Il manque ${plural(m.length,"ingrédient")}`);
-  if(r.time*n>S.time)why.push(`Pas assez de temps aujourd'hui (${fmt(r.time*n)} min nécessaires)`);
-  if(r.energy*n>S.energy+1e-6)why.push(`Pas assez d'énergie aujourd'hui (${fmt(r.energy*n,2)} kWh nécessaires)`);
-  if(S.over)why.push("La partie est terminée");
+  if(m.length)why.push(tt("why_missing","Il manque {what}",{what:plural(m.length,"ingredient")}));
+  if(r.time*n>S.time)why.push(tt("why_time","Pas assez de temps aujourd'hui ({n} min nécessaires)",{n:fmt(r.time*n)}));
+  if(r.energy*n>S.energy+1e-6)why.push(tt("why_energy","Pas assez d'énergie aujourd'hui ({n} kWh nécessaires)",{n:fmt(r.energy*n,2)}));
+  if(S.over)why.push(tt("why_over","La partie est terminée"));
   return why;
 }
 function buy(id){
   const x=foods[id];if(S.over||S.money<x.price-1e-9)return;
   S.money-=x.price;S.stock[id]=have(id)+x.unitWeight;
-  say(`Ajouté au stock : ${x.name}, ${qty(x.unitWeight,x.unit)} (${eur(x.price)}).`);
+  say("buy","Ajouté au stock : {name}, {q} ({p}).",{name:x.name,q:qty(x.unitWeight,x.unit),p:eur(x.price)});
 }
 function cook(rid,n){
   const r=recipes[rid];if(whyNotCook(r,n).length)return;
@@ -124,18 +146,18 @@ function cook(rid,n){
   S.time-=r.time*n;S.energy-=r.energy*n;
   const portions=Math.max(1,Math.round(r.portions*n));
   S.plates.push({r:rid,n:portions,exp:S.day+r.storage});
-  say(`${r.name} : ${plural(portions,"portion")} prête${portions>1?"s":""}, à manger sous ${r.storage} j.`);
+  say(portions>1?"cook_other":"cook_one",portions>1?"{name} : {p} prêtes, à manger sous {d} j.":"{name} : {p} prête, à manger sous {d} j.",{name:r.name,p:plural(portions,"portion"),d:r.storage});
 }
 function eatPlate(rid){
   const b=S.plates.filter(p=>p.r===rid).sort((a,b)=>a.exp-b.exp)[0];if(!b||S.over)return;
   b.n--;S.plates=S.plates.filter(p=>p.n>0);
   const per=recipeTotals(recipes[rid]).per;add(S.intake,per);
-  say(`Mangé : une portion de ${recipes[rid].name.toLowerCase()} (+${fmt(per.kcal)} kcal).`);
+  say("ate","Mangé : une portion de {name} (+{kcal} kcal).",{name:recipes[rid].name.toLowerCase(),kcal:fmt(per.kcal)});
 }
 function eatRaw(id){
   const x=foods[id],q=x.raw[0];if(S.over||have(id)<q)return;
   S.stock[id]-=q;add(S.intake,nutrOf(id,q));
-  say(`${x.name} : ${qty(q,x.unit)} consommés.`);
+  say("eat_raw","{name} : {q} consommés.",{name:x.name,q:qty(q,x.unit)});
 }
 function endDay(){
   if(S.over)return;
@@ -143,7 +165,7 @@ function endDay(){
   for(const g of GAUGES){
     const cov=S.intake[g.id]/N[g.id],st=statusOf(g.id,cov);
     const d=st.key==="ok"?1.5:st.key==="verylow"?(g.id==="w"?-5:-3):-1;
-    const label={ok:"Atteint",over:"Trop",low:"Insuffisant",verylow:"Très insuffisant"}[st.key];
+    const label={ok:tt("st_ok","Atteint"),over:tt("st_over","Trop"),low:tt("st_low","Insuffisant"),verylow:tt("st_verylow","Très insuffisant")}[st.key];
     delta+=d;rows.push({g,cov,st,d,label});
   }
   // Health alert: detect critical deficiencies
@@ -155,9 +177,9 @@ function endDay(){
   const finished=S.day>=DAYS;
   if(S.health<=0)S.over="lose";else if(finished)S.over="win";
   if(!S.over){S.day=next;S.money+=INCOME;S.time=DAY_TIME;S.energy=DAY_ENERGY;S.intake=zero()}
-  say(S.over==="lose"?"Le corps n'a pas tenu. Partie terminée."
-     :S.over==="win"?`Objectif atteint : ${DAYS} jours tenus, santé ${fmt(S.health)} / 100.`
-     :`Jour ${S.day}. ${eur(INCOME)} de budget en plus : regardez votre stock.`);
+  if(S.over==="lose")say("lose","Le corps n'a pas tenu. Partie terminée.");
+  else if(S.over==="win")say("win","Objectif atteint : {days} jours tenus, santé {h} / 100.",{days:DAYS,h:fmt(S.health)});
+  else say("nextday","Jour {d}. {b} de budget en plus : regardez votre stock.",{d:S.day,b:eur(INCOME)});
   UI.tab="stock";
   showNight(rows,delta,before,lost,healthAlert,critical);
 }
@@ -167,7 +189,7 @@ function endDay(){
    ========================================================= */
 function renderHUD(){
   const chip=(i,l,v)=>`<li class="chip">${ic(i)}<span class="sr-only">${l} : </span><b>${v}</b></li>`;
-  $("hud").innerHTML=chip("i-cal","Jour",`Jour ${Math.min(S.day,DAYS)} / ${DAYS}`)+chip("i-coin","Budget",eur(S.money));
+  $("hud").innerHTML=chip("i-cal",tt("day","Jour"),tt("day_n","Jour {n} / {d}",{n:Math.min(S.day,DAYS),d:DAYS}))+chip("i-coin",tt("budget","Budget"),eur(S.money));
 }
 function renderGauges(){
   const N=needs(),html={l:"",r:""},aria=[];let done=0;
@@ -177,28 +199,28 @@ function renderGauges(){
     target[g.part]=st.rgb;
     aria.push(`${g.name} ${pct} %`);
     html[g.side]+=`<div class="gauge" data-g="${g.id}" style="--gc:${css(st.rgb)}" role="meter" aria-label="${g.name} (${g.organ})"
-      aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(pct,100)}" aria-valuetext="${pct} % du besoin du jour, ${st.label}">
+      aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(pct,100)}" aria-valuetext="${tt("gauge_text","{pct} % du besoin du jour, {st}",{pct,st:st.label})}">
       <div class="gh">${ic(g.icon)}${g.name}</div>
       <span class="bar"><i style="width:${clamp(cov,0,1)*100}%"></i></span>
-      <div class="gv"><b>${pct} %</b><span ${ok?'class="good"':st.key==="over"?'class="warn"':""}>${ok?"Atteint ✓":st.key==="over"?"Trop":"/ "+fmt(N[g.id])+" "+g.unit}</span></div></div>`;
+      <div class="gv"><b>${pct} %</b><span ${ok?'class="good"':st.key==="over"?'class="warn"':""}>${ok?tt("st_ok","Atteint")+" ✓":st.key==="over"?tt("st_over","Trop"):"/ "+fmt(N[g.id])+" "+g.unit}</span></div></div>`;
   }
   $("gl").innerHTML=html.l;$("gr").innerHTML=html.r;
-  $("stageTitle").textContent=done?`Aujourd'hui · ${done} / 6 atteints`:"Aujourd'hui";
-  $("body3d").setAttribute("aria-label","Modèle 3D du corps : chaque zone verdit quand son besoin est couvert. "+aria.join(" ; ")+".");
+  $("stageTitle").textContent=done?tt("today_n","Aujourd'hui · {n} / 6 atteints",{n:done}):tt("today","Aujourd'hui");
+  $("body3d").setAttribute("aria-label",tt("body_aria","Modèle 3D du corps : chaque zone verdit quand son besoin est couvert.")+" "+aria.join(" ; ")+".");
   $("health").style.setProperty("--gc",S.health<40?"var(--low)":"var(--ok)");
-  $("health").innerHTML=`${ic("i-heart")}<span class="bar" role="meter" aria-label="Santé" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(S.health)}">
-    <i style="width:${S.health}%"></i></span><span>Santé <b>${fmt(S.health)}</b></span>`;
+  $("health").innerHTML=`${ic("i-heart")}<span class="bar" role="meter" aria-label="${tt("health","Santé")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(S.health)}">
+    <i style="width:${S.health}%"></i></span><span>${tt("health","Santé")} <b>${fmt(S.health)}</b></span>`;
   measureSlots();
 }
 function renderTabs(){
   $("tabs").innerHTML=TABS.map(([id,l,i])=>`<button role="tab" id="tab-${id}" aria-controls="panel" aria-selected="${UI.tab===id}"
-    tabindex="${UI.tab===id?0:-1}" data-action="tab" data-id="${id}">${ic(i)}${l}</button>`).join("")
-    +`<button class="btn end" data-action="endday" ${S.over?"disabled":""}>${ic("i-moon")}Finir la journée</button>`;
+    tabindex="${UI.tab===id?0:-1}" data-action="tab" data-id="${id}">${ic(i)}${tt("tab_"+id,TAB_FR[id])}</button>`).join("")
+    +`<button class="btn end" data-action="endday" ${S.over?"disabled":""}>${ic("i-moon")}${tt("endday","Finir la journée")}</button>`;
   $("panel").setAttribute("aria-labelledby","tab-"+UI.tab);
 }
 const fold=(key,title,body)=>`<details data-d="${key}" ${UI.open.has(key)?"open":""}><summary>${title}</summary><div class="in">${body}</div></details>`;
 const addBtn=(id,cls="")=>{const x=foods[id];return `<button class="btn small ${cls}" data-action="buy" data-id="${id}" ${S.over||S.money<x.price-1e-9?"disabled":""}
-  aria-label="Ajouter ${qty(x.unitWeight,x.unit)} de ${x.name} pour ${eur(x.price)}">${ic("i-plus")}${qty(x.unitWeight,x.unit)} · ${eur(x.price)}</button>`};
+  aria-label="${tt("add_aria","Ajouter {q} de {name} pour {p}",{q:qty(x.unitWeight,x.unit),name:x.name,p:eur(x.price)})}">${ic("i-plus")}${qty(x.unitWeight,x.unit)} · ${eur(x.price)}</button>`};
 
 function panelStock(){
   const N=needs();
@@ -206,28 +228,28 @@ function panelStock(){
   const byR={};for(const p of S.plates){(byR[p.r]??={n:0,exp:1e9}).n+=p.n;byR[p.r].exp=Math.min(byR[p.r].exp,p.exp)}
   const ready=Object.entries(byR).map(([rid,b])=>{const r=recipes[rid],left=b.exp-S.day;
     return `<li class="row"><span class="emo" aria-hidden="true">${r.emo}</span><span>${r.name}
-      <small>${plural(b.n,"portion")} · ${left<=1?'<span class="warn">à finir aujourd\'hui</span>':"encore "+left+" j"}</small></span>
-      <button class="btn small primary" data-action="eat" data-id="${rid}" ${S.over?"disabled":""}>${ic("i-fork")}Manger</button></li>`})
+      <small>${plural(b.n,"portion")} · ${left<=1?`<span class="warn">${tt("finish_today","à finir aujourd'hui")}</span>`:tt("left_days","encore {n} j",{n:left})}</small></span>
+      <button class="btn small primary" data-action="eat" data-id="${rid}" ${S.over?"disabled":""}>${ic("i-fork")}${tt("eat","Manger")}</button></li>`})
    .concat(Object.entries(foods).filter(([id,x])=>x.raw&&have(id)>=x.raw[0]).map(([id,x])=>
     `<li class="row"><span class="emo" aria-hidden="true">${x.emo}</span><span>${x.name}<small>${qty(have(id),x.unit)}</small></span>
-      <button class="btn small" data-action="raw" data-id="${id}" ${S.over?"disabled":""} aria-label="${x.raw[1]} : ${x.name}, ${qty(x.raw[0],x.unit)}">${ic(x.unit==="ml"?"i-drop":"i-fork")}${x.raw[1]}</button></li>`));
+      <button class="btn small" data-action="raw" data-id="${id}" ${S.over?"disabled":""} aria-label="${x.rawName} : ${x.name}, ${qty(x.raw[0],x.unit)}">${ic(x.unit==="ml"?"i-drop":"i-fork")}${x.rawName}</button></li>`));
   // 2. the ingredients, with quick add
   const ing=id=>{const x=foods[id];return `<li class="row"><span class="emo" aria-hidden="true">${x.emo}</span><span>${x.name}${have(id)?`<small class="num">${qty(have(id),x.unit)}</small>`:""}</span>${addBtn(id)}</li>`};
   const ids=Object.keys(foods),inStock=ids.filter(id=>have(id)>0),others=ids.filter(id=>have(id)<=0);
   const tot=zero();
   for(const id in S.stock)add(tot,nutrOf(id,have(id)));
   for(const p of S.plates)add(tot,recipeTotals(recipes[p.r]).per,p.n);
-  return `<h3 class="h3">Prêt à manger</h3>
-    ${ready.length?`<ul class="rows">${ready.join("")}</ul>`:'<p class="hint">Rien de prêt pour l\'instant.</p>'}
-    <button class="btn primary cta" data-action="tab" data-id="preparer">${ic("i-pot")}Préparer quelque chose</button>
-    <h3 class="h3">Mes ingrédients</h3>
-    <p class="hint">Vous avez récupéré quelque chose ? Ajoutez-le d'un geste.</p>
+  return `<h3 class="h3">${tt("ready","Prêt à manger")}</h3>
+    ${ready.length?`<ul class="rows">${ready.join("")}</ul>`:`<p class="hint">${tt("nothing_ready","Rien de prêt pour l'instant.")}</p>`}
+    <button class="btn primary cta" data-action="tab" data-id="preparer">${ic("i-pot")}${tt("prepare_cta","Préparer quelque chose")}</button>
+    <h3 class="h3">${tt("my_ings","Mes ingrédients")}</h3>
+    <p class="hint">${tt("my_ings_hint","Vous avez récupéré quelque chose ? Ajoutez-le d'un geste.")}</p>
     <ul class="rows">${inStock.map(ing).join("")}</ul>
-    ${others.length?fold("add",`Ajouter un autre aliment (${others.length})`,`<ul class="rows">${others.map(ing).join("")}</ul>`):""}
-    ${fold("auto","Combien de temps tiennent mes réserves ?",`<dl class="specs">
-      <div><dt>Calories</dt><dd>${fmt(tot.kcal/N.kcal,1)} j</dd></div>
-      <div><dt>Protéines</dt><dd>${fmt(tot.p/N.p,1)} j</dd></div>
-      <div><dt>Eau</dt><dd>${fmt(tot.w/N.w,1)} j</dd></div></dl>`)}`;
+    ${others.length?fold("add",tt("add_other","Ajouter un autre aliment ({n})",{n:others.length}),`<ul class="rows">${others.map(ing).join("")}</ul>`):""}
+    ${fold("auto",tt("autonomy","Combien de temps tiennent mes réserves ?"),`<dl class="specs">
+      <div><dt>${tt("calories","Calories")}</dt><dd>${tt("days","{n} j",{n:fmt(tot.kcal/N.kcal,1)})}</dd></div>
+      <div><dt>${gname("p")}</dt><dd>${tt("days","{n} j",{n:fmt(tot.p/N.p,1)})}</dd></div>
+      <div><dt>${tt("water","Eau")}</dt><dd>${tt("days","{n} j",{n:fmt(tot.w/N.w,1)})}</dd></div></dl>`)}`;
 }
 function recipeCard(rid){
   const r=recipes[rid],n=UI.n,T=recipeTotals(r),N=needs(),why=whyNotCook(r,n),per=T.per;
@@ -236,40 +258,40 @@ function recipeCard(rid){
   const spec=(l,v)=>`<div><dt>${l}</dt><dd>${v}</dd></div>`;
   return `<div class="recipe-card" id="recipe-card-${rid}">
   <p class="facts"><span>${ic("i-fork")}${plural(Math.max(1,Math.round(r.portions*n)),"portion")}</span><span>${ic("i-clock")}${fmt(r.time*n)} min</span>
-    <span>${ic("i-coin")}${eur(T.cost/r.portions)} la portion</span>${goodFor.length?`<span class="for">Riche en ${goodFor.join(", ")}</span>`:""}</p>
-  <ul class="ings" aria-label="Ingrédients">${r.inputs.map(([id,q])=>{const x=foods[id],ok=have(id)>=q*n-1e-6;
+    <span>${ic("i-coin")}${tt("per_portion","{p} la portion",{p:eur(T.cost/r.portions)})}</span>${goodFor.length?`<span class="for">${tt("rich_in","Riche en {list}",{list:goodFor.join(", ")})}</span>`:""}</p>
+  <ul class="ings" aria-label="${tt("ingredients","Ingrédients")}">${r.inputs.map(([id,q])=>{const x=foods[id],ok=have(id)>=q*n-1e-6;
     return `<li><span aria-hidden="true">${x.emo}</span><span>${x.name} <span class="num muted">${qty(q*n,x.unit)}</span></span>
-      ${ok?'<span class="good" aria-label="en stock">✓</span>':addBtn(id)}</li>`}).join("")}</ul>
-  <div class="cook"><button class="btn primary" data-action="cook" data-id="${rid}" ${why.length?"disabled":""} aria-describedby="why">${ic("i-pot")}Cuisiner</button>
-    <label for="prod" class="muted">Quantité ×</label>
+      ${ok?'<span class="good" aria-label="${tt("in_stock","en stock")}">✓</span>':addBtn(id)}</li>`}).join("")}</ul>
+  <div class="cook"><button class="btn primary" data-action="cook" data-id="${rid}" ${why.length?"disabled":""} aria-describedby="why">${ic("i-pot")}${tt("cook","Cuisiner")}</button>
+    <label for="prod" class="muted">${tt("quantity","Quantité ×")}</label>
     <input id="prod" type="number" min="0.5" max="5" step="0.5" value="${n}">
-    ${platesOf(rid)?`<button class="btn" data-action="eat" data-id="${rid}">${ic("i-fork")}Manger (${platesOf(rid)})</button>`:""}</div>
+    ${platesOf(rid)?`<button class="btn" data-action="eat" data-id="${rid}">${ic("i-fork")}${tt("eat_n","Manger ({n})",{n:platesOf(rid)})}</button>`:""}</div>
   <p class="why warn" id="why">${why.join(" · ")}</p>
-  ${fold("steps","Préparation",`<ol class="steps">${r.steps.map(s=>`<li>${s}</li>`).join("")}</ol>`)}
-  ${fold("nut","Ce qu'une portion apporte",`<div class="nut">
+  ${fold("steps",tt("steps","Préparation"),`<ol class="steps">${r.steps.map(s=>`<li>${s}</li>`).join("")}</ol>`)}
+  ${fold("nut",tt("nut","Ce qu'une portion apporte"),`<div class="nut">
     ${GAUGES.map(g=>{const c=per[g.id]/N[g.id];return `${ic(g.icon)}<span>${g.name} <span class="num muted">${fmt(per[g.id],g.id==="kcal"||g.id==="w"?0:1)} ${g.unit}</span>
       <span class="bar" aria-hidden="true"><i style="width:${clamp(c,0,1)*100}%"></i></span></span><b class="num">${fmt(c*100)} %</b>`}).join("")}</div>
-    <div class="macro" role="img" aria-label="Répartition des calories : protéines ${fmt(kp/ks*100)} %, lipides ${fmt(kf/ks*100)} %, glucides ${fmt(kc/ks*100)} %">
+    <div class="macro" role="img" aria-label="${tt("macro_aria","Répartition des calories : protéines {p} %, lipides {f} %, glucides {c} %",{p:fmt(kp/ks*100),f:fmt(kf/ks*100),c:fmt(kc/ks*100)})}">
       <i class="m-p" style="width:${kp/ks*100}%"></i><i class="m-f" style="width:${kf/ks*100}%"></i><i class="m-c" style="width:${kc/ks*100}%"></i></div>
-    <div class="legend"><span><i class="m-p"></i>Protéines ${fmt(kp/ks*100)} %</span><span><i class="m-f"></i>Lipides ${fmt(kf/ks*100)} %</span><span><i class="m-c"></i>Glucides ${fmt(kc/ks*100)} %</span></div>`)}
-  ${fold("tech","Fiche technique",`<dl class="specs">
-    ${spec("Catégorie",r.cat)}${spec("Rendement",qty(r.yield*n,"g"))}${spec("Poids d'une portion",fmt(r.yield/r.portions)+" g")}
-    ${spec("Énergie de cuisson",fmt(r.energy*n,2)+" kWh")}${spec("Conservation",r.storage+" j")}${spec("Coût matière",eur(T.cost*n))}</dl>
+    <div class="legend"><span><i class="m-p"></i>${gname("p")} ${fmt(kp/ks*100)} %</span><span><i class="m-f"></i>${gname("f")} ${fmt(kf/ks*100)} %</span><span><i class="m-c"></i>${gname("c")} ${fmt(kc/ks*100)} %</span></div>`)}
+  ${fold("tech",tt("tech","Fiche technique"),`<dl class="specs">
+    ${spec(tt("category","Catégorie"),r.cat)}${spec(tt("yield","Rendement"),qty(r.yield*n,"g"))}${spec(tt("portion_weight","Poids d'une portion"),fmt(r.yield/r.portions)+" g")}
+    ${spec(tt("cook_energy","Énergie de cuisson"),fmt(r.energy*n,2)+" kWh")}${spec(tt("storage","Conservation"),tt("days","{n} j",{n:r.storage}))}${spec(tt("cost","Coût matière"),eur(T.cost*n))}</dl>
     <div class="tree">${r.inputs.map(([id,q])=>`<span class="node">${foods[id].name} <span class="num muted">${qty(q*n,foods[id].unit)}</span></span>`).join('<span aria-hidden="true">+</span>')}
-    <span aria-hidden="true">→</span><span class="sr-only">donne</span><span class="node out"><b>${r.name}</b> <span class="num muted">${qty(r.yield*n,"g")}</span></span></div>`)}
+    <span aria-hidden="true">→</span><span class="sr-only">${tt("gives","donne")}</span><span class="node out"><b>${r.name}</b> <span class="num muted">${qty(r.yield*n,"g")}</span></span></div>`)}
   </div>`;
 }
 function panelPrepare(){
   const list=Object.entries(recipes).map(([id,r])=>({id,r,why:whyNotCook(r,1)})).sort((a,b)=>a.why.length-b.why.length);
-  return `<p class="facts"><span>Il vous reste aujourd'hui</span><span>${ic("i-clock")}${fmt(S.time)} min</span><span>${ic("i-bolt")}${fmt(S.energy,2)} kWh</span></p>
+  return `<p class="facts"><span>${tt("remaining","Il vous reste aujourd'hui")}</span><span>${ic("i-clock")}${fmt(S.time)} min</span><span>${ic("i-bolt")}${fmt(S.energy,2)} kWh</span></p>
     <ul class="rows">${list.map(({id,r,why})=>{const open=UI.recipe===id;
       return `<li><button class="row" data-action="recipe" data-id="${id}" aria-expanded="${open}" ${open?`aria-controls="recipe-card-${id}"`:""}>
         <span class="emo" aria-hidden="true">${r.emo}</span><span>${r.name}<small>${fmt(r.time)} min · ${plural(r.portions,"portion")}</small></span>
-        <span class="tag ${why.length?"":"ok"}">${why.length?why[0].replace(/ aujourd'hui.*/,""):"Faisable"}</span></button>
+        <span class="tag ${why.length?"":"ok"}">${why.length?why[0].replace(/ (aujourd'hui|today).*/,""):tt("feasible","Faisable")}</span></button>
         ${open?recipeCard(id):""}</li>`}).join("")}</ul>`;
 }
 function panelLog(){
-  return `<h3 class="h3">Journal</h3><ul class="log">${S.log.map(l=>`<li><b>J${l.d}</b>${l.m}</li>`).join("")}</ul>`;
+  return `<h3 class="h3">${tt("tab_journal","Journal")}</h3><ul class="log">${S.log.map(l=>`<li><b>${tt("log_day","J{d}",{d:l.d})}</b>${logText(l)}</li>`).join("")}</ul>`;
 }
 function render(){
   renderHUD();renderGauges();renderTabs();
@@ -279,41 +301,43 @@ function render(){
 
 /* ---------- dialogs ---------- */
 const dlg=$("dlg");
+let redo=null;   // how to draw the open dialog again when the language changes
 function openDlg(html){dlg.innerHTML=html;if(!dlg.open)dlg.showModal()}
 function showNight(rows,delta,before,lost,healthAlert,critical){
+  redo=()=>showNight(rows,delta,before,lost,healthAlert,critical);
   const done=rows.filter(x=>x.st.key==="ok").length;
-  const end=S.over==="lose"?`<p class="warn"><b>La santé est tombée à zéro : consultez un médecin.</b></p>`
-    :S.over==="win"?`<p class="good"><b>Bravo ! ${DAYS} jours tenus, santé finale ${fmt(S.health)} / 100.</b></p>`:"";
-  const alertHtml=healthAlert&&!S.over?`<p class="warn"><b>⚠️ Alerte santé :</b> ${critical.length>=3?`Vous présentez ${critical.length} carences critiques (${critical.map(x=>x.g.name.toLowerCase()).join(", ")}). `:"Votre santé est faible. "}Il est recommandé de consulter un professionnel de santé pour évaluer vos besoins nutritionnels.</p>`:"";
-  openDlg(`<h2 id="dlgTitle">${ic("i-moon")}Bilan de la journée</h2>${end}${alertHtml}
-    <p><b>${done} besoin${done>1?"s":""} sur 6 couvert${done>1?"s":""}.</b> Santé : <b class="num">${fmt(before)} → ${fmt(S.health)}</b></p>
-    ${lost.length?`<p class="warn">Trop vieux, jeté : ${lost.map(p=>`${p.n} × ${recipes[p.r].name.toLowerCase()}`).join(", ")}.</p>`:""}
-    <details><summary>Voir le détail</summary><div class="in tablewrap"><table>
-    <thead><tr><th scope="col">Besoin</th><th scope="col" class="r">Couvert</th><th scope="col">Résultat</th><th scope="col" class="r">Santé</th></tr></thead><tbody>
+  const end=S.over==="lose"?`<p class="warn"><b>${tt("end_lose","La santé est tombée à zéro : consultez un médecin.")}</b></p>`
+    :S.over==="win"?`<p class="good"><b>${tt("end_win","Bravo ! {days} jours tenus, santé finale {h} / 100.",{days:DAYS,h:fmt(S.health)})}</b></p>`:"";
+  const alertHtml=healthAlert&&!S.over?`<p class="warn"><b>⚠️ ${tt("alert","Alerte santé :")}</b> ${critical.length>=3?tt("alert_crit","Vous présentez {n} carences critiques ({list}).",{n:critical.length,list:critical.map(x=>x.g.name.toLowerCase()).join(", ")}):tt("alert_low","Votre santé est faible.")} ${tt("alert_advice","Il est recommandé de consulter un professionnel de santé pour évaluer vos besoins nutritionnels.")}</p>`:"";
+  openDlg(`<h2 id="dlgTitle">${ic("i-moon")}${tt("night_title","Bilan de la journée")}</h2>${end}${alertHtml}
+    <p><b>${tt(done>1?"covered_other":"covered_one",done>1?"{n} besoins sur 6 couverts.":"{n} besoin sur 6 couvert.",{n:done})}</b> ${tt("health_is","Santé :")} <b class="num">${fmt(before)} → ${fmt(S.health)}</b></p>
+    ${lost.length?`<p class="warn">${tt("thrown","Trop vieux, jeté : {list}.",{list:lost.map(p=>`${p.n} × ${recipes[p.r].name.toLowerCase()}`).join(", ")})}</p>`:""}
+    <details><summary>${tt("see_detail","Voir le détail")}</summary><div class="in tablewrap"><table>
+    <thead><tr><th scope="col">${tt("col_need","Besoin")}</th><th scope="col" class="r">${tt("col_covered","Couvert")}</th><th scope="col">${tt("col_result","Résultat")}</th><th scope="col" class="r">${tt("health","Santé")}</th></tr></thead><tbody>
     ${rows.map(x=>`<tr><th scope="row">${x.g.name}</th><td class="r num">${fmt(x.cov*100)} %</td><td class="${x.st.key==="ok"?"good":"warn"}">${x.label}</td><td class="r num">${x.d>0?"+":""}${fmt(x.d,1)}</td></tr>`).join("")}
     </tbody></table></div></details>
-    <div class="acts">${S.over?`<button class="btn primary" data-action="newgame" autofocus>Recommencer</button>`
-      :`<button class="btn primary" data-action="close" autofocus>Commencer le jour ${S.day}</button>`}</div>`);
+    <div class="acts">${S.over?`<button class="btn primary" data-action="newgame" autofocus>${tt("restart","Recommencer")}</button>`
+      :`<button class="btn primary" data-action="close" autofocus>${tt("start_day","Commencer le jour {d}",{d:S.day})}</button>`}</div>`);
 }
-function showNew(){
-  openDlg(`<h2 id="dlgTitle">Démarrer un suivi</h2><p>Choisissez votre profil d'activité : il détermine vos besoins nutritionnels quotidiens.</p>
+function showNew(){redo=showNew;
+  openDlg(`<h2 id="dlgTitle">${tt("new_title","Démarrer un suivi")}</h2><p>${tt("new_text","Choisissez votre profil d'activité : il détermine vos besoins nutritionnels quotidiens.")}</p>
     <div class="choices">${Object.entries(PROFILES).map(([id,p])=>`<button class="btn" data-action="start" data-id="${id}"><b>${p.label}</b><span class="muted">${p.hint}</span></button>`).join("")}</div>
-    <div class="acts"><button class="btn ghost" data-action="close">Annuler</button></div>`);
+    <div class="acts"><button class="btn ghost" data-action="close">${tt("cancel","Annuler")}</button></div>`);
 }
-function showHelp(){
-  openDlg(`<h2 id="dlgTitle">Guide d'utilisation</h2>
-    <ul><li><b>Gérez votre stock</b> : mangez ce qui est prêt et ajoutez les aliments dont vous avez besoin.</li>
-    <li><b>Préparez des plats</b> équilibrés pour couvrir vos besoins nutritionnels.</li>
-    <li>Le modèle 3D <b>verdit</b> à mesure que vos six besoins nutritionnels sont couverts. Un besoin est atteint dès ${GOAL*100} %.</li>
-    <li><b>Suivez votre santé</b> sur ${DAYS} jours pour prévenir les carences.</li>
-    <li><b>Alerte santé</b> : Si vous présentez 3 carences critiques ou plus, l'outil vous recommandera de consulter un professionnel.</li></ul>
-    <details><summary>Détails techniques</summary><div class="in"><ul>
-    <li>Chaque jour : ${DAY_TIME} min de cuisine, ${DAY_ENERGY} kWh, et ${eur(INCOME)} de budget.</li>
-    <li>Chaque besoin atteint améliore votre santé de 1,5 point ; insuffisant ou en excès, −1 ; carences critiques (< 40 %), −3 (−5 pour l'eau).</li>
-    <li>Les plats préparés se conservent quelques jours selon leur recette.</li>
-    <li>Le modèle 3D se tourne à la souris ou avec les flèches gauche et droite.</li>
-    <li><b>Sources nutritionnelles</b> : consultez la fiche de chaque recette pour voir quels nutriments elle apporte en priorité.</li></ul></div></details>
-    <div class="acts"><button class="btn primary" data-action="close" autofocus>Commencer</button></div>`);
+function showHelp(){redo=showHelp;
+  openDlg(`<h2 id="dlgTitle">${tt("help_title","Guide d'utilisation")}</h2>
+    <ul><li>${tt("help_1","<b>Gérez votre stock</b> : mangez ce qui est prêt et ajoutez les aliments dont vous avez besoin.")}</li>
+    <li>${tt("help_2","<b>Préparez des plats</b> équilibrés pour couvrir vos besoins nutritionnels.")}</li>
+    <li>${tt("help_3","Le modèle 3D <b>verdit</b> à mesure que vos six besoins nutritionnels sont couverts. Un besoin est atteint dès {goal} %.",{goal:GOAL*100})}</li>
+    <li>${tt("help_4","<b>Suivez votre santé</b> sur {days} jours pour prévenir les carences.",{days:DAYS})}</li>
+    <li>${tt("help_5","<b>Alerte santé</b> : Si vous présentez 3 carences critiques ou plus, l'outil vous recommandera de consulter un professionnel.")}</li></ul>
+    <details><summary>${tt("help_tech","Détails techniques")}</summary><div class="in"><ul>
+    <li>${tt("help_t1","Chaque jour : {time} min de cuisine, {kwh} kWh, et {b} de budget.",{time:DAY_TIME,kwh:DAY_ENERGY,b:eur(INCOME)})}</li>
+    <li>${tt("help_t2","Chaque besoin atteint améliore votre santé de 1,5 point ; insuffisant ou en excès, −1 ; carences critiques (< 40 %), −3 (−5 pour l'eau).")}</li>
+    <li>${tt("help_t3","Les plats préparés se conservent quelques jours selon leur recette.")}</li>
+    <li>${tt("help_t4","Le modèle 3D se tourne à la souris ou avec les flèches gauche et droite.")}</li>
+    <li>${tt("help_t5","<b>Sources nutritionnelles</b> : consultez la fiche de chaque recette pour voir quels nutriments elle apporte en priorité.")}</li></ul></div></details>
+    <div class="acts"><button class="btn primary" data-action="close" autofocus>${tt("begin","Commencer")}</button></div>`);
 }
 
 /* ---------- events ---------- */
@@ -347,6 +371,7 @@ $("tabs").addEventListener("keydown",e=>{
   const i=TABS.findIndex(t=>t[0]===UI.tab),j=(i+(e.key==="ArrowRight"?1:-1)+TABS.length)%TABS.length;
   UI.tab=TABS[j][0];render();$("tab-"+UI.tab).focus();e.preventDefault();
 });
+dlg.addEventListener("close",()=>{redo=null});
 dlg.addEventListener("cancel",e=>{if(S.over)e.preventDefault()});
 
 /* =========================================================
@@ -521,11 +546,18 @@ function showSource(){
       ?(en?window.i18n.t("calculateur.src_off"):"Plantae hors ligne : le suivi utilise ses valeurs nutritionnelles locales.")
       :(en?window.i18n.t("calculateur.src_on",{n:last.plantes.length}):`Plantae connecté : ${last.plantes.length} plantes référencées. Rendement non renseigné : donnée non sourcée.`);
   };
-  window.PlantaeAPI.liste().then(r=>{last=r;say()});
+  Promise.all([window.PlantaeAPI.liste(),window.i18n?window.i18n.ready:0]).then(([r])=>{last=r;say()});
   document.addEventListener("i18n:change",say);
 }
-S=load();
-if(S){$("status").textContent=S.log[0]?.m||"Suivi repris.";render()}
-else{newGame("actif");render();showHelp()}
+const resumed=()=>S.log[0]?logText(S.log[0]):tt("resumed","Suivi repris.");
+// French is in the code and draws at once; English waits for its dictionary so no key shows
+function boot(){
+  S=load();
+  if(S){$("status").textContent=resumed();render()}
+  else{newGame("actif");render();showHelp()}
+}
+// language switch: the whole interface (and the open dialog) is drawn again
+const redraw=()=>{if(!S)return;$("status").textContent=resumed();render();if(dlg.open&&redo)redo()};
+if(window.i18n){window.i18n.ready.then(boot);document.addEventListener("i18n:change",redraw)}else boot();
 start3D();
 showSource();
