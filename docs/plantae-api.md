@@ -1,6 +1,6 @@
 # Plantae API (read only)
 
-Used by the food calculator (still to be moved in, see the ticket #2152 follow-up) through `js/plantae-api.js`.
+Used by the nutrition tracker (`calculateur-survie-alimentaire.html`, status line "Plantae connecté / hors ligne") through `js/plantae-api.js`.
 Plantae lives outside the portfolio (`../../naturalis/plantae`, Laravel) and is **never modified** from here.
 
 - `GET {base}/plants`: list (`yield_quantity`, `yield_type`, `calories_per_100g`).

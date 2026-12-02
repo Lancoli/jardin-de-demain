@@ -8,7 +8,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SKIP = ['404.html', 'jardins-vivants.html', 'nature-go.html', 'calculateur-survie-alimentaire.html']; // 404: absolute paths; the others: standalone prototypes
+const SKIP = ['404.html', 'jardins-vivants.html', 'nature-go.html']; // 404: absolute paths; the others: standalone prototypes
 
 export const MENU = [
   { key: 'nav.calendriers', label: 'Calendriers', items: [
@@ -32,6 +32,7 @@ export const MENU = [
     ['semis-arbres.html', 'common.69', 'Semer ses arbres'],
     ['guide-paillage.html', 'common.62', 'Guide du paillage'],
     ['associations-plantes.html', 'common.35', 'Associations de plantes'],
+    ['calculateur-survie-alimentaire.html', 'nav.calcul', 'Suivi nutritionnel'],
   ] },
 ];
 
