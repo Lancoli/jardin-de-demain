@@ -34,5 +34,5 @@ Guides to garden for a changing climate (see [README.md](README.md)). Shared rul
 
 ## Check
 
-`npm test` (nav, seo, i18n, links, pages, tools, scripts, smoke; `node tests/e2e.mjs` separately) ·
+`npm test` (nav, seo, i18n, links, pages, tools, scripts, smoke; `node tests/e2e.mjs` and `npm run audit` (overlaps, `--strict`, all pages at 3 widths) separately) ·
 `node tools/jalons.mjs JardinDeDemain` · `lancer liens JardinDeDemain` (from the root).
