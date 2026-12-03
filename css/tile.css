@@ -21,3 +21,30 @@
   background-blend-mode: soft-light;
   filter: url(#aquarelle-papier) drop-shadow(0 8px 16px color-mix(in oklch, var(--green-800) 8%, transparent));
 }
+
+/* Every card of the site wears the same paper tile, with no markup change: the wash is drawn by ::after behind the
+   content (::before stays free for the cards' accent bars). Derive with two variables on a card or a parent:
+   --tile-fill (the paper colour) and --tile-filter (#aquarelle-papier = torn paper, #aquarelle = full wash). */
+:root { --tile-fill: color-mix(in oklch, var(--green-800) 70%, black); --tile-filter: url(#aquarelle-papier) drop-shadow(0 8px 16px color-mix(in oklch, var(--green-800) 8%, transparent)); }
+:root[data-theme="clair"] { --tile-fill: var(--cream-100); }
+.tile-green { --tile-fill: var(--green-500); --tile-filter: url(#aquarelle); color: var(--cream-50); }
+body :is(.tool-card, .tree-card, .plant-card, .month-card, .property-card, .mulch-card, .species-card, .notice-card,
+  .service-card, .recipe-card) {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+body :is(.tool-card, .tree-card, .plant-card, .month-card, .property-card, .mulch-card, .species-card, .notice-card,
+  .service-card, .recipe-card)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: image-set(url("../assets/textures/paper-grain.png.webp") 2x), var(--tile-fill);
+  background-blend-mode: soft-light;
+  filter: var(--tile-filter);
+  pointer-events: none;
+}
