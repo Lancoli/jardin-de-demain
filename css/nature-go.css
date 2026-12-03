@@ -45,3 +45,4 @@
   .ng-tiles { grid-template-columns: 1fr; }
   .ng-tile { padding: 28px; }
 }
+.plants-empty { text-align: center; color: var(--text-muted); padding: 40px 16px; }

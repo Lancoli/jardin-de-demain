@@ -418,9 +418,7 @@
       // If neither sowing nor planting
       if ((!data.semis || data.semis.length === 0) && (!data.plantations || data.plantations.length === 0)) {
         const empty = document.createElement('p');
-        empty.style.color = 'oklch(56% 0.01 var(--hue))';
-        empty.style.fontSize = '14px';
-        empty.style.marginTop = '12px';
+        empty.className = 'plants-empty';
         empty.textContent = 'Période de repos au potager. Préparez vos semences et planifiez la saison.';
         card.appendChild(empty);
       }

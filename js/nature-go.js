@@ -58,7 +58,7 @@ function render(data) {
     : `<li><span class="empty" aria-hidden="true"></span>${esc(s.nom)}<span class="state">pas encore</span></li>`).join('');
 }
 
-fetch('data/nature-go.json').then((r) => r.json()).then((data) => {
+fetch('data/nature-go.json').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((data) => {
   render(data);
   document.addEventListener('change', async (e) => {
     const input = e.target.closest('input[type=file][data-id]');
@@ -66,4 +66,12 @@ fetch('data/nature-go.json').then((r) => r.json()).then((data) => {
     saveProof(input.dataset.id, await thumb(input.files[0]));
     render(data);
   });
+}).catch(() => {
+  // Network down or data file missing: say what to do instead of leaving empty blocks.
+  const main = document.getElementById('contenu');
+  const err = document.createElement('p');
+  err.className = 'plants-empty';
+  err.setAttribute('role', 'alert');
+  err.textContent = 'Les récoltes de la semaine n’ont pas pu se charger. Vérifiez votre connexion et rechargez la page, ou consultez les guides depuis l’accueil.';
+  main.appendChild(err);
 });
