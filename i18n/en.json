@@ -1300,5 +1300,19 @@
   "calculateur.g.p": "Protein",
   "calculateur.go.p": "Muscles",
   "calculateur.g.fib": "Fibre",
-  "calculateur.go.fib": "Gut"
+  "calculateur.go.fib": "Gut",
+  "pharmacopee.js.all": "All",
+  "pharmacopee.js.jar": "Jar no.",
+  "pharmacopee.js.part": "Part used",
+  "pharmacopee.js.harvest": "Harvest",
+  "pharmacopee.js.traditional": "Traditional use",
+  "pharmacopee.js.prep": "Preparation",
+  "pharmacopee.js.cautions": "Precautions",
+  "pharmacopee.js.composition": "Composition",
+  "pharmacopee.js.for": "What for",
+  "pharmacopee.js.proposed": "Proposed blend — not yet available",
+  "pharmacopee.js.u.digestion": "Digestion",
+  "pharmacopee.js.u.sommeil": "Sleep & nervousness",
+  "pharmacopee.js.u.gorge": "Throat & cold",
+  "pharmacopee.js.u.peau": "Skin & external care"
 }

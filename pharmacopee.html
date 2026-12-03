@@ -296,6 +296,76 @@ const PREPARATIONS = [
   },
 ];
 
+/* English text of the sheets (interface strings are in i18n/en.json, keys pharmacopee.js.*).
+   Faithful translation of the French above; the Latin names stay as they are. */
+const EN = {
+  camomille: { nom: "Roman chamomile", court: "Chamomile", partie: "Flower heads", cueillette: "June to August, flowers fully open.",
+    usage: "Difficult digestion, bloating, mild nervous tension.",
+    preparation: "Infusion: 1 teaspoon (1 to 2 g) per 150 ml of simmering water, 10 minutes covered. It is bitter: drink it after the meal.",
+    precautions: "Avoid in case of allergy to Asteraceae (daisy, arnica, mugwort…)." },
+  calendula: { nom: "Pot marigold", court: "Calendula", partie: "Flowers (flower heads)", cueillette: "June to October, as the flowers open.",
+    usage: "External use: minor superficial wounds, irritation, dry or damaged skin.",
+    preparation: "Oil infusion: dried flowers covered with olive or sunflower oil, 3 to 4 weeks away from light, then filter. Or an infusion as a compress.",
+    precautions: "Allergy to Asteraceae. External use is preferable." },
+  lavande: { nom: "True lavender", court: "Lavender", partie: "Flower spikes", cueillette: "July, when the first flowers of the spike open.",
+    usage: "Mild nervousness, trouble falling asleep.",
+    preparation: "Infusion: 1 teaspoon per 150 ml, 5 to 10 minutes. Or a small sachet of flowers near the pillow.",
+    precautions: "The flowers are not the essential oil: the oil must not be swallowed without advice." },
+  tilleul: { nom: "Linden", court: "Linden", partie: "Inflorescences with their bracts", cueillette: "June to July, at the very start of flowering.",
+    usage: "Mild nervousness, sleep; helps sweating at the onset of a cold.",
+    preparation: "Infusion: 2 g (a good pinch) per 150 ml, 10 minutes.",
+    precautions: "Well tolerated. Choose flowers harvested away from roads." },
+  mauve: { nom: "Common mallow", court: "Mallow", partie: "Flowers", cueillette: "June to September.",
+    usage: "Irritated throat, dry cough: its mucilage soothes.",
+    preparation: "Infusion: 2 g per 150 ml, or cold maceration for a few hours. The blue infusion turns pink with a drop of lemon.",
+    precautions: "The mucilage can interfere with the absorption of a medicine taken at the same time: leave two hours between them." },
+  coquelicot: { nom: "Corn poppy", court: "Poppy", partie: "Petals", cueillette: "May to July, in dry weather, in the morning.",
+    usage: "Dry cough, nervousness and light sleep in adults.",
+    preparation: "Infusion: 1 teaspoon of petals per 150 ml, 10 minutes. The petals are fragile: dry them quickly, in the shade.",
+    precautions: "Not recommended during pregnancy or for young children." },
+  aubepine: { nom: "Hawthorn", court: "Hawthorn", partie: "Flowering tops", cueillette: "April to May, as the flowers open.",
+    usage: "Nervousness, mild stress-related palpitations, restless sleep.",
+    preparation: "Infusion: 1 to 2 g per 150 ml, 10 minutes, as a course of a few weeks.",
+    precautions: "Ask for medical advice if you are being treated for a heart condition." },
+  sureau: { nom: "Black elder", court: "Elder", partie: "Flowers (umbels)", cueillette: "May to June, umbels fully open.",
+    usage: "First signs of a cold, flu-like state: the flower makes you sweat.",
+    preparation: "Infusion: 2 to 3 g per 150 ml, drunk hot.",
+    precautions: "Only the flowers and cooked berries are edible. Leaves, stems and raw berries are toxic." },
+  bleuet: { nom: "Cornflower", court: "Cornflower", partie: "Flowers", cueillette: "June to August.",
+    usage: "Tired or irritated eyes, as a compress. It also gives the blends their colour.",
+    preparation: "Infusion: 2 g per 100 ml, very finely filtered. Lukewarm compresses on closed eyelids.",
+    precautions: "Allergy to Asteraceae. Prepare fresh each day, do not keep the infusion." },
+  rose: { nom: "Provins rose", court: "Rose", partie: "Buds and petals", cueillette: "May to June, as buds.",
+    usage: "Astringent: mouthwash for the gums, lotion for the skin.",
+    preparation: "Infusion: 2 g per 150 ml, as a mouthwash or a cooled lotion.",
+    precautions: "Untreated roses only." },
+  achillee: { nom: "Yarrow", court: "Yarrow", partie: "Flowering tops", cueillette: "June to September.",
+    usage: "Slow digestion, digestive cramps, painful periods.",
+    preparation: "Infusion: 2 g per 150 ml, 10 minutes.",
+    precautions: "Allergy to Asteraceae. Not recommended during pregnancy." },
+  melisse: { nom: "Lemon balm", court: "Lemon balm", partie: "Leaves, before flowering", cueillette: "June to July.",
+    usage: "Stress, light sleep, digestion knotted by nervousness.",
+    preparation: "Covered infusion: 2 g per 150 ml, 10 minutes. Its aromas fade quickly.",
+    precautions: "Medical advice if you are being treated for a thyroid condition." },
+  soir: { nom: "“Evening” blend", court: "Evening", genre: "Herbal tea",
+    usage: "A cup in the evening to slow down.",
+    preparation: "1 tablespoon per 250 ml of simmering water, 10 minutes covered." },
+  gorge: { nom: "“Throat” blend", court: "Throat", genre: "Herbal tea",
+    usage: "For the first days of a cold and scratchy throats.",
+    preparation: "1 tablespoon per 250 ml, 10 minutes. With honey." },
+  macerat: { nom: "Calendula oil infusion", court: "Calendula", genre: "Oil infusion",
+    usage: "Dry, irritated skin, small scrapes.",
+    preparation: "Dried flowers in a vegetable oil, four weeks in the shade. A few drops on the skin." },
+  hydrolat: { nom: "Lavender floral water", court: "Lavender", genre: "Hydrosol",
+    usage: "On the pillow, or as a gentle lotion for the skin.",
+    preparation: "Obtained by steam distillation of the spikes. Keep cool, a few months after opening." },
+};
+
+/* Language: French in the data (fallback without dictionary), English from EN above and i18n/en.json. */
+const isEn = () => !!window.i18n && window.i18n.lang !== "fr";
+const T = (item, key) => (isEn() && EN[item.id] && EN[item.id][key]) || item[key];
+const U = (key, fr) => (isEn() ? window.i18n.t(key) : fr);
+const usageName = (u) => U("pharmacopee.js.u." + u, USAGES[u]);
 
 /* =========================================================
    DRAWING THE JARS
@@ -411,7 +481,7 @@ function svgJar(p, i){
 
     <rect class="etiquette" x="25" y="62" width="50" height="30" rx="2" fill="#f7f0db" stroke="rgba(60,45,25,.25)" stroke-width=".6"/>
     <text x="50" y="72" text-anchor="middle" font-family="Inter var, Inter, -apple-system, BlinkMacSystemFont, Segoe UI Variable, system-ui, sans-serif" font-size="5" fill="#8a6a40" letter-spacing=".6">N° ${String(i + 1).padStart(2, "0")}</text>
-    <text x="50" y="84" text-anchor="middle" font-family="Inter var, Inter, -apple-system, BlinkMacSystemFont, Segoe UI Variable, system-ui, sans-serif" font-size="8" fill="#2a3b2c">${p.court}</text>
+    <text x="50" y="84" text-anchor="middle" font-family="Inter var, Inter, -apple-system, BlinkMacSystemFont, Segoe UI Variable, system-ui, sans-serif" font-size="8" fill="#2a3b2c">${T(p, "court")}</text>
   </svg>`;
 }
 
@@ -419,8 +489,8 @@ function svgJar(p, i){
 function svgPreparationIcon(p){
   const tag = (y) => `
     <rect class="etiquette" x="27" y="${y}" width="46" height="26" rx="2" fill="#f7f0db" stroke="rgba(60,45,25,.25)" stroke-width=".6"/>
-    <text x="50" y="${y + 10}" text-anchor="middle" font-family="Inter var, Inter, -apple-system, BlinkMacSystemFont, Segoe UI Variable, system-ui, sans-serif" font-size="4.6" fill="#8a6a40" letter-spacing=".5">${p.genre.toUpperCase()}</text>
-    <text x="50" y="${y + 20}" text-anchor="middle" font-family="Inter var, Inter, -apple-system, BlinkMacSystemFont, Segoe UI Variable, system-ui, sans-serif" font-size="7.5" fill="#2a3b2c">${p.court}</text>`;
+    <text x="50" y="${y + 10}" text-anchor="middle" font-family="Inter var, Inter, -apple-system, BlinkMacSystemFont, Segoe UI Variable, system-ui, sans-serif" font-size="4.6" fill="#8a6a40" letter-spacing=".5">${T(p, "genre").toUpperCase()}</text>
+    <text x="50" y="${y + 20}" text-anchor="middle" font-family="Inter var, Inter, -apple-system, BlinkMacSystemFont, Segoe UI Variable, system-ui, sans-serif" font-size="7.5" fill="#2a3b2c">${T(p, "court")}</text>`;
 
   if (p.type === "sachet"){
     return `
@@ -473,7 +543,7 @@ function button(item, svg, size){
   b.innerHTML = svg;
   // the accessible name starts with the label printed on the jar, then the full name
   const printed = [...b.querySelectorAll("text")].map(t => t.textContent.trim()).join(" ");
-  b.setAttribute("aria-label", printed.includes(item.nom) ? printed : `${printed} — ${item.nom}`);
+  b.setAttribute("aria-label", printed.includes(T(item, "nom")) ? printed : `${printed} — ${T(item, "nom")}`);
   b.addEventListener("click", () => chooseItem(item.id, true));
   return b;
 }
@@ -490,8 +560,12 @@ function arrangeOn(holder, buttons){
   }
 }
 
-const plantButtons = PLANTS.map((p, i) => button(p, svgJar(p, i), p.taille));
-const preparationButtons = PREPARATIONS.map(p => button(p, svgPreparationIcon(p), .82));
+let plantButtons = [], preparationButtons = [];
+function buildButtons(){
+  plantButtons = PLANTS.map((p, i) => button(p, svgJar(p, i), p.taille));
+  preparationButtons = PREPARATIONS.map(p => button(p, svgPreparationIcon(p), .82));
+}
+buildButtons();
 
 function arrange(){
   arrangeOn(document.getElementById("etageres-plantes"), plantButtons);
@@ -513,7 +587,8 @@ document.body.insertAdjacentHTML("afterbegin", `
 /* Use filters: the jars off topic fade. */
 function filtersBar(){
   const zone = document.getElementById("filtres");
-  const options = { tout: "Tout", ...USAGES };
+  zone.replaceChildren();
+  const options = { tout: U("pharmacopee.js.all", "Tout"), ...Object.fromEntries(Object.keys(USAGES).map(k => [k, usageName(k)])) };
   for (const [key, caption] of Object.entries(options)){
     const b = document.createElement("button");
     b.type = "button";
@@ -546,45 +621,45 @@ function escapeRegex(t){
 }
 
 function usageTags(item){
-  return `<div class="etiquettes">${item.usages.map(u => `<span>${USAGES[u]}</span>`).join("")}</div>`;
+  return `<div class="etiquettes">${item.usages.map(u => `<span>${usageName(u)}</span>`).join("")}</div>`;
 }
 
 function renderSheet(item){
   if (PLANTS.includes(item)){
     sheet.innerHTML = `
-      <p class="eyebrow">Bocal n° ${String(PLANTS.indexOf(item) + 1).padStart(2, "0")}</p>
-      <h2>${escapeRegex(item.nom)}</h2>
+      <p class="eyebrow">${U("pharmacopee.js.jar", "Bocal n°")} ${String(PLANTS.indexOf(item) + 1).padStart(2, "0")}</p>
+      <h2>${escapeRegex(T(item, "nom"))}</h2>
       <p class="latin">${escapeRegex(item.latin)}</p>
       ${usageTags(item)}
       <dl>
-        <div><dt>Partie utilisée</dt><dd>${escapeRegex(item.partie)}</dd></div>
-        <div><dt>Cueillette</dt><dd>${escapeRegex(item.cueillette)}</dd></div>
-        <div><dt>Usage traditionnel</dt><dd>${escapeRegex(item.usage)}</dd></div>
-        <div><dt>Préparation</dt><dd>${escapeRegex(item.preparation)}</dd></div>
-        <div class="precaution"><dt>Précautions</dt><dd>${escapeRegex(item.precautions)}</dd></div>
+        <div><dt>${U("pharmacopee.js.part", "Partie utilisée")}</dt><dd>${escapeRegex(T(item, "partie"))}</dd></div>
+        <div><dt>${U("pharmacopee.js.harvest", "Cueillette")}</dt><dd>${escapeRegex(T(item, "cueillette"))}</dd></div>
+        <div><dt>${U("pharmacopee.js.traditional", "Usage traditionnel")}</dt><dd>${escapeRegex(T(item, "usage"))}</dd></div>
+        <div><dt>${U("pharmacopee.js.prep", "Préparation")}</dt><dd>${escapeRegex(T(item, "preparation"))}</dd></div>
+        <div class="precaution"><dt>${U("pharmacopee.js.cautions", "Précautions")}</dt><dd>${escapeRegex(T(item, "precautions"))}</dd></div>
       </dl>`;
     return;
   }
 
   const composition = item.composition
-    .map(id => `<button type="button" class="lien-plante" data-plante="${id}">${escapeRegex(find(id).nom)}</button>`)
+    .map(id => `<button type="button" class="lien-plante" data-plante="${id}">${escapeRegex(T(find(id), "nom"))}</button>`)
     .join(", ");
   const precautions = item.composition
     .map(id => find(id))
-    .map(p => `<b>${escapeRegex(p.court)}</b> : ${escapeRegex(p.precautions)}`)
+    .map(p => `<b>${escapeRegex(T(p, "court"))}</b> : ${escapeRegex(T(p, "precautions"))}`)
     .join("<br>");
 
   sheet.innerHTML = `
-    <p class="eyebrow">${escapeRegex(item.genre)}</p>
-    <h2>${escapeRegex(item.nom)}</h2>
+    <p class="eyebrow">${escapeRegex(T(item, "genre"))}</p>
+    <h2>${escapeRegex(T(item, "nom"))}</h2>
     ${usageTags(item)}
     <dl>
-      <div><dt>Composition</dt><dd>${composition}</dd></div>
-      <div><dt>Pour quoi</dt><dd>${escapeRegex(item.usage)}</dd></div>
-      <div><dt>Préparation</dt><dd>${escapeRegex(item.preparation)}</dd></div>
-      <div class="precaution"><dt>Précautions</dt><dd>${precautions}</dd></div>
+      <div><dt>${U("pharmacopee.js.composition", "Composition")}</dt><dd>${composition}</dd></div>
+      <div><dt>${U("pharmacopee.js.for", "Pour quoi")}</dt><dd>${escapeRegex(T(item, "usage"))}</dd></div>
+      <div><dt>${U("pharmacopee.js.prep", "Préparation")}</dt><dd>${escapeRegex(T(item, "preparation"))}</dd></div>
+      <div class="precaution"><dt>${U("pharmacopee.js.cautions", "Précautions")}</dt><dd>${precautions}</dd></div>
     </dl>
-    <span class="statut">Composition proposée — pas encore disponible</span>`;
+    <span class="statut">${U("pharmacopee.js.proposed", "Composition proposée — pas encore disponible")}</span>`;
 
   for (const anchor of sheet.querySelectorAll(".lien-plante")){
     anchor.addEventListener("click", () => chooseItem(anchor.dataset.plante, true));
@@ -609,6 +684,20 @@ filtersBar();
 arrange();
 applyAll();
 narrow.addEventListener("change", arrange);
+
+/* The jars, filters and open sheet are built by this script: redraw them when the language changes. */
+function redraw(){
+  buildButtons();
+  arrange();
+  filtersBar();
+  applyAll();
+  const open = state.choix && find(state.choix);
+  if (open) renderSheet(open);
+}
+if (window.i18n){
+  window.i18n.ready.then(() => { if (isEn()) redraw(); });
+  document.addEventListener("i18n:change", redraw);
+}
 
 const initial = decodeURIComponent(location.hash.slice(1));
 if (find(initial)) chooseItem(initial, false);

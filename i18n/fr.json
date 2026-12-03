@@ -1300,5 +1300,19 @@
   "calculateur.g.p": "Protéines",
   "calculateur.go.p": "Muscles",
   "calculateur.g.fib": "Fibres",
-  "calculateur.go.fib": "Intestin"
+  "calculateur.go.fib": "Intestin",
+  "pharmacopee.js.all": "Tout",
+  "pharmacopee.js.jar": "Bocal n°",
+  "pharmacopee.js.part": "Partie utilisée",
+  "pharmacopee.js.harvest": "Cueillette",
+  "pharmacopee.js.traditional": "Usage traditionnel",
+  "pharmacopee.js.prep": "Préparation",
+  "pharmacopee.js.cautions": "Précautions",
+  "pharmacopee.js.composition": "Composition",
+  "pharmacopee.js.for": "Pour quoi",
+  "pharmacopee.js.proposed": "Composition proposée — pas encore disponible",
+  "pharmacopee.js.u.digestion": "Digestion",
+  "pharmacopee.js.u.sommeil": "Sommeil & nervosité",
+  "pharmacopee.js.u.gorge": "Gorge & rhume",
+  "pharmacopee.js.u.peau": "Peau & soins externes"
 }
