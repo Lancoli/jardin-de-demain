@@ -1,16 +1,19 @@
 /* Read-only client for the Plantae API (GET /api/plants, GET /api/plants/{id}).
-   Base URL: ?plantae=<url>, else window.PLANTAE_API_URL, else http://localhost:8000/api.
-   Offline fallback: if the API does not answer, { hors_ligne: true } is returned and the calculator
+   Base URL: ?plantae=<url>, else window.PLANTAE_API_URL. Neither set: no request is made (no
+   connection attempt to a local server that is not there, which only filled the console with errors).
+   Offline fallback: if the API is not configured or does not answer, { hors_ligne: true } is returned and the calculator
    keeps its local data. A missing yield stays "donnée non sourcée": nothing is invented. */
 (function () {
   var NON_SOURCE = 'donnée non sourcée';
 
   function base() {
     var q = new URLSearchParams(location.search).get('plantae');
-    return (q || window.PLANTAE_API_URL || 'http://localhost:8000/api').replace(/\/+$/, '');
+    var u = q || window.PLANTAE_API_URL;
+    return u ? u.replace(/\/+$/, '') : null;
   }
 
   function get(chemin) {
+    if (!base()) return Promise.reject(new Error('Plantae non configuré'));
     var ctl = new AbortController();
     var t = setTimeout(function () { ctl.abort(); }, 4000);
     return fetch(base() + chemin, { headers: { Accept: 'application/json' }, signal: ctl.signal })

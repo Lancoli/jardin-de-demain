@@ -44,6 +44,9 @@
 
   const api = {
     t, apply,
+    // content data: the current language, French as fallback (a plain string is returned as is)
+    pick(v) { return v && typeof v === 'object' ? (v[lang] ?? v[DEFAULT] ?? '') : (v ?? ''); },
+    locale() { return lang === 'en' ? 'en-GB' : 'fr-FR'; },
     get lang() { return lang; },
     set(l) {
       if (!SUPPORTED.includes(l)) return Promise.resolve();
