@@ -6,7 +6,7 @@
 npm test
 ```
 
-Runs the chain in sequence: nav check → SEO check → i18n → links → pages → tools → scripts → data → smoke. `e2e.mjs` (critical path, served from the portfolio
+Runs the chain in sequence: nav check → SEO check → i18n → links → pages → tools → scripts → data → logic → smoke. `e2e.mjs` (critical path, served from the portfolio
 folder) runs separately: `node tests/e2e.mjs`. `i18n.mjs` checks that `fr.json` and `en.json` carry the same keys.
 
 ## Test suite
@@ -55,6 +55,16 @@ Verifies the data files and the theme.
 - `nature-go.json`: species have unique ids
 - `plantes-images.json`: every image carries file, author, licence and source
 - every page has `data-theme="clair"`
+
+**Exit code:** `1` if any check fails.
+
+### logic.mjs
+
+Runs the pure logic of the browser scripts in a sandbox (no browser).
+
+**Checks:**
+- `recoltes-data.js`: 12 months, known seasons, harvests with name and note, no duplicates, an icon for each cultivated harvest
+- `i18n.js`: default language, `?lang=`, `t()` (missing key, variables), `pick()`, `locale()`
 
 **Exit code:** `1` if any check fails.
 
