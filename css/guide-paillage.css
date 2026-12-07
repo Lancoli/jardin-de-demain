@@ -40,7 +40,7 @@ header {
 }
 
 nav { display: flex; gap: 24px; color: var(--text-muted); font-size: 0.875rem; }
-nav a:hover { color: oklch(93% 0.28 var(--hue)); }
+nav a:hover { color: var(--accent); }
 
 .hero {
   text-align: center;
@@ -122,9 +122,9 @@ main { padding: 64px 0 128px; }
   box-shadow: var(--shadow-1);
 }
 
-.mulch-card.rating-excellent:hover { border-color: oklch(93% 0.28 var(--hue)); }
-.mulch-card.rating-bon:hover { border-color: oklch(93% 0.28 var(--hue)); }
-.mulch-card.rating-attention:hover { border-color: oklch(93% 0.28 var(--hue)); }
+.mulch-card.rating-excellent:hover { border-color: var(--accent); }
+.mulch-card.rating-bon:hover { border-color: var(--accent); }
+.mulch-card.rating-attention:hover { border-color: var(--accent); }
 .mulch-card.rating-eviter:hover { border-color: var(--bad); }
 
 .mulch-name {
@@ -145,9 +145,9 @@ main { padding: 64px 0 128px; }
   margin-bottom: 24px;
 }
 
-.rating-excellent { background: rgba(214, 249, 0, .2); color: oklch(93% 0.28 var(--hue)); }
-.rating-bon { background: rgba(214, 249, 0, .2); color: oklch(93% 0.28 var(--hue)); }
-.rating-attention { background: rgba(214, 249, 0, .2); color: oklch(93% 0.28 var(--hue)); }
+.rating-excellent { background: rgba(214, 249, 0, .2); color: var(--accent); }
+.rating-bon { background: rgba(214, 249, 0, .2); color: var(--accent); }
+.rating-attention { background: rgba(214, 249, 0, .2); color: var(--accent); }
 .rating-eviter { background: rgba(255, 107, 107, .2); color: var(--bad); }
 
 .mulch-property {
@@ -209,14 +209,14 @@ main { padding: 64px 0 128px; }
 .tips {
   background: var(--bg-2);
   border: 1px solid var(--border);
-  border-left: 4px solid oklch(93% 0.28 var(--hue));
+  border-left: 4px solid var(--accent);
   padding: 24px;
   border-radius: var(--radius-md);
   margin-top: 40px;
 }
 
 .tips h3 {
-  color: oklch(93% 0.28 var(--hue));
+  color: var(--accent);
   margin-top: 0;
 }
 

@@ -47,7 +47,7 @@ header {
 }
 
 nav { display: flex; gap: 24px; color: var(--text-muted); font-size: 0.875rem; }
-nav a:hover { color: oklch(93% 0.28 var(--hue)); }
+nav a:hover { color: var(--accent); }
 
 .hero {
   text-align: center;
@@ -68,7 +68,7 @@ h1 { font-size: clamp(2.875rem, 7vw, 6rem); max-width: 900px; margin: 16px auto;
   justify-content: center;
   gap: 10px;
   background: var(--accent);
-  color: var(--lime-ink);
+  color: var(--on-accent);
   padding: 16px 25px;
   border-radius: var(--radius-sm);
   font-size: 0.875rem;
@@ -92,15 +92,15 @@ section { padding: 95px 0; }
 
 .notice-card {
   border: 1px solid var(--border);
-  background: linear-gradient(135deg, var(--ink-1), var(--ink-0));
+  background: var(--bg-2);
   padding: 32px;
 }
 
 .notice-wide { grid-column: 1 / -1; }
-.result-title { color: oklch(93% 0.28 var(--hue)); font-size: 0.6875rem; letter-spacing: .06em; text-transform: uppercase; margin-top: 32px; }
+.result-title { color: var(--accent); font-size: 0.6875rem; letter-spacing: .06em; text-transform: uppercase; margin-top: 32px; }
 .result-title + .result-list { margin-top: 12px; }
 
-.notice-card .number { color: oklch(93% 0.28 var(--hue)); font-size: var(--text-sm); letter-spacing: .01em; }
+.notice-card .number { color: var(--accent); font-size: var(--text-sm); letter-spacing: .01em; }
 .notice-card h3 { font-size: 2.125rem; margin: 7px 0 14px; }
 .notice-card p { color: var(--text-muted); margin: 0 0 12px; font-size: 0.875rem; }
 .notice-card p:last-child { margin-bottom: 0; }
@@ -118,7 +118,7 @@ section { padding: 95px 0; }
   font-weight: 400;
   font-size: 2.5rem;
   line-height: 1;
-  color: oklch(93% 0.28 var(--hue));
+  color: var(--accent);
   white-space: nowrap;
 }
 
@@ -158,7 +158,7 @@ section { padding: 95px 0; }
 .field .hint { color: var(--text-muted); font-size: var(--text-sm); margin-bottom: 10px; }
 
 .input-row { display: flex; align-items: center; gap: 12px; }
-.input-row input[type="range"] { flex: 1; min-width: 0; accent-color: oklch(93% 0.28 var(--hue)); }
+.input-row input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); }
 
 .input-unit {
   display: flex;
@@ -169,7 +169,7 @@ section { padding: 95px 0; }
   background: var(--bg-2);
 }
 
-.input-unit:focus-within { border-color: oklch(93% 0.28 var(--hue)); }
+.input-unit:focus-within { border-color: var(--accent); }
 
 .input-unit input {
   width: 100%;
@@ -201,7 +201,7 @@ section { padding: 95px 0; }
   padding: 5px 12px;
   cursor: pointer;
 }
-.presets button:hover { border-color: oklch(93% 0.28 var(--hue)); color: oklch(93% 0.28 var(--hue)); }
+.presets button:hover { border-color: var(--accent); color: var(--accent); }
 
 .result-main {
   display: grid;
@@ -209,8 +209,8 @@ section { padding: 95px 0; }
   gap: 14px;
 }
 
-.result-block { padding-top: 16px; border-top: 2px solid oklch(93% 0.28 var(--hue)); }
-.result-block .label { color: oklch(93% 0.28 var(--hue)); font-size: 0.6875rem; letter-spacing: .06em; text-transform: uppercase; }
+.result-block { padding-top: 16px; border-top: 2px solid var(--accent); }
+.result-block .label { color: var(--accent); font-size: 0.6875rem; letter-spacing: .06em; text-transform: uppercase; }
 .result-block .value {
   font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
   font-size: clamp(2.75rem, 6vw, 4rem);
@@ -236,7 +236,7 @@ section { padding: 95px 0; }
   margin-top: 24px;
   padding: 16px 24px;
   border: 1px solid var(--border);
-  border-left: 3px solid oklch(93% 0.28 var(--hue));
+  border-left: 3px solid var(--accent);
   background: var(--bg-2);
   font-size: 0.875rem;
 }

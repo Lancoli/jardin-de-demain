@@ -40,7 +40,7 @@ header {
 }
 
 nav { display: flex; gap: 24px; color: var(--text-muted); font-size: var(--text-base); }
-nav a:hover { color: oklch(93% 0.28 var(--hue)); }
+nav a:hover { color: var(--accent); }
 
 .hero {
   text-align: center;
@@ -143,7 +143,7 @@ main { padding: 64px 0 128px; }
 
 .section-title {
   font-size: var(--text-base);
-  color: oklch(93% 0.28 var(--hue));
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: .06em;
   font-weight: 500;

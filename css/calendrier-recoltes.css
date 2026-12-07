@@ -49,7 +49,7 @@ header {
 }
 
 nav { display: flex; gap: 24px; color: var(--text-muted); font-size: var(--text-base); }
-nav a:hover { color: oklch(93% 0.28 var(--hue)); }
+nav a:hover { color: var(--accent); }
 
 .hero {
   text-align: center;

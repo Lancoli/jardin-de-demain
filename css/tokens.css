@@ -9,6 +9,7 @@
   --text: oklch(96% 0.01 var(--hue));
   --text-secondary: oklch(78% 0.01 var(--hue));
   --text-muted: oklch(72% 0.01 var(--hue));
+  --on-accent: oklch(8% 0.01 var(--hue));
   --border: color-mix(in oklch, var(--text) 10%, transparent);
   --shadow-1: 0 8px 24px rgba(0, 0, 0, .3);
   --shadow-2: 0 12px 32px rgba(0, 0, 0, .4);
@@ -62,6 +63,12 @@
   --text: oklch(24% 0.01 var(--hue));
   --text-secondary: oklch(42% 0.01 var(--hue));
   --text-muted: oklch(48% 0.01 var(--hue));
+  --on-accent: var(--cream-50);
+  /* Status colours darkened for AA text contrast on the light backgrounds */
+  --good: #2c6a24;
+  --info: #1b5a94;
+  --bad: #a8261f;
+  --warn: #7d4a00;
 }
 
 /* Mobile (arc 360 px): minimum touch target of 44 px on navigation, footer links, filters and form controls. */

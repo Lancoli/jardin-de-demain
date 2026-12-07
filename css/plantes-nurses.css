@@ -40,7 +40,7 @@ header {
 }
 
 nav { display: flex; gap: 24px; color: var(--text-muted); font-size: 0.875rem; }
-nav a:hover { color: oklch(93% 0.28 var(--hue)); }
+nav a:hover { color: var(--accent); }
 
 .hero {
   text-align: center;
@@ -98,14 +98,14 @@ main { padding: 64px 0 128px; }
 }
 
 .filter-btn:hover {
-  border-color: oklch(93% 0.28 var(--hue));
-  color: oklch(93% 0.28 var(--hue));
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .filter-btn.active {
   background: var(--accent);
-  border-color: oklch(93% 0.28 var(--hue));
-  color: oklch(8% 0.01 var(--hue));
+  border-color: var(--accent);
+  color: var(--on-accent);
   font-weight: 600;
 }
 
@@ -125,7 +125,7 @@ main { padding: 64px 0 128px; }
 }
 
 .plant-card:hover {
-  border-color: oklch(93% 0.28 var(--hue));
+  border-color: var(--accent);
   box-shadow: var(--shadow-1);
 }
 
@@ -186,7 +186,7 @@ main { padding: 64px 0 128px; }
 
 .plant-tag.type-arbuste { border-left: 3px solid var(--good); }
 .plant-tag.type-vivace { border-left: 3px solid var(--info); }
-.plant-tag.type-graminee { border-left: 3px solid oklch(93% 0.28 var(--hue)); }
+.plant-tag.type-graminee { border-left: 3px solid var(--accent); }
 
 footer {
   padding: 40px 0;

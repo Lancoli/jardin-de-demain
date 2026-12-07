@@ -49,7 +49,7 @@ header {
 }
 
 nav { display: flex; gap: 24px; color: var(--text-muted); font-size: 0.875rem; }
-nav a:hover { color: oklch(93% 0.28 var(--hue)); }
+nav a:hover { color: var(--accent); }
 
 .hero {
   text-align: center;
@@ -112,9 +112,9 @@ main { padding: 64px 0 128px; }
   font-weight: 500;
 }
 
-.category-exceptionnel .category-badge { background: rgba(214, 249, 0, .2); color: oklch(93% 0.28 var(--hue)); }
-.category-tres-bon .category-badge { background: rgba(214, 249, 0, .2); color: oklch(93% 0.28 var(--hue)); }
-.category-bon .category-badge { background: rgba(214, 249, 0, .2); color: oklch(93% 0.28 var(--hue)); }
+.category-exceptionnel .category-badge { background: rgba(214, 249, 0, .2); color: var(--accent); }
+.category-tres-bon .category-badge { background: rgba(214, 249, 0, .2); color: var(--accent); }
+.category-bon .category-badge { background: rgba(214, 249, 0, .2); color: var(--accent); }
 
 .trees-grid {
   display: grid;
@@ -149,7 +149,7 @@ main { padding: 64px 0 128px; }
   box-shadow: var(--shadow-1);
 }
 
-.tree-card.level-exceptionnel:hover { border-color: oklch(93% 0.28 var(--hue)); }
+.tree-card.level-exceptionnel:hover { border-color: var(--accent); }
 .tree-card.level-tres-bon:hover { border-color: var(--good); }
 .tree-card.level-bon:hover { border-color: var(--info); }
 

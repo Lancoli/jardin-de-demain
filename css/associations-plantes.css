@@ -58,7 +58,7 @@ header {
 }
 
 nav { display: flex; gap: 24px; color: var(--text-muted); font-size: var(--text-base); }
-nav a:hover { color: oklch(93% 0.28 var(--hue)); }
+nav a:hover { color: var(--accent); }
 
 .hero {
   text-align: center;
@@ -120,7 +120,7 @@ main { padding: 64px 0 128px; }
 }
 
 .search-input:focus {
-  border-color: oklch(93% 0.28 var(--hue));
+  border-color: var(--accent);
 }
 
 .search-input::placeholder {
@@ -151,7 +151,7 @@ main { padding: 64px 0 128px; }
 }
 
 .plant-card:hover {
-  border-color: oklch(93% 0.28 var(--hue));
+  border-color: var(--accent);
   box-shadow: var(--shadow-1);
 }
 
@@ -240,7 +240,7 @@ main { padding: 64px 0 128px; }
 }
 
 .rotation-section h2 {
-  color: oklch(93% 0.28 var(--hue));
+  color: var(--accent);
   margin-bottom: 24px;
 }
 
@@ -264,7 +264,7 @@ main { padding: 64px 0 128px; }
 .rotation-cell.header {
   background: var(--bg-1);
   font-weight: 600;
-  color: oklch(93% 0.28 var(--hue));
+  color: var(--accent);
   font-size: var(--text-base);
 }
 
@@ -286,7 +286,7 @@ main { padding: 64px 0 128px; }
   margin-top: 24px;
   padding: 24px;
   background: var(--bg-2);
-  border-left: 4px solid oklch(93% 0.28 var(--hue));
+  border-left: 4px solid var(--accent);
   border-radius: var(--radius-xs);
   font-size: var(--text-base);
   color: var(--text-muted);
