@@ -158,7 +158,7 @@ dialog.calc-dlg li { margin: var(--gap-2) 0; }
 dialog.calc-dlg details { background: var(--bg-2); border-radius: var(--radius-lg); margin-top: var(--gap-2); }
 dialog.calc-dlg .ic { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 dialog.calc-dlg .btn { background: color-mix(in oklch, var(--text) 10%, var(--bg-1)); }
-dialog.calc-dlg .btn.primary { background: var(--accent); color: var(--cream-50); }
+dialog.calc-dlg .btn.primary { background: var(--accent); color: var(--on-accent); }
 dialog.calc-dlg .btn.ghost { background: none; }
 .choices { display: grid; gap: var(--gap-2); }
 .choices .btn { flex-direction: column; align-items: flex-start; gap: 0; }

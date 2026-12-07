@@ -79,7 +79,7 @@ h3 { color: var(--green-800); }
   justify-content: center;
   gap: 10px;
   background: var(--accent);
-  color: var(--cream-50);
+  color: var(--on-accent);
   padding: 16px 25px;
   border-radius: var(--radius-sm);
   font-size: 0.875rem;

@@ -99,7 +99,7 @@
   appearance:none;
   font:inherit;
   font-size:0.8125rem;
-  color:var(--green-600);
+  color:var(--text);
   background: var(--bg-1);
   border:1px solid rgba(40,92,66,.25);
   border-radius:var(--radius-pill);
@@ -113,7 +113,7 @@
 .filtre[aria-pressed="true"]{
   background: var(--accent);
   border-color:var(--green-600);
-  color:var(--cream-50);
+  color:var(--on-accent);
 }
 
 .filtre:focus-visible,
@@ -409,7 +409,7 @@
   margin-bottom:6px;
 }
 
-.criteres h3{ font-size:1.3125rem; margin-bottom:6px; }
+.criteres h3{ color:var(--text); font-size:1.3125rem; margin-bottom:6px; }
 .criteres p{ margin:0; color: var(--text-muted); font-size:0.90625rem; }
 
 @media (max-width:860px){
