@@ -71,6 +71,8 @@
     // Build the calendar
     const container = document.getElementById('calendar');
     function buildCalendar() {
+    container.innerHTML = '';
+    document.getElementById('photo-credits').innerHTML = '';
     // Ordre : mois dernier, mois courant (mis en avant), puis les suivants
     const courant = new Date().getMonth() + 1;
     for (let i = 0; i < 12; i++) {
@@ -86,11 +88,12 @@
 
       const label = document.createElement('div');
       label.className = 'season-label';
-      label.textContent = seasonLabels[data.saison];
+      label.textContent = i18n.t('calendrier-recoltes.s.' + data.saison);
 
       const title = document.createElement('h3');
       title.className = 'month-name';
-      title.textContent = data.nom;
+      const mois = new Date(2024, months - 1, 1).toLocaleDateString(i18n.locale(), { month: 'long' });
+      title.textContent = mois.charAt(0).toUpperCase() + mois.slice(1);
 
       const list = document.createElement('ul');
       list.className = 'harvest-list';
@@ -98,7 +101,7 @@
       if (!data.recoltes.length) {
         const vide = document.createElement('li');
         vide.className = 'plants-empty';
-        vide.textContent = 'Rien à récolter ce mois-ci : le jardin se repose.';
+        vide.textContent = i18n.t('calendrier-recoltes.rest');
         list.appendChild(vide);
       }
 
@@ -156,16 +159,20 @@
       .then(r => (r.ok ? r.json() : { images: {} }))
       .then(j => { photos = j.images || {}; })
       .catch(() => {})
+      // i18n.js is deferred: wait for the page to finish loading, then for the dictionary
+      .then(() => (document.readyState === 'loading' ? new Promise(ok => document.addEventListener('DOMContentLoaded', ok, { once: true })) : null))
+      .then(() => i18n.ready)
       .finally(() => {
         try { buildCalendar(); } catch (e) {
           container.innerHTML = '';
           const err = document.createElement('p');
           err.className = 'plants-empty';
           err.setAttribute('role', 'alert');
-          err.textContent = 'Le calendrier n’a pas pu s’afficher. Rechargez la page, ou consultez les guides depuis l’accueil.';
+          err.textContent = i18n.t('calendrier-recoltes.err');
           container.appendChild(err);
         }
       });
+    document.addEventListener('i18n:change', () => { try { buildCalendar(); } catch (e) {} });
   </script>
     <!-- retours:debut --><script src="retours/retours-config.js" defer></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
   <script src="js/theme.js"></script>
