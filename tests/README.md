@@ -6,10 +6,14 @@
 npm test
 ```
 
-Runs the chain in sequence: nav check → SEO check → i18n → links → pages → tools → scripts → data → logic → smoke. `e2e.mjs` (critical path, served from the portfolio
+Runs the chain in sequence: nav check → SEO check → i18n → links → pages → tools → scripts → data → logic → calculateur → smoke. `e2e.mjs` (critical path, served from the portfolio
 folder) runs separately: `node tests/e2e.mjs`. `i18n.mjs` checks that `fr.json` and `en.json` carry the same keys.
 
 ## Test suite
+
+### calculateur.mjs
+
+Runs the calculator's data and pure functions (`foods`, `recipes`, `recipeTotals`, `statusOf`…) and `js/theme.js` in a sandbox: data consistency, cost and nutrient maths, thresholds, theme choice and toggle.
 
 ### links.mjs
 
