@@ -66,6 +66,14 @@
   <script>
     // Images réelles : chargées depuis data/plantes-images.json (vide = emojis partout)
     let photos = {};
+    // French text lives here (the fr dictionary is not loaded); t() is only used for English
+    const FR = {
+      'calendrier-recoltes.s.automne': 'Automne', 'calendrier-recoltes.s.ete': 'Été',
+      'calendrier-recoltes.s.hiver': 'Hiver', 'calendrier-recoltes.s.printemps': 'Printemps',
+      'calendrier-recoltes.rest': 'Rien à récolter ce mois-ci : le jardin se repose.',
+      'calendrier-recoltes.err': 'Le calendrier n’a pas pu s’afficher. Rechargez la page, ou consultez les guides depuis l’accueil.'
+    };
+    const T = key => (i18n.lang === 'en' ? i18n.t(key) : FR[key]);
     const usedPhotos = new Set();
 
     // Build the calendar
@@ -88,7 +96,7 @@
 
       const label = document.createElement('div');
       label.className = 'season-label';
-      label.textContent = i18n.t('calendrier-recoltes.s.' + data.saison);
+      label.textContent = T('calendrier-recoltes.s.' + data.saison);
 
       const title = document.createElement('h3');
       title.className = 'month-name';
@@ -101,7 +109,7 @@
       if (!data.recoltes.length) {
         const vide = document.createElement('li');
         vide.className = 'plants-empty';
-        vide.textContent = i18n.t('calendrier-recoltes.rest');
+        vide.textContent = T('calendrier-recoltes.rest');
         list.appendChild(vide);
       }
 
@@ -168,7 +176,7 @@
           const err = document.createElement('p');
           err.className = 'plants-empty';
           err.setAttribute('role', 'alert');
-          err.textContent = i18n.t('calendrier-recoltes.err');
+          err.textContent = T('calendrier-recoltes.err');
           container.appendChild(err);
         }
       });
