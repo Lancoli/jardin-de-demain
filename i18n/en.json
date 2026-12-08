@@ -1335,5 +1335,18 @@
   "jardins-vivants.64": "<b>Advice as the season goes</b>: what is growing, what we change.",
   "jardins-vivants.65": "<b>Garden notebook</b>: photos and notes to see how far it has come.",
   "jardins-vivants.66": "A garden takes two or three years to settle in. I stay by your side during that time.",
-  "jardins-vivants.67": "See what I plant →"
+  "jardins-vivants.67": "See what I plant →",
+  "nature-go.10": "Week {n} · the next {total} weeks",
+  "nature-go.11": "{count} harvests in abundance this week",
+  "nature-go.12": "Nothing in abundance this week",
+  "nature-go.13": "What it is for",
+  "nature-go.14": "Processing",
+  "nature-go.15": "Storage",
+  "nature-go.16": "Prove my harvest (photo)",
+  "nature-go.17": "Source",
+  "nature-go.18": "{done} / {total} harvests proven",
+  "nature-go.19": "Photo: {name}",
+  "nature-go.20": "not yet",
+  "nature-go.21": "to check",
+  "nature-go.22": "This week’s harvests could not be loaded. Check your connection and reload the page, or browse the guides from the home page."
 }

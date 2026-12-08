@@ -1335,5 +1335,18 @@
   "jardins-vivants.64": "<b>Conseils au fil de l'eau</b> : ce qui pousse, ce qu'on change.",
   "jardins-vivants.65": "<b>Carnet du jardin</b> : photos et notes pour voir le chemin parcouru.",
   "jardins-vivants.66": "Un jardin met deux ou trois ans à s'installer. Je reste à vos côtés pendant ce temps-là.",
-  "jardins-vivants.67": "Voir ce que je plante →"
+  "jardins-vivants.67": "Voir ce que je plante →",
+  "nature-go.10": "Semaine {n} · les {total} prochaines semaines",
+  "nature-go.11": "{count} récoltes en abondance cette semaine",
+  "nature-go.12": "Rien en abondance cette semaine",
+  "nature-go.13": "À quoi ça sert",
+  "nature-go.14": "Transformation",
+  "nature-go.15": "Stockage",
+  "nature-go.16": "Prouver ma récolte (photo)",
+  "nature-go.17": "Source",
+  "nature-go.18": "{done} / {total} récoltes prouvées",
+  "nature-go.19": "Photo : {name}",
+  "nature-go.20": "pas encore",
+  "nature-go.21": "à vérifier",
+  "nature-go.22": "Les récoltes de la semaine n’ont pas pu se charger. Vérifiez votre connexion et rechargez la page, ou consultez les guides depuis l’accueil."
 }

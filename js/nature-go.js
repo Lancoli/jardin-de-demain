@@ -2,6 +2,8 @@
 // tiles (use, transformation, storage), and photo proofs kept in localStorage as badges "to check" (no upload, no LLM yet).
 const WEEKS = 12;
 const KEY = 'nature-go.proofs';
+const T = (k, v) => i18n.t('nature-go.' + k, v);
+const P = (v) => i18n.pick(v);
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -26,40 +28,41 @@ const thumb = (file) => new Promise((ok) => {
 
 function render(data) {
   const now = weeks[0], species = data.especes;
-  $('week-title').textContent = `Semaine ${now.n} · les ${WEEKS} prochaines semaines`;
+  $('week-title').textContent = T(10, { n: now.n, total: WEEKS });
   let t = '<span></span>' + weeks.map((w, k) => `<span class="wk${k ? '' : ' now'}">S${w.n}</span>`).join('');
-  for (const s of species) t += `<span class="name">${esc(s.nom)}</span>` + weeks.map((w, k) => `<span class="cell${s.mois.includes(w.month) ? ' on' : ''}${k ? '' : ' now'}" title="S${w.n}"></span>`).join('');
+  for (const s of species) t += `<span class="name">${esc(P(s.nom))}</span>` + weeks.map((w, k) => `<span class="cell${s.mois.includes(w.month) ? ' on' : ''}${k ? '' : ' now'}" title="S${w.n}"></span>`).join('');
   $('timeline').innerHTML = t;
 
   const ripe = species.filter((s) => s.mois.includes(now.month));
-  $('now-title').textContent = ripe.length ? `${ripe.length} récoltes en abondance cette semaine` : 'Rien en abondance cette semaine';
+  $('now-title').textContent = ripe.length ? T(11, { count: ripe.length }) : T(12);
   $('now').innerHTML = ripe.map((s) => `
     <article class="tile watercolor paper ng-tile">
       <span class="wash" aria-hidden="true"></span>
-      <div class="eyebrow">${esc(s.partie)}</div>
-      <h3>${esc(s.nom)}</h3>
+      <div class="eyebrow">${esc(P(s.partie))}</div>
+      <h3>${esc(P(s.nom))}</h3>
       <p class="latin">${esc(s.latin)}</p>
       <dl>
-        <dt>À quoi ça sert</dt><dd>${esc(s.usage)}</dd>
-        <dt>Transformation</dt><dd>${esc(s.transformation)}</dd>
-        <dt>Stockage</dt><dd>${esc(s.stockage)}</dd>
+        <dt>${T(13)}</dt><dd>${esc(P(s.usage))}</dd>
+        <dt>${T(14)}</dt><dd>${esc(P(s.transformation))}</dd>
+        <dt>${T(15)}</dt><dd>${esc(P(s.stockage))}</dd>
       </dl>
-      <p class="ng-alert">${esc(s.attention)}</p>
+      <p class="ng-alert">${esc(P(s.attention))}</p>
       <div class="row">
-        <label class="ng-proof">Prouver ma récolte (photo)<input type="file" accept="image/*" capture="environment" data-id="${esc(s.id)}" /></label>
-        <a class="ng-source" href="${esc(s.source)}" target="_blank" rel="noopener">Source</a>
+        <label class="ng-proof">${T(16)}<input type="file" accept="image/*" capture="environment" data-id="${esc(s.id)}" /></label>
+        <a class="ng-source" href="${esc(s.source)}" target="_blank" rel="noopener">${T(17)}</a>
       </div>
     </article>`).join('');
 
   const p = proofs();
-  $('badges-title').textContent = `${Object.keys(p).length} / ${species.length} récoltes prouvées`;
+  $('badges-title').textContent = T(18, { done: Object.keys(p).length, total: species.length });
   $('badges').innerHTML = species.map((s) => p[s.id]
-    ? `<li><img src="${p[s.id].img}" alt="Photo : ${esc(s.nom)}" />${esc(s.nom)}<span class="state">${esc(p[s.id].etat)}</span></li>`
-    : `<li><span class="empty" aria-hidden="true"></span>${esc(s.nom)}<span class="state">pas encore</span></li>`).join('');
+    ? `<li><img src="${p[s.id].img}" alt="${esc(T(19, { name: P(s.nom) }))}" />${esc(P(s.nom))}<span class="state">${esc(p[s.id].etat === 'à vérifier' ? T(21) : p[s.id].etat)}</span></li>`
+    : `<li><span class="empty" aria-hidden="true"></span>${esc(P(s.nom))}<span class="state">${T(20)}</span></li>`).join('');
 }
 
-fetch('data/nature-go.json').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((data) => {
+i18n.ready.then(() => fetch('data/nature-go.json')).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((data) => {
   render(data);
+  document.addEventListener('i18n:change', () => render(data));
   document.addEventListener('change', async (e) => {
     const input = e.target.closest('input[type=file][data-id]');
     if (!input || !input.files[0]) return;
@@ -72,6 +75,6 @@ fetch('data/nature-go.json').then((r) => { if (!r.ok) throw new Error('HTTP ' + 
   const err = document.createElement('p');
   err.className = 'plants-empty';
   err.setAttribute('role', 'alert');
-  err.textContent = 'Les récoltes de la semaine n’ont pas pu se charger. Vérifiez votre connexion et rechargez la page, ou consultez les guides depuis l’accueil.';
+  err.textContent = T(22);
   main.appendChild(err);
 });
