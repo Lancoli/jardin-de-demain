@@ -320,14 +320,11 @@
       }
     };
 
-    const seasonLabels = {
-      printemps: 'Printemps',
-      ete: 'Été',
-      automne: 'Automne',
-      hiver: 'Hiver'
-    };
-
     const container = document.getElementById('calendar');
+    // interface text through i18n (keys calendrier-semis.*), French by default
+    const tr = (k, fr) => (window.i18n && i18n.lang !== 'fr' ? i18n.t('calendrier-semis.' + k) : fr);
+    function render() {
+    container.textContent = '';
     for (let months = 1; months <= 12; months++) {
       const data = calendar[months];
 
@@ -336,11 +333,11 @@
 
       const label = document.createElement('div');
       label.className = 'season-label';
-      label.textContent = seasonLabels[data.saison];
+      label.textContent = tr('season.' + data.saison, { printemps: 'Printemps', ete: 'Été', automne: 'Automne', hiver: 'Hiver' }[data.saison]);
 
       const title = document.createElement('h3');
       title.className = 'month-name';
-      title.textContent = data.nom;
+      title.textContent = tr('m' + months, data.nom);
 
       card.appendChild(label);
       card.appendChild(title);
@@ -349,7 +346,7 @@
       if (data.semis && data.semis.length > 0) {
         const semisTitle = document.createElement('div');
         semisTitle.className = 'section-title';
-        semisTitle.textContent = 'Semis';
+        semisTitle.textContent = tr('sow', 'Semis');
         card.appendChild(semisTitle);
 
         const semisList = document.createElement('ul');
@@ -384,7 +381,7 @@
       if (data.plantations && data.plantations.length > 0) {
         const plantTitle = document.createElement('div');
         plantTitle.className = 'section-title';
-        plantTitle.textContent = 'Plantations';
+        plantTitle.textContent = tr('plant', 'Plantations');
         card.appendChild(plantTitle);
 
         const plantList = document.createElement('ul');
@@ -419,12 +416,16 @@
       if ((!data.semis || data.semis.length === 0) && (!data.plantations || data.plantations.length === 0)) {
         const empty = document.createElement('p');
         empty.className = 'plants-empty';
-        empty.textContent = 'Période de repos au potager. Préparez vos semences et planifiez la saison.';
+        empty.textContent = tr('rest', 'Période de repos au potager. Préparez vos semences et planifiez la saison.');
         card.appendChild(empty);
       }
 
       container.appendChild(card);
     }
+    }
+    // deferred scripts (i18n.js) run before DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', () => { (window.i18n ? i18n.ready : Promise.resolve()).then(render); });
+    document.addEventListener('i18n:change', render);
   </script>
     <!-- retours:debut --><script src="retours/retours-config.js" defer></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
   <script src="js/theme.js"></script>
