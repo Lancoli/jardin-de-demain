@@ -226,7 +226,7 @@
     const container = document.getElementById('plants');
     const filterBtns = document.querySelectorAll('.filter-btn');
 
-    function renderPlants(filter = 'tous') {
+    function renderPlantsRaw(filter = 'tous') {
       container.innerHTML = '';
       const filtered = filter === 'tous' ? plantsList : plantsList.filter(p => p.type === filter);
 
@@ -286,6 +286,20 @@
 
     // The dictionary loads after this script (i18n.js is deferred): render on DOMContentLoaded, then on each language change
     const activeFilter = () => document.querySelector('.filter-btn.active').dataset.filter;
+    // Guarded render: if the list cannot be built, say so and point back to the home page.
+    function safe(fn) {
+      return function () {
+        try { fn.apply(null, arguments); } catch (e) {
+          container.textContent = '';
+          const err = document.createElement('p');
+          err.className = 'plants-empty';
+          err.setAttribute('role', 'alert');
+          err.textContent = window.i18n ? i18n.t('plantes-nurses.err') : '';
+          container.appendChild(err);
+        }
+      };
+    }
+    const renderPlants = safe(renderPlantsRaw);
     document.addEventListener('DOMContentLoaded', () => i18n.ready.then(() => renderPlants(activeFilter())));
     document.addEventListener('i18n:change', () => renderPlants(activeFilter()));
   </script>

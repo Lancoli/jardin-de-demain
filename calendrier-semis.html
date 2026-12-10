@@ -323,7 +323,7 @@
     const container = document.getElementById('calendar');
     // interface text through i18n (keys calendrier-semis.*), French by default
     const tr = (k, fr) => (window.i18n && i18n.lang !== 'fr' ? i18n.t('calendrier-semis.' + k) : fr);
-    function render() {
+    function renderRaw() {
     container.textContent = '';
     for (let months = 1; months <= 12; months++) {
       const data = calendar[months];
@@ -424,6 +424,20 @@
     }
     }
     // deferred scripts (i18n.js) run before DOMContentLoaded
+    // Guarded render: if the list cannot be built, say so and point back to the home page.
+    function safe(fn) {
+      return function () {
+        try { fn.apply(null, arguments); } catch (e) {
+          container.textContent = '';
+          const err = document.createElement('p');
+          err.className = 'plants-empty';
+          err.setAttribute('role', 'alert');
+          err.textContent = window.i18n ? i18n.t('calendrier-semis.err') : '';
+          container.appendChild(err);
+        }
+      };
+    }
+    const render = safe(renderRaw);
     document.addEventListener('DOMContentLoaded', () => { (window.i18n ? i18n.ready : Promise.resolve()).then(render); });
     document.addEventListener('i18n:change', render);
   </script>

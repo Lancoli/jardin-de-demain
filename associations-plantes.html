@@ -282,7 +282,18 @@
     const container = document.getElementById('plants');
     const searchInput = document.getElementById('search');
 
-    function renderPlants(filter = '') {
+    // Guarded render: if the list cannot be built, say so and point back to the home page.
+    const renderPlants = (filter = '') => {
+      try { renderPlantsRaw(filter); } catch (e) {
+        container.textContent = '';
+        const err = document.createElement('p');
+        err.className = 'plants-empty';
+        err.setAttribute('role', 'alert');
+        err.textContent = window.i18n ? i18n.t('associations-plantes.err') : '';
+        container.appendChild(err);
+      }
+    };
+    function renderPlantsRaw(filter = '') {
       container.innerHTML = '';
       const filtered = filter ? plantsList.filter(p =>
         p.nom.toLowerCase().includes(filter.toLowerCase()) ||
