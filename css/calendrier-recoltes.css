@@ -100,9 +100,9 @@ main { padding: 64px 0 128px; }
 }
 
 .month-card.season-printemps::before { background: oklch(93% 0.28 var(--hue) / .9); }
-.month-card.season-ete::before { background: rgba(255, 179, 71, .9); }
-.month-card.season-automne::before { background: rgba(214, 120, 0, .9); }
-.month-card.season-hiver::before { background: rgba(100, 180, 255, .9); }
+.month-card.season-ete::before { background: color-mix(in srgb, var(--warn) 90%, transparent); }
+.month-card.season-automne::before { background: color-mix(in srgb, var(--clay-400) 90%, transparent); }
+.month-card.season-hiver::before { background: color-mix(in srgb, var(--info) 90%, transparent); }
 
 .month-card.is-current {
   border-color: var(--accent);
@@ -160,9 +160,9 @@ main { padding: 64px 0 128px; }
 }
 
 .month-card.season-printemps .harvest-item:hover { border-color: oklch(93% 0.28 var(--hue) / .9); }
-.month-card.season-ete .harvest-item:hover { border-color: rgba(255, 179, 71, .9); }
-.month-card.season-automne .harvest-item:hover { border-color: rgba(214, 120, 0, .9); }
-.month-card.season-hiver .harvest-item:hover { border-color: rgba(100, 180, 255, .9); }
+.month-card.season-ete .harvest-item:hover { border-color: color-mix(in srgb, var(--warn) 90%, transparent); }
+.month-card.season-automne .harvest-item:hover { border-color: color-mix(in srgb, var(--clay-400) 90%, transparent); }
+.month-card.season-hiver .harvest-item:hover { border-color: color-mix(in srgb, var(--info) 90%, transparent); }
 
 .harvest-photo {
   width: 2.5rem;

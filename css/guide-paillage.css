@@ -145,10 +145,10 @@ main { padding: 64px 0 128px; }
   margin-bottom: 24px;
 }
 
-.rating-excellent { background: rgba(214, 249, 0, .2); color: var(--accent); }
-.rating-bon { background: rgba(214, 249, 0, .2); color: var(--accent); }
-.rating-attention { background: rgba(214, 249, 0, .2); color: var(--accent); }
-.rating-eviter { background: rgba(255, 107, 107, .2); color: var(--bad); }
+.rating-excellent { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
+.rating-bon { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
+.rating-attention { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
+.rating-eviter { background: color-mix(in srgb, var(--bad) 20%, transparent); color: var(--bad); }
 
 .mulch-property {
   margin: 12px 0;

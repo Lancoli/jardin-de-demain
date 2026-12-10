@@ -88,16 +88,16 @@ main { padding: 64px 0 128px; }
   width: 2px;
   background: linear-gradient(
     to bottom,
-    rgba(100, 180, 255, .4) 0%,
-    rgba(100, 180, 255, .4) 16.66%,
+    color-mix(in srgb, var(--info) 40%, transparent) 0%,
+    color-mix(in srgb, var(--info) 40%, transparent) 16.66%,
     oklch(93% 0.28 var(--hue) / .4) 16.66%,
     oklch(93% 0.28 var(--hue) / .4) 50%,
-    rgba(255, 179, 71, .4) 50%,
-    rgba(255, 179, 71, .4) 75%,
-    rgba(214, 120, 0, .4) 75%,
-    rgba(214, 120, 0, .4) 91.66%,
-    rgba(100, 180, 255, .4) 91.66%,
-    rgba(100, 180, 255, .4) 100%
+    color-mix(in srgb, var(--warn) 40%, transparent) 50%,
+    color-mix(in srgb, var(--warn) 40%, transparent) 75%,
+    color-mix(in srgb, var(--clay-400) 40%, transparent) 75%,
+    color-mix(in srgb, var(--clay-400) 40%, transparent) 91.66%,
+    color-mix(in srgb, var(--info) 40%, transparent) 91.66%,
+    color-mix(in srgb, var(--info) 40%, transparent) 100%
   );
 }
 
@@ -119,9 +119,9 @@ main { padding: 64px 0 128px; }
 }
 
 .month-card.season-printemps::before { background: oklch(93% 0.28 var(--hue) / .9); box-shadow: 0 0 0 2px oklch(93% 0.28 var(--hue) / .9); }
-.month-card.season-ete::before { background: rgba(255, 179, 71, .9); box-shadow: 0 0 0 2px rgba(255, 179, 71, .9); }
-.month-card.season-automne::before { background: rgba(214, 120, 0, .9); box-shadow: 0 0 0 2px rgba(214, 120, 0, .9); }
-.month-card.season-hiver::before { background: rgba(100, 180, 255, .9); box-shadow: 0 0 0 2px rgba(100, 180, 255, .9); }
+.month-card.season-ete::before { background: color-mix(in srgb, var(--warn) 90%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--warn) 90%, transparent); }
+.month-card.season-automne::before { background: color-mix(in srgb, var(--clay-400) 90%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--clay-400) 90%, transparent); }
+.month-card.season-hiver::before { background: color-mix(in srgb, var(--info) 90%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--info) 90%, transparent); }
 
 .month-name {
   font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
@@ -176,9 +176,9 @@ main { padding: 64px 0 128px; }
 }
 
 .month-card.season-printemps .seed-item:hover { border-color: oklch(93% 0.28 var(--hue) / .9); }
-.month-card.season-ete .seed-item:hover { border-color: rgba(255, 179, 71, .9); }
-.month-card.season-automne .seed-item:hover { border-color: rgba(214, 120, 0, .9); }
-.month-card.season-hiver .seed-item:hover { border-color: rgba(100, 180, 255, .9); }
+.month-card.season-ete .seed-item:hover { border-color: color-mix(in srgb, var(--warn) 90%, transparent); }
+.month-card.season-automne .seed-item:hover { border-color: color-mix(in srgb, var(--clay-400) 90%, transparent); }
+.month-card.season-hiver .seed-item:hover { border-color: color-mix(in srgb, var(--info) 90%, transparent); }
 
 .seed-icon {
   font-size: var(--text-base);

@@ -112,9 +112,9 @@ main { padding: 64px 0 128px; }
   font-weight: 500;
 }
 
-.category-exceptionnel .category-badge { background: rgba(214, 249, 0, .2); color: var(--accent); }
-.category-tres-bon .category-badge { background: rgba(214, 249, 0, .2); color: var(--accent); }
-.category-bon .category-badge { background: rgba(214, 249, 0, .2); color: var(--accent); }
+.category-exceptionnel .category-badge { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
+.category-tres-bon .category-badge { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
+.category-bon .category-badge { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
 
 .trees-grid {
   display: grid;
