@@ -6,7 +6,7 @@
 npm test
 ```
 
-Runs the chain in sequence: nav check → SEO check → i18n → links → pages → tools → scripts → data → logic → calculateur → interactions → smoke. `e2e.mjs` (critical path, served from the portfolio
+Runs the chain in sequence: nav check → SEO check → i18n → links → pages → tools → scripts → data → logic → calculateur → interactions → analytics-naturego → smoke. `e2e.mjs` (critical path, served from the portfolio
 folder) runs separately: `node tests/e2e.mjs`. `i18n.mjs` checks that `fr.json` and `en.json` carry the same keys.
 
 ## Test suite
@@ -90,3 +90,7 @@ Quick sanity check that the app is in a deployable state.
 - CI pipeline runs `npm test` to verify app integrity
 - Local verification before commits
 - Automated checks in pre-push hooks
+
+### analytics-naturego.mjs
+
+Runs `js/analytics.js` in a sandbox (nothing injected while the website id is empty, no cookie, Do Not Track and Global Privacy Control honoured) and the pure helpers of `js/nature-go.js` (`weekInfo` ISO weeks, `esc`).
