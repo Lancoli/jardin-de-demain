@@ -343,3 +343,54 @@ const seasonLabels = {
   automne: 'Automne',
   hiver: 'Hiver'
 };
+
+// English for the harvest names and notes (French stays the source: icons and tests are keyed on it).
+// Notes are split on " · " and each part is translated on its own; a part without an entry stays French.
+const harvestEn = {
+  nom: {
+    'Poireaux': 'Leeks', 'Choux (tous types)': 'Cabbages (all kinds)', 'Mâche': 'Corn salad', 'Épinards d\'hiver': 'Winter spinach',
+    'Topinambours': 'Jerusalem artichokes', 'Panais': 'Parsnips', 'Pissenlit': 'Dandelion', 'Stellaire (mouron des oiseaux)': 'Chickweed',
+    'Bourse-à-pasteur': 'Shepherd\'s purse', 'Choux': 'Cabbages', 'Épinards': 'Spinach', 'Carottes de conservation': 'Storage carrots',
+    'Betteraves': 'Beetroots', 'Ortie': 'Nettle', 'Violette odorante': 'Sweet violet', 'Pâquerette': 'Daisy',
+    'Laitues de printemps': 'Spring lettuces', 'Radis': 'Radishes', 'Oseille': 'Sorrel', 'Ciboulette': 'Chives', 'Rhubarbe': 'Rhubarb',
+    'Plantain lancéolé': 'Ribwort plantain', 'Berce commune': 'Hogweed', 'Ail des ours': 'Wild garlic', 'Lamier blanc': 'White dead-nettle',
+    'Cardamine hérissée': 'Hairy bittercress', 'Alliaire': 'Garlic mustard', 'Houblon sauvage': 'Wild hop', 'Oseille sauvage': 'Wild sorrel',
+    'Asperges': 'Asparagus', 'Laitues': 'Lettuces', 'Roquette': 'Rocket', 'Petits pois': 'Peas', 'Plantain majeur': 'Greater plantain',
+    'Tilleul': 'Lime tree', 'Primevère': 'Primrose', 'Silène enflé': 'Bladder campion', 'Salsifis des prés': 'Goat\'s-beard',
+    'Chénopode blanc': 'Fat hen', 'Fèves': 'Broad beans', 'Fraises': 'Strawberries', 'Cerises': 'Cherries', 'Sureau noir': 'Elder',
+    'Aubépine': 'Hawthorn', 'Robinier (acacia)': 'Black locust (acacia)', 'Mauve sauvage': 'Common mallow', 'Épilobe en épi': 'Rosebay willowherb',
+    'Courgettes': 'Courgettes', 'Tomates': 'Tomatoes', 'Pommes de terre nouvelles': 'New potatoes', 'Reine-des-prés': 'Meadowsweet',
+    'Achillée millefeuille': 'Yarrow', 'Aubergines': 'Aubergines', 'Poivrons': 'Peppers', 'Haricots verts': 'Green beans', 'Abricots': 'Apricots',
+    'Framboises': 'Raspberries', 'Amarante': 'Amaranth', 'Pourpier': 'Purslane', 'Melons': 'Melons', 'Pastèques': 'Watermelons',
+    'Pêches': 'Peaches', 'Prunes': 'Plums', 'Maïs doux': 'Sweet corn', 'Mûres sauvages': 'Wild blackberries', 'Courges': 'Squashes',
+    'Raisins': 'Grapes', 'Figues': 'Figs', 'Pommes': 'Apples', 'Poires': 'Pears', 'Noisettes sauvages': 'Wild hazelnuts',
+    'Cornouiller mâle': 'Cornelian cherry', 'Fenouil sauvage': 'Wild fennel', 'Châtaignes': 'Chestnuts', 'Noix': 'Walnuts', 'Carottes': 'Carrots',
+    'Prunelle': 'Sloe', 'Cynorhodon (églantier)': 'Rose hips (dog rose)', 'Bardane': 'Burdock', 'Navets': 'Turnips', 'Kiwis': 'Kiwis'
+  },
+  note: {
+    'dernières récoltes': 'last harvests', 'chou de Bruxelles, chou frisé': 'Brussels sprouts, kale', 'rosettes de feuilles': 'leaf rosettes',
+    'tiges tendres si doux': 'tender stems in mild weather', 'rosettes': 'rosettes', 'fin de récolte': 'end of harvest', 'chou de Bruxelles': 'Brussels sprouts',
+    'stockées': 'stored', 'feuilles tendres': 'tender leaves', 'premières pousses si doux': 'first shoots in mild weather', 'fleurs': 'flowers',
+    'tiges tendres': 'tender stems', 'feuilles, fleurs': 'leaves, flowers', 'premières pousses': 'first shoots', 'sous abri': 'under cover', 'reprend': 'regrowing',
+    'premières tiges': 'first stems', 'jeunes pousses': 'young shoots', 'feuilles avant la floraison': 'leaves before flowering', 'jeunes feuilles': 'young leaves',
+    'voir la prudence': 'see the caution', 'feuilles': 'leaves', 'ne pas confondre avec colchique et muguet': 'do not mistake for meadow saffron and lily of the valley',
+    'jeunes pousses, fleurs': 'young shoots, flowers', 'pic de saison': 'peak season', 'début': 'start', 'sommités tendres': 'tender tops',
+    'pousses, fleurs': 'shoots, flowers', 'précoces': 'early', 'avant la floraison': 'before flowering', 'feuilles, boutons floraux': 'leaves, flower buds',
+    'jeunes feuilles, début des fleurs': 'young leaves, first flowers', 'boutons et fleurs': 'buds and flowers', 'jeunes feuilles, fleurs': 'young leaves, flowers',
+    'fleurs (en beignets)': 'flowers (as fritters)', 'pousses, boutons': 'shoots, buds', 'pleine saison': 'full season', 'premières': 'first ones',
+    'fleurs (avec la bractée)': 'flowers (with the bract)', 'feuilles, graines': 'leaves, seeds', 'abondance': 'abundance', 'tiges et feuilles': 'stems and leaves',
+    'pic': 'peak', 'feuilles et premières graines': 'leaves and first seeds', 'graines': 'seeds', 'fruits': 'fruits', 'fleurs, fruits verts': 'flowers, green fruits',
+    'fin de saison': 'end of season', 'butternut, potimarrons': 'butternut, red kuri', 'graines, en épice': 'seeds, as a spice',
+    'baies mûres, à cuire (jamais crues)': 'ripe berries, to be cooked (never raw)', 'baies (cuites)': 'berries (cooked)', 'fruits bien mûrs': 'fully ripe fruits',
+    'toutes variétés': 'all varieties', 'conservation': 'storage', 'après les premières gelées': 'after the first frosts',
+    'fruits, à cuire et filtrer les poils': 'fruits, to be cooked and strained to remove the hairs', 'racines de première année': 'first-year roots',
+    'dernières': 'last ones', 'tous types': 'all kinds', 'après les gelées': 'after the frosts', 'fruits après les premières gelées, à cuire': 'fruits after the first frosts, to be cooked',
+    'fruits, à cuire': 'fruits, to be cooked', 'sauvage': 'wild'
+  }
+};
+// The text of a harvest in the given language ('fr' returns it as written).
+const harvestText = (kind, fr, lang) => {
+  if (lang !== 'en' || !fr) return fr;
+  if (kind === 'nom') return harvestEn.nom[fr] || fr;
+  return fr.split(' · ').map((p) => harvestEn.note[p] || p).join(' · ');
+};
