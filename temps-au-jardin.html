@@ -108,7 +108,7 @@
               <div class="hint" data-i18n="div.56">2 h par m² et par an</div>
               <div class="input-row">
                 <input type="range" id="dehors-range" min="0" max="300" step="1" value="100" aria-label="Surface en plein air" />
-                <div class="input-unit"><input type="number" id="dehors" min="0" step="1" value="100" inputmode="decimal" /><span>m²</span></div>
+                <div class="input-unit"><input type="number" id="dehors" aria-label="Surface en plein air (m²)" min="0" step="1" value="100" inputmode="decimal" /><span>m²</span></div>
               </div>
               <div class="presets" aria-label="Surfaces types">
                 <button type="button" data-dehors="10">10 m²</button>
@@ -123,7 +123,7 @@
               <div class="hint" data-i18n="div.57">3 h par m² et par an</div>
               <div class="input-row">
                 <input type="range" id="serre-range" min="0" max="100" step="1" value="0" aria-label="Surface sous serre" />
-                <div class="input-unit"><input type="number" id="serre" min="0" step="1" value="0" inputmode="decimal" /><span>m²</span></div>
+                <div class="input-unit"><input type="number" id="serre" aria-label="Surface sous serre (m²)" min="0" step="1" value="0" inputmode="decimal" /><span>m²</span></div>
               </div>
             </div>
 
@@ -132,7 +132,7 @@
               <div class="hint" data-i18n="div.58">Période sur laquelle se répartit l'entretien</div>
               <div class="input-row">
                 <input type="range" id="mois-range" min="4" max="12" step="1" value="9" aria-label="Durée de la saison active" />
-                <div class="input-unit"><input type="number" id="mois" min="1" max="12" step="1" value="9" inputmode="numeric" /><span data-i18n="temps-au-jardin.33">mois</span></div>
+                <div class="input-unit"><input type="number" id="mois" aria-label="Durée de la saison active (mois)" min="1" max="12" step="1" value="9" inputmode="numeric" /><span data-i18n="temps-au-jardin.33">mois</span></div>
               </div>
             </div>
 
@@ -141,7 +141,7 @@
               <div class="hint" data-i18n="div.59">Facultatif — pour vérifier si la surface est tenable</div>
               <div class="input-row">
                 <input type="range" id="dispo-range" min="0" max="20" step="0.5" value="0" aria-label="Temps disponible par semaine" />
-                <div class="input-unit"><input type="number" id="dispo" min="0" step="0.5" value="0" inputmode="decimal" /><span data-i18n="temps-au-jardin.35">h / sem.</span></div>
+                <div class="input-unit"><input type="number" id="dispo" aria-label="Temps disponible par semaine (h)" min="0" step="0.5" value="0" inputmode="decimal" /><span data-i18n="temps-au-jardin.35">h / sem.</span></div>
               </div>
             </div>
 
@@ -150,7 +150,7 @@
               <div class="hint" data-i18n="div.60">800 kg de nourriture par adulte et par an</div>
               <div class="input-row">
                 <input type="range" id="adultes-range" min="1" max="8" step="1" value="1" aria-label="Nombre d'adultes à nourrir" />
-                <div class="input-unit"><input type="number" id="adultes" min="1" step="1" value="1" inputmode="numeric" /><span data-i18n="temps-au-jardin.37">adultes</span></div>
+                <div class="input-unit"><input type="number" id="adultes" aria-label="Nombre d'adultes à nourrir" min="1" step="1" value="1" inputmode="numeric" /><span data-i18n="temps-au-jardin.37">adultes</span></div>
               </div>
             </div>
 
@@ -159,7 +159,7 @@
               <div class="hint" data-i18n="div.61">Hypothèse à ajuster selon vos cultures et votre expérience</div>
               <div class="input-row">
                 <input type="range" id="rendement-range" min="0.5" max="10" step="0.5" value="4" aria-label="Rendement moyen du jardin" />
-                <div class="input-unit"><input type="number" id="rendement" min="0" step="0.5" value="4" inputmode="decimal" /><span data-i18n="temps-au-jardin.39">kg / m²</span></div>
+                <div class="input-unit"><input type="number" id="rendement" aria-label="Rendement moyen du jardin (kg/m²)" min="0" step="0.5" value="4" inputmode="decimal" /><span data-i18n="temps-au-jardin.39">kg / m²</span></div>
               </div>
             </div>
           </form>
