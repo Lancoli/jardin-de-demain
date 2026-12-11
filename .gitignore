@@ -46,3 +46,6 @@ supabase.json
 # Windows: "> nul" from a POSIX shell writes a file
 nul
 NUL
+
+# site URL (tools/seo-generate.mjs): local, never versioned
+site.local.json
