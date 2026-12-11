@@ -234,8 +234,18 @@
       return Number.isFinite(v) && v > 0 ? v : 0;
     };
 
-    const nf = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
-    const nf1 = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
+    // Visitor text built here: French is the fallback, English comes from i18n/en.json (keys temps-au-jardin.js.*)
+    const tr = (key, fr, vars) => {
+      const s = window.i18n && i18n.lang !== "fr" ? i18n.t("temps-au-jardin.js." + key) : fr;
+      return vars ? s.replace(/{(w+)}/g, (m, k) => (k in vars ? vars[k] : m)) : s;
+    };
+    const loc = () => (window.i18n ? i18n.locale() : "fr-FR");
+    let nf, nf1;
+    const formats = () => {
+      nf = new Intl.NumberFormat(loc(), { maximumFractionDigits: 0 });
+      nf1 = new Intl.NumberFormat(loc(), { maximumFractionDigits: 1 });
+    };
+    formats();
 
     const hours = (h) => nf.format(Math.round(h)) + " h";
 
@@ -266,16 +276,16 @@
 
       $("r-install").textContent = hours(install);
       $("r-install-sub").textContent = surface > 0
-        ? "soit " + duration(install / INSTALL_WEEKS) + " par semaine sur " + INSTALL_WEEKS + " semaines"
+        ? tr("install_sub", "soit {d} par semaine sur {n} semaines", { d: duration(install / INSTALL_WEEKS), n: INSTALL_WEEKS })
         : "";
       $("r-annuel").textContent = hours(annual);
       $("r-annuel-sub").textContent = surface > 0
-        ? "pour " + nf1.format(surface) + " m² cultivés"
+        ? tr("annual_sub", "pour {s} m² cultivés", { s: nf1.format(surface) })
         : "";
 
       $("r-jour").textContent = surface > 0 ? duration(perDay) : "—";
       $("r-semaine").textContent = surface > 0 ? duration(perWeek) : "—";
-      $("r-recolte").textContent = surface > 0 ? hours(annual * HARVEST_SHARE) + " par an" : "—";
+      $("r-recolte").textContent = surface > 0 ? tr("per_year", "{h} par an", { h: hours(annual * HARVEST_SHARE) }) : "—";
       $("r-dehors").textContent = nf1.format(outdoor) + " m² · " + hours(hOutdoor);
       $("r-serre").textContent = nf1.format(greenhouse) + " m² · " + hours(hGreenhouse);
 
@@ -293,7 +303,7 @@
         const hPerM2 = surface > 0 ? annual / surface : H_OUTDOOR_M2;
         const annualAuto = areaAuto * hPerM2;
         $("r-surface-auto").textContent = nf.format(Math.ceil(areaAuto)) + " m²";
-        $("r-temps-auto").textContent = hours(annualAuto) + " par an · " + duration(annualAuto / days) + " par jour";
+        $("r-temps-auto").textContent = tr("auto_time", "{h} par an · {d} par jour", { h: hours(annualAuto), d: duration(annualAuto / days) });
       } else {
         $("r-surface-auto").textContent = "—";
         $("r-temps-auto").textContent = "—";
@@ -307,11 +317,11 @@
         verdict.hidden = false;
         verdict.classList.toggle("warn", !ok);
         $("verdict-title").textContent = ok
-          ? "Cette surface correspond à votre temps disponible."
-          : "Cette surface dépasse votre temps disponible.";
+          ? tr("ok_title", "Cette surface correspond à votre temps disponible.")
+          : tr("warn_title", "Cette surface dépasse votre temps disponible.");
         $("verdict-text").textContent = ok
-          ? "Il faut " + duration(perWeek) + " par semaine et vous disposez de " + duration(available) + ". Avec ce temps, vous pourriez entretenir jusqu'à environ " + nf.format(Math.floor(manageable)) + " m²."
-          : "Il faut " + duration(perWeek) + " par semaine et vous disposez de " + duration(available) + ". Avec ce temps, visez plutôt environ " + nf.format(Math.floor(manageable)) + " m² pour commencer.";
+          ? tr("ok_text", "Il faut {w} par semaine et vous disposez de {a}. Avec ce temps, vous pourriez entretenir jusqu'à environ {m} m².", { w: duration(perWeek), a: duration(available), m: nf.format(Math.floor(manageable)) })
+          : tr("warn_text", "Il faut {w} par semaine et vous disposez de {a}. Avec ce temps, visez plutôt environ {m} m² pour commencer.", { w: duration(perWeek), a: duration(available), m: nf.format(Math.floor(manageable)) });
       } else {
         verdict.hidden = true;
       }
@@ -334,6 +344,9 @@
     });
 
     compute();
+    // Language switch (or the dictionary arriving after first paint): rebuild numbers and sentences
+    document.addEventListener("DOMContentLoaded", () => { if (window.i18n) i18n.ready.then(() => { formats(); compute(); }); });
+    document.addEventListener("i18n:change", () => { formats(); compute(); });
   </script>
     <!-- retours:debut --><script src="retours/retours-config.js" defer></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
   <script src="js/theme.js"></script>

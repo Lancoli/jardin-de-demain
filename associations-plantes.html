@@ -283,6 +283,11 @@
     const searchInput = document.getElementById('search');
 
     // Guarded render: if the list cannot be built, say so and point back to the home page.
+    // Data above stay French; English comes from i18n/en.json (associations-plantes.plant.<slug>, .note.<slug>)
+    const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const en = () => window.i18n && i18n.lang !== 'fr';
+    const tp = name => (en() ? i18n.t('associations-plantes.plant.' + slug(name)) : name);
+    const tk = (key, fr) => (en() ? i18n.t('associations-plantes.' + key) : fr);
     const renderPlants = (filter = '') => {
       try { renderPlantsRaw(filter); } catch (e) {
         container.textContent = '';
@@ -295,10 +300,10 @@
     };
     function renderPlantsRaw(filter = '') {
       container.innerHTML = '';
+      const q = filter.toLowerCase();
+      const hit = name => name.toLowerCase().includes(q) || tp(name).toLowerCase().includes(q);
       const filtered = filter ? plantsList.filter(p =>
-        p.nom.toLowerCase().includes(filter.toLowerCase()) ||
-        p.bonnes.some(b => b.toLowerCase().includes(filter.toLowerCase())) ||
-        p.mauvaises.some(m => m.toLowerCase().includes(filter.toLowerCase()))
+        hit(p.nom) || p.bonnes.some(hit) || p.mauvaises.some(hit)
       ) : plantsList;
 
       filtered.forEach(plant => {
@@ -309,7 +314,7 @@
         header.className = 'plant-header';
         header.innerHTML = `
           <span class="plant-icon">${plant.icon}</span>
-          <h3 class="plant-name">${plant.nom}</h3>
+          <h3 class="plant-name">${tp(plant.nom)}</h3>
         `;
 
         const latin = document.createElement('p');
@@ -319,24 +324,24 @@
         const goodSection = document.createElement('div');
         goodSection.className = 'associations-section';
         goodSection.innerHTML = `
-          <div class="associations-title good">Bonnes associations</div>
+          <div class="associations-title good">${tk('good', 'Bonnes associations')}</div>
           <div class="associations-list">
-            ${plant.bonnes.map(a => `<span class="association-tag good">${a}</span>`).join('')}
+            ${plant.bonnes.map(a => `<span class="association-tag good">${tp(a)}</span>`).join('')}
           </div>
         `;
 
         const badSection = document.createElement('div');
         badSection.className = 'associations-section';
         badSection.innerHTML = `
-          <div class="associations-title bad">À éviter</div>
+          <div class="associations-title bad">${tk('bad', 'À éviter')}</div>
           <div class="associations-list">
-            ${plant.mauvaises.map(a => `<span class="association-tag bad">${a}</span>`).join('')}
+            ${plant.mauvaises.map(a => `<span class="association-tag bad">${tp(a)}</span>`).join('')}
           </div>
         `;
 
         const note = document.createElement('div');
         note.className = 'plant-note';
-        note.textContent = plant.note;
+        note.textContent = en() ? i18n.t('associations-plantes.note.' + slug(plant.nom)) : plant.note;
 
         card.appendChild(header);
         card.appendChild(latin);
@@ -361,6 +366,9 @@
     });
 
     renderPlants();
+    // English dictionary arriving after the first paint, or the footer switch: redraw
+    document.addEventListener('DOMContentLoaded', () => { if (window.i18n) i18n.ready.then(() => renderPlants(searchInput.value)); });
+    document.addEventListener('i18n:change', () => renderPlants(searchInput.value));
   </script>
     <!-- retours:debut --><script src="retours/retours-config.js" defer></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
   <script src="js/theme.js"></script>
