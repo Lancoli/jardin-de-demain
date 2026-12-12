@@ -35,7 +35,6 @@
   }
 
   window.PlantaeAPI = {
-    NON_SOURCE: NON_SOURCE,
     base: base,
     liste: function () {
       return get('/plants').then(function (j) { return { hors_ligne: false, plantes: j.data || j }; })
