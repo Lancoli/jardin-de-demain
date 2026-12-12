@@ -1498,5 +1498,8 @@
   "associations-plantes.note.epinard": "Fast growing between slow crops. Protects strawberry plants (shade, moisture). Avoid with beetroot (same family: chenopods).",
   "associations-plantes.note.poivron": "Nightshade like tomato: same associations. Basil repels aphids. Strict rotation (fungal soil diseases).",
   "associations-plantes.good": "Good companions",
-  "associations-plantes.bad": "To avoid"
+  "associations-plantes.bad": "To avoid",
+  "associations-plantes.search_ph": "Search for a plant (tomato, carrot…)",
+  "jardins-vivants.68": "Close",
+  "jardins-vivants.69": "Business card: click to see the contact details"
 }

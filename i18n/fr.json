@@ -1498,5 +1498,8 @@
   "associations-plantes.note.epinard": "Pousse rapide entre cultures lentes. Protège fraisiers (ombrage, humidité). Éviter avec betterave (même famille : chénopodiacées).",
   "associations-plantes.note.poivron": "Solanacée comme tomate : mêmes associations. Basilic repousse pucerons. Rotation stricte (maladies cryptogamiques du sol).",
   "associations-plantes.good": "Bonnes associations",
-  "associations-plantes.bad": "À éviter"
+  "associations-plantes.bad": "À éviter",
+  "associations-plantes.search_ph": "Rechercher une plante (tomate, carotte…)",
+  "jardins-vivants.68": "Fermer",
+  "jardins-vivants.69": "Carte de visite : cliquer pour voir le contact"
 }
