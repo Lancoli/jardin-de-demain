@@ -1047,6 +1047,13 @@ footer{
   will-change:transform;
 }
 
+/* Shared focus ring (WCAG 2.4.7): this page does not load base.css. */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .vcard:focus-visible{
   outline:2px solid var(--green-600);
   outline-offset:10px;
