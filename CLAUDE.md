@@ -28,8 +28,7 @@ Guides to garden for a changing climate (see [README.md](README.md)). Shared rul
 - **Languages**: code, comments and docs in English. The pages are written in French (no-JS fallback, indexed);
   `i18n/fr.json` + `i18n/en.json` carry the same keys (`<page>.<n>`, `common.<n>`), applied by `js/i18n.js`
   (`data-i18n`, `data-i18n-html`, `data-i18n-attr`; fr default, `?lang=en` or the footer switch). A new visitor
-  sentence gets a key in both files; `node tests/i18n.mjs` must pass. Text built by the inline scripts (calendars,
-  calculator results, plant lists) is still French only. Translate gardening facts faithfully, never add any.
+  sentence gets a key in both files; `node tests/i18n.mjs` must pass. Text built by scripts (calendars, calculators, plant lists, sheets) is translated too: French stays in the code as fallback, English comes from `i18n/en.json` or `i18n.pick()`. Nothing is French only. Translate gardening facts faithfully, never add any.
 - The page data keys (`nom`, `saison`, `usages`…) stay French until that step: they mirror ids used in the HTML.
 
 ## Check

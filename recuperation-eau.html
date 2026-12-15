@@ -417,15 +417,16 @@
       const volume = Math.round(surface * pluie * 0.8);
       const cuves = (volume / 20000).toFixed(1);
 
-      volumeOutput.textContent = volume.toLocaleString('fr-FR');
+      volumeOutput.textContent = volume.toLocaleString(window.i18n ? i18n.locale() : 'fr-FR');
       cuvesOutput.textContent = cuves;
     }
 
     surfaceInput.addEventListener('input', calculate);
     pluieInput.addEventListener('input', calculate);
 
-    // Initial calculation
+    // Initial calculation, again once the language is known
     calculate();
+    document.addEventListener('i18n:change', calculate);
   </script>
   <!-- retours:debut --><script src="retours/retours-config.js" defer></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
   <script src="js/theme.js"></script>
