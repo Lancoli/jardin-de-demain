@@ -1501,5 +1501,13 @@
   "associations-plantes.bad": "To avoid",
   "associations-plantes.search_ph": "Search for a plant (tomato, carrot…)",
   "jardins-vivants.68": "Close",
-  "jardins-vivants.69": "Business card: click to see the contact details"
+  "jardins-vivants.69": "Business card: click to see the contact details",
+  "jardins-vivants.est.truck_check": "TRUCK + OVERNIGHT STAYS ({n} € / DAY)",
+  "jardins-vivants.est.plants": "{n} plants",
+  "jardins-vivants.est.mulch": "Mulch",
+  "jardins-vivants.est.days_one": "{n} day of planting",
+  "jardins-vivants.est.days_many": "{n} days of planting",
+  "jardins-vivants.est.truck": "Truck and overnight stays",
+  "jardins-vivants.est.total": "Estimated total",
+  "jardins-vivants.est.per_unit": "That is per {unit}"
 }

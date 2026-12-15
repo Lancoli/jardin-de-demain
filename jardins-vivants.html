@@ -1799,19 +1799,19 @@ document.querySelectorAll('.reader').forEach(dialog => {
 
 const ESTIMATOR = {
   haie: {
-    size:    {label:'LONGUEUR (m)',            value:50},
-    density: {label:'PLANTS PAR MÈTRE',        value:2.5, step:.5},
-    price:   {label:'PRIX MOYEN D\'UN PLANT (€)', value:3.5, step:.5},
-    mulch:   {label:'PAILLAGE (€ / m)',        value:1.5, step:.5},
-    rate:    {label:'PLANTS PLANTÉS PAR JOUR', value:150, step:10},
-    day:     {label:'TARIF JOURNÉE (€)',       value:180, step:10},
+    size:    {label:{fr:'LONGUEUR (m)',en:'LENGTH (m)'},            value:50},
+    density: {label:{fr:'PLANTS PAR MÈTRE',en:'PLANTS PER METRE'},        value:2.5, step:.5},
+    price:   {label:{fr:'PRIX MOYEN D\'UN PLANT (€)',en:'AVERAGE PRICE PER PLANT (€)'}, value:3.5, step:.5},
+    mulch:   {label:{fr:'PAILLAGE (€ / m)',en:'MULCH (€ / m)'},        value:1.5, step:.5},
+    rate:    {label:{fr:'PLANTS PLANTÉS PAR JOUR',en:'PLANTS PLANTED PER DAY'}, value:150, step:10},
+    day:     {label:{fr:'TARIF JOURNÉE (€)',en:'DAY RATE (€)'},       value:180, step:10},
     unit: 'm'
   },
   foret: {
-    size:    {label:'SURFACE (m²)',            value:200},
-    density: {label:'PLANTS PAR M²',           value:3, step:.5},
+    size:    {label:{fr:'SURFACE (m²)',en:'AREA (m²)'},            value:200},
+    density: {label:{fr:'PLANTS PAR M²',en:'PLANTS PER M²'},           value:3, step:.5},
     price:   {label:'PRIX MOYEN D\'UN PLANT (€)', value:4, step:.5},
-    mulch:   {label:'PAILLAGE (€ / m²)',       value:3, step:.5},
+    mulch:   {label:{fr:'PAILLAGE (€ / m²)',en:'MULCH (€ / m²)'},       value:3, step:.5},
     rate:    {label:'PLANTS PLANTÉS PAR JOUR', value:100, step:10},
     day:     {label:'TARIF JOURNÉE (€)',       value:180, step:10},
     unit: 'm²'
@@ -1820,10 +1820,11 @@ const ESTIMATOR = {
 
 const TRUCK_PER_DAY = 90;
 
-const euro = n => n.toLocaleString('fr-FR', {
+const euro = n => n.toLocaleString(i18n.locale(), {
   style:'currency', currency:'EUR', maximumFractionDigits:0
 });
 
+function buildEstimators(){
 document.querySelectorAll('.estimator').forEach(box => {
 
   const conf = ESTIMATOR[box.dataset.mode];
@@ -1832,13 +1833,13 @@ document.querySelectorAll('.estimator').forEach(box => {
   box.innerHTML =
     '<div class="fields">' +
       keys.map(k => `
-        <label>${conf[k].label}
+        <label>${i18n.pick(conf[k].label)}
           <input type="number" min="0" step="${conf[k].step || 1}"
                  value="${conf[k].value}" data-k="${k}">
         </label>`).join('') +
       `<label class="check">
         <input type="checkbox" data-k="truck" checked>
-        CAMION + NUITS SUR PLACE (${TRUCK_PER_DAY} € / JOUR)
+        ${i18n.t('jardins-vivants.est.truck_check', { n: TRUCK_PER_DAY })}
       </label>` +
     '</div>' +
     '<table><tbody></tbody></table>';
@@ -1861,17 +1862,23 @@ document.querySelectorAll('.estimator').forEach(box => {
     const perUnit = v.size ? total / v.size : 0;
 
     body.innerHTML = `
-      <tr><td>${plants} plants</td><td>${euro(plantCost)}</td></tr>
-      <tr><td>Paillage</td><td>${euro(mulchCost)}</td></tr>
-      <tr><td>${days} jour${days > 1 ? 's' : ''} de plantation</td><td>${euro(work)}</td></tr>
-      ${truck ? `<tr><td>Camion et nuits sur place</td><td>${euro(truckCost)}</td></tr>` : ''}
-      <tr class="total"><td>Total estimé</td><td>${euro(total)}</td></tr>
-      <tr class="unit"><td>Soit par ${conf.unit}</td><td>${perUnit.toLocaleString('fr-FR', {style:'currency', currency:'EUR', maximumFractionDigits:2})}</td></tr>`;
+      <tr><td>${i18n.t('jardins-vivants.est.plants', { n: plants })}</td><td>${euro(plantCost)}</td></tr>
+      <tr><td>${i18n.t('jardins-vivants.est.mulch')}</td><td>${euro(mulchCost)}</td></tr>
+      <tr><td>${i18n.t(days > 1 ? 'jardins-vivants.est.days_many' : 'jardins-vivants.est.days_one', { n: days })}</td><td>${euro(work)}</td></tr>
+      ${truck ? `<tr><td>${i18n.t('jardins-vivants.est.truck')}</td><td>${euro(truckCost)}</td></tr>` : ''}
+      <tr class="total"><td>${i18n.t('jardins-vivants.est.total')}</td><td>${euro(total)}</td></tr>
+      <tr class="unit"><td>${i18n.t('jardins-vivants.est.per_unit', { unit: conf.unit })}</td><td>${perUnit.toLocaleString(i18n.locale(), {style:'currency', currency:'EUR', maximumFractionDigits:2})}</td></tr>`;
   }
 
-  box.addEventListener('input', update);
+  box.oninput = update;
   update();
 });
+}
+
+// i18n.js is deferred: build once the page and the dictionary are ready, and again on a language change
+(document.readyState === 'loading' ? new Promise(ok => document.addEventListener('DOMContentLoaded', ok, { once: true })) : Promise.resolve())
+  .then(() => i18n.ready).then(buildEstimators);
+document.addEventListener('i18n:change', buildEstimators);
 
 </script>
 

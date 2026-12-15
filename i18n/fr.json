@@ -1501,5 +1501,13 @@
   "associations-plantes.bad": "À éviter",
   "associations-plantes.search_ph": "Rechercher une plante (tomate, carotte…)",
   "jardins-vivants.68": "Fermer",
-  "jardins-vivants.69": "Carte de visite : cliquer pour voir le contact"
+  "jardins-vivants.69": "Carte de visite : cliquer pour voir le contact",
+  "jardins-vivants.est.truck_check": "CAMION + NUITS SUR PLACE ({n} € / JOUR)",
+  "jardins-vivants.est.plants": "{n} plants",
+  "jardins-vivants.est.mulch": "Paillage",
+  "jardins-vivants.est.days_one": "{n} jour de plantation",
+  "jardins-vivants.est.days_many": "{n} jours de plantation",
+  "jardins-vivants.est.truck": "Camion et nuits sur place",
+  "jardins-vivants.est.total": "Total estimé",
+  "jardins-vivants.est.per_unit": "Soit par {unit}"
 }
