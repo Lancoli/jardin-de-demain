@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Pages structure test: verify that all HTML pages are well-formed and contain required elements.
-// Tests that each page has DOCTYPE, title, meta charset, and no unclosed tags.
+// Tests that each page has DOCTYPE, title, meta charset, no unclosed tags, data-theme="clair" and theme.js before i18n.js.
 //   node tests/pages.mjs
 // Exit code 1 if any page fails validation. Used by npm test to ensure page quality.
 
@@ -71,6 +71,16 @@ for (const htmlFile of htmlFiles) {
   const styleClosings = (html.match(/<\/style>/g) || []).length;
   if (styleOpenings !== styleClosings) {
     pageFailures.push(`Mismatched style tags: ${styleOpenings} opening, ${styleClosings} closing`);
+  }
+
+  // Theme rule (CLAUDE.md): light theme by default, theme.js loaded before i18n.js
+  if (!/<html[^>]+data-theme="clair"/.test(html)) {
+    pageFailures.push('Missing data-theme="clair" on html tag');
+  }
+  const iTheme = html.indexOf('js/theme.js');
+  const iI18n = html.indexOf('js/i18n.js');
+  if (iI18n !== -1 && (iTheme === -1 || iTheme > iI18n)) {
+    pageFailures.push('js/theme.js must be loaded before js/i18n.js');
   }
 
   // Report
