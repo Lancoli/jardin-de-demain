@@ -1824,6 +1824,9 @@ const euro = n => n.toLocaleString(i18n.locale(), {
   style:'currency', currency:'EUR', maximumFractionDigits:0
 });
 
+// French is not downloaded (it is the HTML): the French text stays here as fallback, English comes from en.json
+const EST = (k, fr, v) => i18n.lang === 'en' ? i18n.t('jardins-vivants.est.' + k, v) : (v ? fr.replace(/\{(\w+)\}/g, (m, x) => x in v ? v[x] : m) : fr);
+
 function buildEstimators(){
 document.querySelectorAll('.estimator').forEach(box => {
 
@@ -1839,7 +1842,7 @@ document.querySelectorAll('.estimator').forEach(box => {
         </label>`).join('') +
       `<label class="check">
         <input type="checkbox" data-k="truck" checked>
-        ${i18n.t('jardins-vivants.est.truck_check', { n: TRUCK_PER_DAY })}
+        ${EST('truck_check', 'CAMION + NUITS SUR PLACE ({n} € / JOUR)', { n: TRUCK_PER_DAY })}
       </label>` +
     '</div>' +
     '<table><tbody></tbody></table>';
@@ -1862,12 +1865,12 @@ document.querySelectorAll('.estimator').forEach(box => {
     const perUnit = v.size ? total / v.size : 0;
 
     body.innerHTML = `
-      <tr><td>${i18n.t('jardins-vivants.est.plants', { n: plants })}</td><td>${euro(plantCost)}</td></tr>
-      <tr><td>${i18n.t('jardins-vivants.est.mulch')}</td><td>${euro(mulchCost)}</td></tr>
-      <tr><td>${i18n.t(days > 1 ? 'jardins-vivants.est.days_many' : 'jardins-vivants.est.days_one', { n: days })}</td><td>${euro(work)}</td></tr>
-      ${truck ? `<tr><td>${i18n.t('jardins-vivants.est.truck')}</td><td>${euro(truckCost)}</td></tr>` : ''}
-      <tr class="total"><td>${i18n.t('jardins-vivants.est.total')}</td><td>${euro(total)}</td></tr>
-      <tr class="unit"><td>${i18n.t('jardins-vivants.est.per_unit', { unit: conf.unit })}</td><td>${perUnit.toLocaleString(i18n.locale(), {style:'currency', currency:'EUR', maximumFractionDigits:2})}</td></tr>`;
+      <tr><td>${EST('plants', '{n} plants', { n: plants })}</td><td>${euro(plantCost)}</td></tr>
+      <tr><td>${EST('mulch', 'Paillage')}</td><td>${euro(mulchCost)}</td></tr>
+      <tr><td>${(days > 1 ? EST('days_many', '{n} jours de plantation', { n: days }) : EST('days_one', '{n} jour de plantation', { n: days }))}</td><td>${euro(work)}</td></tr>
+      ${truck ? `<tr><td>${EST('truck', 'Camion et nuits sur place')}</td><td>${euro(truckCost)}</td></tr>` : ''}
+      <tr class="total"><td>${EST('total', 'Total estimé')}</td><td>${euro(total)}</td></tr>
+      <tr class="unit"><td>${EST('per_unit', 'Soit par {unit}', { unit: conf.unit })}</td><td>${perUnit.toLocaleString(i18n.locale(), {style:'currency', currency:'EUR', maximumFractionDigits:2})}</td></tr>`;
   }
 
   box.oninput = update;
