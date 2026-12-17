@@ -234,7 +234,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .stepper { display: block; padding: 20px 16px 0; }
 .stepper a { display: inline-block; padding: 8px 16px; border: 1px solid rgba(40,92,66,.22); border-radius: var(--radius-sm); background: var(--bg-1); color: var(--text-muted); font-size: 0.875rem; }
 .stepper a:hover { border-color: var(--green-600); color: var(--green-800); }
-.stepper a[aria-current="step"] { background: var(--accent); border-color: var(--accent); color: var(--cream-50); }
+.stepper a[aria-current="step"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .stepper-pager { display: flex; justify-content: center; gap: 48px; padding: 0 16px 60px; }
 .stepper-pager .button { margin-top: 0; border: 0; font-family: inherit; cursor: pointer; }
 /* tertiary: the way back is text only, the way forward keeps the button */
