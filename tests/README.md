@@ -6,7 +6,7 @@
 npm test
 ```
 
-Runs the chain in sequence: nav check → SEO check → i18n → links → pages → tools → scripts → data → logic → calculateur → interactions → analytics-naturego → effets → smoke. `e2e.mjs` (critical path, served from the portfolio
+Runs the chain in sequence: nav check → SEO check → i18n → i18n-apply → links → pages → tools → scripts → data → logic → calculateur → interactions → analytics-naturego → effets → smoke. `e2e.mjs` (critical path, served from the portfolio
 folder) runs separately: `node tests/e2e.mjs`. `i18n.mjs` checks that `fr.json` and `en.json` carry the same keys.
 
 ## Test suite
@@ -98,3 +98,7 @@ Runs `js/analytics.js` in a sandbox (nothing injected while the website id is em
 ### effets.mjs
 
 Runs `js/aquarelle.js` (SVG filters injected once, unique ids, every `url(#…)` used by the CSS exists) and `js/particules.js` (no canvas context: stops without error, nothing added to the page).
+
+### i18n-apply.mjs
+
+Runs `js/i18n.js` `apply()` in a sandbox (`data-i18n`, `data-i18n-html`, `data-i18n-attr`, title, `<html lang>`, unknown key keeps the French text) and checks that every `i18n.t('key')` literal in `js/` exists in `en.json`.
