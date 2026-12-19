@@ -3,7 +3,7 @@
 //   node tests/data.mjs
 // Exit code 1 if any check fails.
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -33,6 +33,19 @@ const imgs = json['data/plantes-images.json'];
 if (imgs) {
   const bad = Object.entries(imgs.images || {}).filter(([, v]) => !v.fichier || !v.auteur || !v.licence || !v.source);
   check(bad.length === 0, `plantes-images.json: every image has file, author, licence, source${bad.length ? ' (' + bad.map(b => b[0]).join(', ') + ')' : ''}`);
+}
+
+// 3b. Plant images: every declared file exists in assets/plantes/.
+if (imgs) {
+  const gone = Object.entries(imgs.images || {}).filter(([, v]) => v.fichier && !existsSync(join(ROOT, 'assets', 'plantes', v.fichier)));
+  check(gone.length === 0, `plantes-images.json: every declared file exists in assets/plantes/${gone.length ? ' (missing: ' + gone.map(g => g[0]).join(', ') + ')' : ''}`);
+}
+
+// 3c. jalons.json parses and is an object or array.
+{
+  let ok = false;
+  try { const j = JSON.parse(readFileSync(join(ROOT, 'jalons.json'), 'utf8')); ok = j !== null && typeof j === 'object'; } catch { /* invalid */ }
+  check(ok, 'jalons.json: valid JSON');
 }
 
 // 4. Every page declares the default light theme.
