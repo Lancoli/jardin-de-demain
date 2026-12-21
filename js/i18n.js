@@ -40,7 +40,21 @@
     const tk = document.documentElement.dataset.i18nTitle; if (tk && tk in dict) document.title = t(tk);
     document.documentElement.lang = lang;
   };
-  const load = (l) => fetch(`${base}i18n/${l}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  // The dictionary is cut by page (i18n/<lang>/<part>.json, made by tools/i18n-split.mjs): the shared part plus one
+  // part per key prefix the page uses (read from the DOM), plus <html data-i18n-parts="a,b"> for keys only scripts ask for.
+  const SHARED = ['common', 'nav', 'lang', 'theme'];
+  const parts = () => {
+    const want = new Set(['common']);
+    const add = (k) => { const p = String(k).split('.')[0].trim(); if (p && !SHARED.includes(p)) want.add(p); };
+    document.querySelectorAll('[data-i18n]').forEach((el) => add(el.dataset.i18n));
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => add(el.dataset.i18nHtml));
+    document.querySelectorAll('[data-i18n-attr]').forEach((el) => el.dataset.i18nAttr.split(',').forEach((pair) => add(pair.split(':')[1] || '')));
+    const tk = document.documentElement.dataset.i18nTitle; if (tk) add(tk);
+    (document.documentElement.dataset.i18nParts || '').split(',').forEach((p) => p.trim() && want.add(p.trim()));
+    return [...want];
+  };
+  const load = (l) => Promise.all(parts().map((p) => fetch(`${base}i18n/${l}/${p}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))))
+    .then((all) => Object.assign({}, ...all));
 
   const api = {
     t, apply,
@@ -55,11 +69,8 @@
     },
   };
   // French is already in the HTML: no download until the visitor asks for another language
-  api.ready = (lang === DEFAULT ? Promise.resolve({}) : load(lang)).then((d) => {
-    dict = d;
-    if (document.readyState === 'loading') return new Promise((ok) => document.addEventListener('DOMContentLoaded', () => { apply(); ok(); }, { once: true }));
-    apply();
-  });
+  const domReady = document.readyState === 'loading' ? new Promise((ok) => document.addEventListener('DOMContentLoaded', ok, { once: true })) : Promise.resolve();
+  api.ready = domReady.then(() => (lang === DEFAULT ? {} : load(lang))).then((d) => { dict = d; apply(); });
   window.i18n = api;
   // footer switch: <button id="lang-switch" data-i18n="lang.switch">English</button> names the other language
   const wire = () => document.getElementById('lang-switch')?.addEventListener('click', () => api.set(lang === 'fr' ? 'en' : 'fr'));

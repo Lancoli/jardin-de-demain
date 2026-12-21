@@ -58,7 +58,7 @@ const TABS=[["stock","Mon stock","i-box"],["preparer","Préparer","i-pot"],["jou
 const C_REST=[.36,.47,.6],C_OK=[.24,.86,.59],C_OVER=[1,.71,.28];
 
 /* =========================================================
-   Langue : le français est dans le code (repli sans dictionnaire), l'anglais vient de i18n/en.json
+   Langue : le français est dans le code (repli sans dictionnaire), l'anglais vient de i18n/en/<page>.json
    (clés calculateur.t.*, .f.*, .r.*, .g.*, .p.*). L(clé, français, variables).
    ========================================================= */
 const isEn=()=>!!window.i18n&&window.i18n.lang!=="fr";

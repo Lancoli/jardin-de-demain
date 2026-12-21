@@ -4,7 +4,7 @@
 const WEEKS = 12;
 const KEY = 'nature-go.proofs';
 // The French dictionary is not loaded by i18n.js (French is written in the page), but these sentences are built here:
-// in French we read them from i18n/fr.json ourselves, so t() has nothing to warn about.
+// in French we read them from i18n/fr/nature-go.json ourselves, so t() has nothing to warn about.
 let FR = {};
 const fill = (s, v) => (v ? s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m)) : s);
 const T = (k, v) => (i18n.lang === 'fr' && FR['nature-go.' + k] != null ? fill(FR['nature-go.' + k], v) : i18n.t('nature-go.' + k, v));
@@ -65,7 +65,7 @@ function render(data) {
     : `<li><span class="empty" aria-hidden="true"></span>${esc(P(s.nom))}<span class="state">${T(20)}</span></li>`).join('');
 }
 
-i18n.ready.then(() => fetch('i18n/fr.json')).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => { FR = d; return fetch('data/nature-go.json'); }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((data) => {
+i18n.ready.then(() => fetch('i18n/fr/nature-go.json')).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => { FR = d; return fetch('data/nature-go.json'); }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((data) => {
   render(data);
   document.addEventListener('i18n:change', () => render(data));
   document.addEventListener('change', async (e) => {
