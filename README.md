@@ -7,7 +7,7 @@
 > A low-cost approach to the agronomic and agricultural transformation of private land.
 
 Guides to garden for a changing climate: sowing and harvest calendars, plant companions, drought-resistant trees,
-mulching, nurse plants, apothecary, tree sowing, living gardens. The pages are written in French for a local audience.
+mulching, nurse plants, apothecary, tree sowing, water recovery, time in the garden, pine grove, survival-food calculator, living gardens. The pages are written in French for a local audience.
 
 ## Run
 
@@ -20,14 +20,16 @@ Static site, no build step.
 ## Tools
 
 - `node tools/nav.mjs`: writes the shared header into every page (`--check` verifies it). `node tools/seo-check.mjs`: checks titles, descriptions, Open Graph, headings, image alts, `sitemap.xml` and `robots.txt`.
+- `node tools/i18n-split.mjs`: regenerates `i18n/<lang>/<part>.json` from `fr.json` / `en.json`; run it after editing a dictionary (`--check` runs in `npm test`).
+- `node tools/seo-generate.mjs`: writes `sitemap.xml` and `robots.txt` with absolute URLs from `SITE_URL` (env, `.env` or `site.local.json`, never committed); fails without it (`--dry` to preview).
 - `node tools/generate-grain.mjs`: regenerates `assets/textures/paper-grain.png` (reproducible, no dependency).
 - `tools/replace-css-vars.mjs`, `tools/finish-css-vars.mjs`, `tools/migrate-to-oklch.mjs`: the one-off CSS migrations, kept for reference.
 
 ## Layout
 
-Pages at the root (`index.html`, guides, `fiche-*.html` tree sheets), styles in `css/` (`tokens.css`, `base.css`, `nav.css`, `legal.css` shared, then one sheet per page), scripts in
-`js/` (`i18n.js`, `theme.js`, `nav.js`, `analytics.js`, `particules.js` and `stepper.js` for the landing, `recoltes-data.js`), strings in `i18n/` (`fr.json`, `en.json`), feedback widget in `retours/` (shared copy, do not edit), docs in `docs/`, data in `data/` (`plantes-images.json`), media in `assets/`, the old prototype in `_archive/`. `calculateur-survie-alimentaire.html`: nutrition calculator moved from Prototypes, in the header (Méthodologie), tokens in `css/calculateur-survie-alimentaire.css`, logic in `js/calculateur-survie-alimentaire.js`, Plantae read through `js/plantae-api.js`.
-Tests: `npm test` (nav, SEO, i18n, links, pages, tools, scripts syntax, smoke); end to end: `node tests/e2e.mjs`.
+Pages at the root (`index.html`, guides, `fiche-*.html` tree sheets), styles in `css/` (`tokens.css`, `base.css`, `nav.css`, `legal.css` shared, `tile.css` watercolour tiles, then one sheet per page), scripts in
+`js/` (`i18n.js`, `theme.js`, `nav.js`, `analytics.js`, `aquarelle.js` watercolour filters, `particules.js` and `stepper.js` for the landing, `recoltes-data.js`, `plantae-api.js`, `nature-go.js`), strings in `i18n/` (`fr.json`, `en.json` are the source; `i18n/<lang>/<part>.json` are generated, one shared `common` part plus one per page), feedback widget in `retours/` (shared copy, do not edit), docs in `docs/`, data in `data/` (`plantes-images.json`, `nature-go.json`), media in `assets/`, the old prototype in `_archive/`. `calculateur-survie-alimentaire.html`: nutrition calculator moved from Prototypes, in the header (Méthodologie), tokens in `css/calculateur-survie-alimentaire.css`, logic in `js/calculateur-survie-alimentaire.js`, Plantae read through `js/plantae-api.js`.
+Standalone pages outside the header (`SKIP` in `tools/nav.mjs`): `jardins-vivants.html`, `nature-go.html` (see `docs/nature-go.md`). Tests: `npm test` (nav, SEO, i18n split and apply, links, pages, tools, scripts syntax, data, logic, calculator, interactions, analytics and nature-go helpers, SEO generation, effects, smoke); end to end: `node tests/e2e.mjs`.
 
 ## Quality
 
