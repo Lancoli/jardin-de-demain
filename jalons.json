@@ -24,7 +24,7 @@
       "id": "auto-git",
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
-      "preuve": "5 fichier(s) non commité(s)",
+      "preuve": "2 fichier(s) non commité(s)",
       "fait": false,
       "auto": true,
       "fait_le": "2026-11-29T07:48:11.111Z"
@@ -34,9 +34,9 @@
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
       "preuve": "16 commit(s) non poussé(s)",
-      "fait": false,
+      "fait": true,
       "auto": true,
-      "fait_le": "2026-11-29T08:00:22.078Z"
+      "fait_le": "2026-12-21T17:17:21.355Z"
     },
     {
       "id": "auto-readme",
@@ -78,7 +78,7 @@
       "id": "auto-a11y",
       "texte": "N2 · axe-core : 0 violation serious ou critical",
       "pour": "a11y",
-      "preuve": "7 violation(s), ex. arbres-secheresse.html : color-contrast ×3, associations-plantes.html : color-contrast ×158",
+      "preuve": "7 violation(s), ex. arbres-secheresse.html : color-contrast ×3, associations-plantes.html : color-contrast ×158 (dernier passage)",
       "fait": false,
       "auto": true,
       "fait_le": "2026-11-29T05:28:00.043Z"
@@ -96,7 +96,7 @@
       "id": "auto-lighthouse",
       "texte": "N2 · Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
       "pour": "lighthouse",
-      "preuve": "mobile : perf 79 (médiane de 79/92/75), bonnes pratiques 100, SEO 100",
+      "preuve": "mobile : perf 79 (médiane de 79/92/75), bonnes pratiques 100, SEO 100 (dernier passage)",
       "fait": false,
       "auto": true,
       "fait_le": "2026-11-29T08:59:26.852Z"
@@ -111,7 +111,7 @@
     }
   ],
   "etat": {
-    "date": "2026-11-30T18:41:25.280Z",
+    "date": "2026-12-21T17:17:21.355Z",
     "niveau": "N1",
     "prochain": "N2",
     "bloque": [
@@ -125,21 +125,21 @@
     "criteres": {
       "git": {
         "ok": false,
-        "preuve": "5 fichier(s) non commité(s)",
+        "preuve": "2 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "avert"
       },
       "github": {
-        "ok": false,
-        "preuve": "16 commit(s) non poussé(s)",
+        "ok": true,
+        "preuve": "Lancoli/jardin-de-demain.git",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "avert"
       },
       "readme": {
         "ok": true,
-        "preuve": "2491 caractères",
+        "preuve": "3319 caractères",
         "niveau": "N0",
         "texte": "README : ce que c'est, comment le lancer (≥ 300 caractères)",
         "type": "auto"
@@ -153,35 +153,35 @@
       },
       "liens": {
         "ok": true,
-        "preuve": "528 références",
+        "preuve": "675 références",
         "niveau": "N1",
         "texte": "tout ce qui est cité existe (tools/liens.mjs)",
         "type": "auto"
       },
       "console": {
         "ok": true,
-        "preuve": "18 page(s) sans erreur",
+        "preuve": "18 page(s) sans erreur (dernier passage)",
         "niveau": "N1",
         "texte": "chaque page s'ouvre sans erreur JS ni ressource en erreur",
         "type": "auto"
       },
       "mobile": {
         "ok": true,
-        "preuve": "18 page(s) à 375 px",
+        "preuve": "18 page(s) à 375 px (dernier passage)",
         "niveau": "N1",
         "texte": "aucune page plus large que 375 px",
         "type": "auto"
       },
       "navigation": {
         "ok": true,
-        "preuve": "18 page(s) : retour visible, Précédent fidèle",
+        "preuve": "18 page(s) : retour visible, Précédent fidèle (dernier passage)",
         "niveau": "N1",
-        "texte": "on revient toujours en arrière : un retour visible sur chaque page, le bouton Précédent rend la page quittée",
+        "texte": "one can always go back: a visible way back on every page, Back returns to the page left",
         "type": "auto"
       },
       "remplissage": {
         "ok": true,
-        "preuve": "18 page(s)",
+        "preuve": "21 page(s)",
         "niveau": "N1",
         "texte": "pas de texte provisoire visible (lorem, TODO, à compléter)",
         "type": "auto"
@@ -202,7 +202,7 @@
       },
       "meta": {
         "ok": true,
-        "preuve": "18 page(s) complètes",
+        "preuve": "21 page(s) complètes",
         "niveau": "N2",
         "texte": "lang, title, description, viewport, favicon, og:image sur chaque page",
         "type": "auto"
@@ -230,14 +230,14 @@
       },
       "lighthouse": {
         "ok": false,
-        "preuve": "mobile : perf 79 (médiane de 79/92/75), bonnes pratiques 100, SEO 100",
+        "preuve": "mobile : perf 79 (médiane de 79/92/75), bonnes pratiques 100, SEO 100 (dernier passage)",
         "niveau": "N2",
         "texte": "Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
         "type": "auto"
       },
       "a11y": {
         "ok": false,
-        "preuve": "7 violation(s), ex. arbres-secheresse.html : color-contrast ×3, associations-plantes.html : color-contrast ×158",
+        "preuve": "7 violation(s), ex. arbres-secheresse.html : color-contrast ×3, associations-plantes.html : color-contrast ×158 (dernier passage)",
         "niveau": "N2",
         "texte": "axe-core : 0 violation serious ou critical",
         "type": "auto"
@@ -286,7 +286,7 @@
       },
       "rgpd": {
         "ok": true,
-        "preuve": "docs/RGPD.md, 0 traqueur tiers sur 27 fichier(s)",
+        "preuve": "docs/RGPD.md, 0 traqueur tiers sur 33 fichier(s)",
         "niveau": "N3",
         "texte": "RGPD : données listées, effacement, 0 traqueur tiers, formulaires liés à la confidentialité",
         "type": "auto"
@@ -300,28 +300,28 @@
       },
       "tests": {
         "ok": true,
-        "preuve": "npm test : vert — ✓ All smoke tests passed!",
+        "preuve": "npm test : vert — ✓ All smoke tests passed! (dernier passage)",
         "niveau": "N3",
         "texte": "la suite de tests du projet passe",
         "type": "auto"
       },
       "ci": {
         "ok": null,
-        "preuve": "quality.yml présent ; gh absent, dernier passage non lu",
+        "preuve": "gh : pas de réponse",
         "niveau": "N3",
         "texte": "GitHub Actions lance les tests à chaque push, dernier passage vert",
         "type": "auto"
       },
       "perf-budget": {
         "ok": false,
-        "preuve": "mobile : perf 79 (médiane de 79/92/75), accessibilité 100",
+        "preuve": "mobile : perf 79 (médiane de 79/92/75), accessibilité 100 (dernier passage)",
         "niveau": "N3",
         "texte": "Lighthouse mobile : perf ≥ 90, accessibilité ≥ 95",
         "type": "auto"
       },
       "i18n": {
         "ok": true,
-        "preuve": "1059 clés, fr = en",
+        "preuve": "1504 clés, fr = en",
         "niveau": "N3",
         "texte": "textes visiteur en français et en anglais (mêmes clés)",
         "type": "auto"
