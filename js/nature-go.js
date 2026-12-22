@@ -61,7 +61,7 @@ function render(data) {
   const p = proofs();
   $('badges-title').textContent = T(18, { done: Object.keys(p).length, total: species.length });
   $('badges').innerHTML = species.map((s) => p[s.id]
-    ? `<li><img src="${p[s.id].img}" alt="${esc(T(19, { name: P(s.nom) }))}" />${esc(P(s.nom))}<span class="state">${esc(p[s.id].etat === 'à vérifier' ? T(21) : p[s.id].etat)}</span></li>`
+    ? `<li><img src="${p[s.id].img}" loading="lazy" decoding="async" alt="${esc(T(19, { name: P(s.nom) }))}" />${esc(P(s.nom))}<span class="state">${esc(p[s.id].etat === 'à vérifier' ? T(21) : p[s.id].etat)}</span></li>`
     : `<li><span class="empty" aria-hidden="true"></span>${esc(P(s.nom))}<span class="state">${T(20)}</span></li>`).join('');
 }
 
