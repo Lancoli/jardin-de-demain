@@ -1502,5 +1502,10 @@
   "jardins-vivants.est.days_many": "{n} jours de plantation",
   "jardins-vivants.est.truck": "Camion et nuits sur place",
   "jardins-vivants.est.total": "Total estimé",
-  "jardins-vivants.est.per_unit": "Soit par {unit}"
+  "jardins-vivants.est.per_unit": "Soit par {unit}",
+  "pharmacopee.e1": "Les bocaux et leurs fiches s’affichent avec JavaScript. Activez-le, ou consultez les guides depuis l’accueil.",
+  "pharmacopee.err": "Les bocaux n’ont pas pu s’afficher. Rechargez la page, ou consultez les guides depuis l’accueil.",
+  "calculateur.e1": "Le suivi nutritionnel fonctionne avec JavaScript. Activez-le, ou consultez les guides depuis l’accueil.",
+  "404.7": "Ou partez d’un de ces guides :",
+  "404.8": "Guide du paillage"
 }

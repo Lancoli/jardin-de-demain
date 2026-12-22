@@ -1502,5 +1502,10 @@
   "jardins-vivants.est.days_many": "{n} days of planting",
   "jardins-vivants.est.truck": "Truck and overnight stays",
   "jardins-vivants.est.total": "Estimated total",
-  "jardins-vivants.est.per_unit": "That is per {unit}"
+  "jardins-vivants.est.per_unit": "That is per {unit}",
+  "pharmacopee.e1": "The jars and their sheets need JavaScript to appear. Turn it on, or browse the guides from the home page.",
+  "pharmacopee.err": "The jars could not be displayed. Reload the page, or browse the guides from the home page.",
+  "calculateur.e1": "The nutrition tracker needs JavaScript. Turn it on, or browse the guides from the home page.",
+  "404.7": "Or start from one of these guides:",
+  "404.8": "Mulching guide"
 }

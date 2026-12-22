@@ -175,3 +175,5 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .gauge .gv { justify-content: flex-start; }
   .nogl { padding: 0 120px; }
 }
+
+.vide-js { text-align: center; color: var(--muted); padding: 40px 16px; }

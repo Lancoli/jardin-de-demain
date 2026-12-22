@@ -235,3 +235,6 @@ footer {
 .skip-link:focus { top: 12px; }
 
 .lien-accueil { color: var(--accent); text-decoration: underline; }
+
+.pistes { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; padding: 0; margin: 16px 0 0; }
+.pistes a { color: var(--accent); text-decoration: underline; }

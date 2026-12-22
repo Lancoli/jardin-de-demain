@@ -74,6 +74,7 @@
     </div>
 
     <aside class="fiche" id="fiche" aria-live="polite" tabindex="-1">
+      <noscript><div class="fiche-vide"><p data-i18n="pharmacopee.e1">Les bocaux et leurs fiches s’affichent avec JavaScript. Activez-le, ou consultez les guides depuis l’accueil.</p></div></noscript>
       <div class="fiche-vide">
         <p class="eyebrow" data-i18n="pharmacopee.8">Fiche</p>
         <h2 data-i18n="pharmacopee.9">Choisis un bocal.</h2>
@@ -678,10 +679,20 @@ function chooseItem(id, fromClick){
   }
 }
 
-filtersBar();
-arrange();
-applyAll();
-narrow.addEventListener("change", arrange);
+try {
+  filtersBar();
+  arrange();
+  applyAll();
+  narrow.addEventListener("change", arrange);
+} catch (e) {
+  console.error(e);
+  sheet.replaceChildren();
+  const err = document.createElement("p");
+  err.className = "fiche-vide";
+  err.setAttribute("role", "alert");
+  err.textContent = U("pharmacopee.err", "Les bocaux n’ont pas pu s’afficher. Rechargez la page, ou consultez les guides depuis l’accueil.");
+  sheet.appendChild(err);
+}
 
 /* The jars, filters and open sheet are built by this script: redraw them when the language changes. */
 function redraw(){
